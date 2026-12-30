@@ -1,0 +1,12 @@
+{
+  "bundle": {
+    "resources": {
+      "vendor/mpv/": "mpv/",
+      "vendor/licenses/": "licenses/",
+      "../target/release/rondo-tool.exe": "rondo-tool.exe",
+      "licenses/THIRD-PARTY.md": "licenses/THIRD-PARTY.md",
+      "licenses/nsis/": "licenses/nsis/",
+      "licenses/opencc/": "licenses/opencc/"
+    }
+  }
+}

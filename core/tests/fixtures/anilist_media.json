@@ -1,0 +1,329 @@
+{
+ "data": {
+  "Page": {
+   "media": [
+    {
+     "id": 900001,
+     "type": "ANIME",
+     "format": "TV",
+     "title": {
+      "native": "けものフレンズ",
+      "romaji": "Kemono Friends",
+      "english": "Kemono Friends"
+     },
+     "siteUrl": "https://anilist.co/anime/900001",
+     "startDate": {
+      "year": 2017
+     },
+     "synonyms": [],
+     "characters": {
+      "edges": [
+       {
+        "role": "MAIN",
+        "node": {
+         "id": 900201,
+         "name": {
+          "native": "かばん",
+          "full": "Kaban"
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900101,
+          "name": {
+           "native": "内田彩",
+           "full": "Aya Uchida"
+          }
+         }
+        ]
+       },
+       {
+        "role": "MAIN",
+        "node": {
+         "id": 900202,
+         "name": {
+          "native": "サーバル",
+          "full": "Serval"
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900102,
+          "name": {
+           "native": "尾崎由香",
+           "full": "Yuka Ozaki"
+          }
+         }
+        ]
+       },
+       {
+        "role": "MAIN",
+        "node": {
+         "id": 900203,
+         "name": {
+          "native": "ラッキービースト",
+          "full": "Lucky Beast"
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900101,
+          "name": {
+           "native": "内田彩",
+           "full": "Aya Uchida"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "staff": {
+      "edges": [
+       {
+        "role": "Director",
+        "node": {
+         "id": 900301,
+         "name": {
+          "native": "架空監督",
+          "full": "Kakuu Kantoku"
+         }
+        }
+       },
+       {
+        "role": "Music",
+        "node": {
+         "id": 900302,
+         "name": {
+          "native": "立山秋航",
+          "full": "Akiyuki Tateyama"
+         }
+        }
+       }
+      ]
+     },
+     "relations": {
+      "edges": [
+       {
+        "relationType": "CHARACTER",
+        "node": {
+         "type": "ANIME",
+         "title": {
+          "native": "けものフレンズ×架空のまつり",
+          "romaji": "Kemono Friends x Kakuu no Matsuri"
+         },
+         "siteUrl": "https://anilist.co/anime/900003",
+         "startDate": {
+          "year": 2017
+         }
+        }
+       },
+       {
+        "relationType": "SEQUEL",
+        "node": {
+         "type": "ANIME",
+         "title": {
+          "native": "けものフレンズ 2",
+          "romaji": "Kemono Friends 2"
+         },
+         "siteUrl": "https://anilist.co/anime/900002",
+         "startDate": {
+          "year": 2019
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "type": "ANIME",
+         "title": {
+          "native": "けものフレンズ 架空の番外編",
+          "romaji": "Kemono Friends Bangaihen"
+         },
+         "siteUrl": "https://anilist.co/anime/900004",
+         "startDate": {
+          "year": 2017
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "type": "ANIME",
+         "title": {
+          "native": "けものフレンズ 架空の短編",
+          "romaji": "Kemono Friends Tanpen"
+         },
+         "siteUrl": "https://anilist.co/anime/900005",
+         "startDate": {
+          "year": 2018
+         }
+        }
+       },
+       {
+        "relationType": "ALTERNATIVE",
+        "node": {
+         "type": "MANGA",
+         "title": {
+          "native": "けものフレンズ 架空の漫画",
+          "romaji": "Kemono Friends Manga"
+         },
+         "siteUrl": "https://anilist.co/anime/900006",
+         "startDate": {
+          "year": 2015
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 900002,
+     "type": "ANIME",
+     "format": "TV",
+     "title": {
+      "native": "けものフレンズ 2",
+      "romaji": "Kemono Friends 2",
+      "english": "Kemono Friends 2"
+     },
+     "siteUrl": "https://anilist.co/anime/900002",
+     "startDate": {
+      "year": 2019
+     },
+     "synonyms": [],
+     "characters": {
+      "edges": [
+       {
+        "role": "MAIN",
+        "node": {
+         "id": 900202,
+         "name": {
+          "native": "サーバル",
+          "full": "Serval"
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900102,
+          "name": {
+           "native": "尾崎由香",
+           "full": "Yuka Ozaki"
+          }
+         }
+        ]
+       },
+       {
+        "role": "MAIN",
+        "node": {
+         "id": 900203,
+         "name": {
+          "native": "ラッキービースト",
+          "full": "Lucky Beast"
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900101,
+          "name": {
+           "native": "内田彩",
+           "full": "Aya Uchida"
+          }
+         }
+        ]
+       },
+       {
+        "role": "MAIN",
+        "node": {
+         "id": 900204,
+         "name": {
+          "native": "架空の子",
+          "full": "Kakuu no Ko"
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900103,
+          "name": {
+           "native": "架空声優",
+           "full": "Kakuu Seiyuu"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "staff": {
+      "edges": [
+       {
+        "role": "Director",
+        "node": {
+         "id": 900303,
+         "name": {
+          "native": "別の架空監督",
+          "full": "Betsu no Kantoku"
+         }
+        }
+       }
+      ]
+     },
+     "relations": {
+      "edges": [
+       {
+        "relationType": "PREQUEL",
+        "node": {
+         "type": "ANIME",
+         "title": {
+          "native": "けものフレンズ",
+          "romaji": "Kemono Friends"
+         },
+         "siteUrl": "https://anilist.co/anime/900001",
+         "startDate": {
+          "year": 2017
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 900003,
+     "type": "ANIME",
+     "format": "ONA",
+     "title": {
+      "native": "けものフレンズ×架空のまつり",
+      "romaji": "Kemono Friends x Kakuu no Matsuri",
+      "english": "Kemono Friends x Kakuu no Matsuri"
+     },
+     "siteUrl": "https://anilist.co/anime/900003",
+     "startDate": {
+      "year": 2017
+     },
+     "synonyms": [],
+     "characters": {
+      "edges": []
+     },
+     "staff": {
+      "edges": []
+     },
+     "relations": {
+      "edges": [
+       {
+        "relationType": "PARENT",
+        "node": {
+         "type": "ANIME",
+         "title": {
+          "native": "けものフレンズ",
+          "romaji": "Kemono Friends"
+         },
+         "siteUrl": "https://anilist.co/anime/900001",
+         "startDate": {
+          "year": 2017
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rondo 小檢查</title>
+<style>
+:root { color-scheme: light dark; --bg: #f5f2ec; --card: #fff; --ink: #24211c; --dim: #7a7368; --line: #e2dcd0; --hot: #b4511c; --on: #fff; --soft: #f7e6da; }
+@media (prefers-color-scheme: dark) { :root { --bg: #171512; --card: #221f1b; --ink: #efe9df; --dim: #a1988a; --line: #3a352e; --hot: #e08a52; --on: #1b1208; --soft: #3a281c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.75 -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 110px; }
+header { display: flex; align-items: center; gap: 12px; }
+h1 { font-size: 22px; margin: 0; flex: 1; }
+ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 18px 0; font-size: 14px; }
+li { padding: 2px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); }
+li.done { background: var(--soft); border-color: transparent; }
+li.now { background: var(--hot); border-color: transparent; color: var(--on); font-weight: 600; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }
+#say { white-space: pre-line; }
+#text { font-size: 21px; font-weight: 600; margin: 20px 0 12px; white-space: pre-line; }
+#buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: inherit; padding: 9px 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--hot); }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible, #drop:focus-within { outline: 3px solid var(--hot); outline-offset: 2px; }
+button.main { background: var(--hot); border-color: var(--hot); color: var(--on); font-weight: 600; }
+input[type=text] { font: inherit; width: 100%; padding: 9px 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: inherit; }
+#drop { display: block; border: 2px dashed var(--line); border-radius: 14px; padding: 26px; margin-bottom: 14px; text-align: center; color: var(--dim); cursor: pointer; }
+#drop.over { border-color: var(--hot); background: var(--soft); }
+#drop input { position: absolute; opacity: 0; width: 1px; }
+footer { position: fixed; inset: auto 0 0 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 20px; text-align: center; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.7 ui-monospace, Menlo, "PingFang TC", "Noto Sans CJK TC", monospace; max-height: 52vh; overflow: auto; background: var(--bg); border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.wait::after { content: ""; display: inline-block; width: .8em; height: .8em; margin-left: .5em; border-radius: 50%; border: 2px solid var(--hot); border-right-color: transparent; animation: turn 1s linear infinite; vertical-align: -.05em; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .wait::after { animation: none; } }
+[hidden] { display: none !important; }
+</style>
+<main>
+  <header><h1 id="title"></h1><button id="lang"></button></header>
+  <ol id="steps"></ol>
+  <section>
+    <div id="say" aria-live="polite"></div>
+    <div id="ask" hidden>
+      <div id="text"></div>
+      <label id="drop" hidden><span id="drops"></span><input id="files" type="file" multiple accept=".flac,.wav,.aif,.aiff,.mp3,.m4a,.aac,.dsf,.dff,.ogg,.opus"></label>
+      <input id="input" type="text" hidden autocomplete="off" placeholder="192.168.…">
+      <div id="buttons"></div>
+    </div>
+    <div id="end" hidden>
+      <div id="read"></div>
+      <pre id="report" tabindex="0"></pre>
+      <button id="save" class="main"></button>
+      <button id="quit"></button>
+    </div>
+  </section>
+</main>
+<footer id="foot"><button id="stop"></button></footer>
+<script>
+const $ = id => document.getElementById(id);
+const WORDS = {
+  title: ["Rondo 小檢查", "Rondo check"],
+  lang: ["English", "中文"],
+  stop: ["停止並還原", "Stop and restore"],
+  stopping: ["正在停止並還原……", "Stopping and restoring…"],
+  read: ["做完了，謝謝！這是全部的內容，請先看過。願意的話按「存下報告」，它會存到「下載」資料夾，要不要給別人看由你決定。", "All done, thank you! This is everything in the report; please read it first. If you are happy with it, save it to your Downloads folder. Sharing it is up to you."],
+  save: ["存下報告", "Save the report"],
+  quit: ["結束", "Finish"],
+  gone: ["小檢查已經結束，可以關掉這個分頁。", "The check has ended. You can close this tab."],
+  drop: ["把歌拖到這裡，或按一下選檔案", "Drop songs here, or click to choose files"],
+  copying: ["正在複製……", "Copying…"],
+  bad: ["有的檔案不收（格式不認得，或超過 8 首）", "Some files were not accepted (unknown format, or more than 8)"],
+};
+let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? 0 : 1;
+let last = "", shown = 0, busy = false, note = "", lost = 0, ended = false;
+const w = k => WORDS[k][lang];
+const post = (path, body) => fetch(path, { method: "POST", body });
+
+function draw(s) {
+  document.documentElement.lang = lang ? "en" : "zh-Hant";
+  document.title = $("title").textContent = w("title");
+  $("lang").textContent = w("lang");
+  $("steps").replaceChildren(...s.steps.map((t, i) => {
+    const li = document.createElement("li");
+    li.textContent = t[lang];
+    li.className = i === s.step && !s.over ? "now" : i < s.step || s.over ? "done" : "";
+    if (i === s.step && !s.over) li.setAttribute("aria-current", "step");
+    return li;
+  }));
+  $("say").hidden = s.over;
+  $("say").textContent = s.say[lang];
+  $("say").className = s.ask || s.over ? "" : "wait";
+  $("ask").hidden = !s.ask;
+  if (s.ask) {
+    $("text").textContent = s.ask.text[lang];
+    $("input").hidden = !s.ask.input;
+    $("drop").hidden = !s.ask.files;
+    const list = s.songs.map(f => `${f.ext.toUpperCase()} ${f.mb} MB`).join("、");
+    $("drops").textContent = [busy ? w("copying") : w("drop"), list, note && w(note)].filter(Boolean).join("\n");
+    $("drops").style.whiteSpace = "pre-line";
+    $("buttons").replaceChildren(...s.ask.buttons.map((b, i) => {
+      const e = document.createElement("button");
+      e.textContent = b.text[lang];
+      e.dataset.key = b.key;
+      e.disabled = busy;
+      if (i === 0) e.className = "main";
+      e.onclick = async () => {
+        document.querySelectorAll("#buttons button").forEach(x => x.disabled = true);
+        await post("answer", JSON.stringify({ id: s.ask.id, key: b.key, text: $("input").value }));
+        look();
+      };
+      return e;
+    }));
+    if (s.ask.id !== shown) { shown = s.ask.id; note = ""; $("input").value = ""; $("buttons").firstChild?.focus({ preventScroll: true }); }
+  }
+  $("end").hidden = !s.over;
+  if (s.over) {
+    $("read").textContent = w("read");
+    $("report").textContent = s.report[lang];
+    $("save").textContent = w("save");
+    $("quit").textContent = w("quit");
+  }
+  $("foot").hidden = s.over;
+  $("stop").textContent = w(s.stopping ? "stopping" : "stop");
+  $("stop").disabled = s.stopping;
+}
+
+let state;
+async function look() {
+  if (ended) return;
+  try {
+    state = await (await fetch("state")).json();
+    lost = 0;
+    const key = JSON.stringify([state, lang, busy, note]);
+    if (key !== last) { last = key; draw(state); }
+  } catch { if (++lost > 6) end(); }
+}
+function end() {
+  ended = true;
+  $("say").hidden = false;
+  $("say").className = "";
+  $("say").textContent = w("gone");
+  $("ask").hidden = $("end").hidden = $("foot").hidden = true;
+}
+$("lang").onclick = () => { lang = 1 - lang; last = ""; if (ended) end(); else if (state) draw(state); };
+$("stop").onclick = () => { $("stop").disabled = true; post("stop").then(look); };
+$("save").onclick = () => { const a = document.createElement("a"); a.href = "report?lang=" + (lang ? "en" : "zh"); a.download = ""; a.click(); };
+$("quit").onclick = () => { ended = true; post("quit").finally(end); };
+
+async function take(files) {
+  busy = true; note = ""; look();
+  // 只送副檔名與內容，不送檔名
+  for (const f of files) {
+    const ext = f.name.split(".").pop().toLowerCase();
+    try { if (!(await post("song?ext=" + encodeURIComponent(ext), f)).ok) note = "bad"; } catch { note = "bad"; }
+  }
+  busy = false; look();
+}
+$("files").onchange = e => { take([...e.target.files]); e.target.value = ""; };
+// 沒丟準也不要讓瀏覽器把歌打開
+addEventListener("dragover", e => { e.preventDefault(); $("drop").classList.add("over"); });
+addEventListener("dragleave", () => $("drop").classList.remove("over"));
+addEventListener("drop", e => { e.preventDefault(); $("drop").classList.remove("over"); if (!$("drop").hidden && !busy) take([...e.dataTransfer.files]); });
+addEventListener("pagehide", () => { if (!ended) navigator.sendBeacon("bye"); });
+setInterval(look, 500);
+look();
+</script>
+</html>

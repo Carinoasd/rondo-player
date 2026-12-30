@@ -1,0 +1,59 @@
+/* 其他語言：字型，以及字比較長時要讓開的地方。繁體中文什麼都不變，每一條都要限制在別的語言裡（tests/test_lang.py 會檢查）。
+   英文先用西文字型：中文與日文字型裡的引號、撇號是全形的，夾在英文裡會空一大塊。 */
+:root[lang=ja] { --ui: var(--ja); }
+:root[lang=zh-Hans] { --ui: "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", "Yu Gothic UI", "PingFang SC", sans-serif; }
+:root[lang=en] { --ui: "Segoe UI", "Noto Sans TC", "Noto Sans JP", "Noto Sans CJK TC", "Microsoft JhengHei UI", "Yu Gothic UI", -apple-system, "PingFang TC", sans-serif; }
+/* 人物介紹、更新說明等內容是繁體中文，字型照原本的 */
+:root:not([lang=zh-Hant]) [lang=zh-Hant] { font-family: "Noto Sans TC", "Noto Sans JP", "Noto Sans CJK TC", "Microsoft JhengHei UI", "Yu Gothic UI", "PingFang TC", sans-serif; }
+:root:not([lang=zh-Hant])[data-look=shelf] [lang=zh-Hant] { font-family: "BIZ UDPGothic", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei UI", "Yu Gothic UI", "PingFang TC", sans-serif; }
+:root[lang=ja][data-look=shelf] { --serif: var(--mincho); }
+:root[lang=zh-Hans][data-look=shelf] { --serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+:root[lang=en][data-look=shelf] { --serif: "Palatino Linotype", Palatino, "Noto Serif TC", "Noto Serif CJK TC", "Yu Mincho", "Hiragino Mincho ProN", "Songti TC", PMingLiU, serif; }
+
+/* 上方的選單比較長：窄一點時收緊；右邊多了「有新版本」的按鈕時往左讓，再窄就可以左右捲，不蓋住右邊的按鈕 */
+@media (min-width: 701px), (max-height: 479px) {
+  :root:not([lang=zh-Hant], [data-look=shelf], .remote) #top { grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
+  :root:not([lang=zh-Hant], .remote)[data-look=shelf] #top { grid-template-columns: auto minmax(0, auto) minmax(0, 1fr) auto; }
+}
+@media (max-width: 1240px) { :root:is([lang=ja], [lang=en]):not([data-look=shelf], .remote) #nav a { padding-inline: 13px; } }
+@media (min-width: 701px) and (max-width: 1320px) {
+  :root:is([lang=ja], [lang=en])[data-look=shelf] #nav { gap: 14px; }
+  :root:is([lang=ja], [lang=en])[data-look=shelf] #scan { white-space: normal; line-height: 1.25; text-align: right; max-height: 52px; }
+}
+@media (min-width: 701px) and (max-width: 1080px), (max-width: 700px) and (max-height: 479px) {
+  :root:not([lang=zh-Hant], .remote) #nav { overflow-x: auto; scrollbar-width: none; }
+  :root:is([lang=ja], [lang=en])[data-look=shelf] #top { gap: 20px; }
+  :root:is([lang=ja], [lang=en])[data-look=shelf]:has(#update:not([hidden])) #top::before { content: none; }
+  :root:is([lang=ja], [lang=en])[data-look=shelf] .find :is(#search, #search:focus, #search:not(:placeholder-shown)) { width: 84px; }
+  :root:is([lang=ja], [lang=en]).remote #nav { max-width: calc(100vw - 150px); overflow-x: auto; scrollbar-width: none; }
+  :root:is([lang=ja], [lang=en]).remote[data-look=shelf] #nav { max-width: calc(100vw - var(--side) - var(--logo) - 200px); }
+}
+/* 「再生 シャッフル ラジオ …」排在同一列 */
+:root[lang=ja] .side .acts { gap: 7px; }
+:root[lang=ja] :is(.side, .album) .acts .btn:not(.dots) { padding-inline: 16px; }
+@media (max-width: 1400px) { :root[lang=ja] :is(.side, .album) .acts .btn:not(.dots) { padding-inline: 13px; } }
+/* 設定的列名、下拉選單、整理的說明與按鈕、表格 */
+@media (min-width: 901px) { :root:is([lang=ja], [lang=en]) .prefs .form { grid-template-columns: 210px minmax(0, 560px); } }
+:root[lang=ja] .form > b { word-break: auto-phrase; } /* 放不下時在詞與詞之間換行 */
+:root:not([lang=zh-Hant]) .todo .note { white-space: normal; }
+@media (min-width: 701px) {
+  :root:is([lang=ja], [lang=en]) .tools .choose { max-width: 210px; }
+  :root:is([lang=ja], [lang=en]) .todo { grid-template-columns: 46px minmax(0, 1fr) minmax(0, 24%) 390px; }
+}
+:root:is([lang=ja], [lang=en]) #pop:has(.path) { max-width: min(480px, calc(100vw - 16px)); }
+:root:is([lang=ja], [lang=en]) #pop .path { width: min(460px, calc(100vw - 28px)); }
+:root:is([lang=ja], [lang=en]) #pop .step { grid-template-columns: 128px 1fr 16px; }
+:root:is([lang=ja], [lang=en]) .checks li b { flex-basis: 128px; }
+:root:is([lang=ja], [lang=en]) .meter { grid-template-columns: 64px minmax(60px, 1fr) 112px; }
+:root:is([lang=ja], [lang=en]) .edits > div { grid-template-columns: 58px minmax(0, 1fr) 100px minmax(0, 1fr) 24px; }
+:root:is([lang=ja], [lang=en]) #queue header { gap: 12px; } :root:is([lang=ja], [lang=en]) #queue header > * { white-space: nowrap; }
+:root[lang=en] .bands th { white-space: nowrap; }
+:root[lang=ja] .rule .set input[type=number] { width: 116px; }
+
+/* 直的手機：下面的分頁照字的長短分寬度；清單上方的篩選一列兩個；播放畫面上方的格式太長就排成兩行 */
+@media (max-width: 700px) and (min-height: 480px) {
+  :root:is([lang=ja], [lang=en]).remote #nav a { flex: 1 1 auto; font-size: 12px; }
+  :root:is([lang=ja], [lang=en]) .tools > * { flex-basis: 40%; }
+  :root[lang=ja] .acts .btn:not(.dots) { padding-inline: 14px; }
+  :root:is([lang=ja], [lang=en]).remote #now .sent { white-space: normal; line-height: 1.25; }
+}

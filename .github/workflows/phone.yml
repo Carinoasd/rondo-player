@@ -1,0 +1,71 @@
+name: 手機
+
+on:
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+concurrency:
+  group: phone-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  # 手機的畫面與播放，用 iPhone 同一家的瀏覽器引擎走一遍
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          cache-on-failure: true
+      # Ubuntu 內附的 mpv 0.37 太舊，loadfile 的寫法和我們帶的 0.41 不同。這個版本沒有 Lua，不認得兩個參數，先拿掉
+      - name: 準備 mpv 與 ffmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          "$CONDA/bin/conda" create -q -y -p "$RUNNER_TEMP/mpv" --override-channels -c conda-forge mpv=0.42.0
+          cat > "$RUNNER_TEMP/mpv.sh" <<EOF
+          #!/bin/bash
+          a=(); for x in "\$@"; do case "\$x" in --ytdl=*|--load-scripts=*) ;; *) a+=("\$x");; esac; done
+          exec "$RUNNER_TEMP/mpv/bin/mpv" "\${a[@]}"
+          EOF
+          chmod +x "$RUNNER_TEMP/mpv.sh"
+          "$RUNNER_TEMP/mpv.sh" --version
+          echo "RONDO_MPV=$RUNNER_TEMP/mpv.sh" >> "$GITHUB_ENV"
+      - run: cargo build --locked -p rondo-core --bins
+      - run: cargo test --locked -p rondo-core --test phone
+        env:
+          RONDO_REQUIRE: 1
+      - name: WebKit
+        run: |
+          mkdir "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y > /dev/null && npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps webkit chromium
+      - name: 播放、換曲、移轉、斷線接回、下載、離線、撤銷
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: |
+          node tests/phone.mjs target/debug/rondo-tool play shots &
+          node tests/phone.mjs target/debug/rondo-tool auto shots-auto &
+          node tests/phone.mjs target/debug/rondo-tool offline shots-offline &
+          node tests/phone.mjs target/debug/rondo-tool save shots-save
+          wait %1 && wait %2 && wait %3
+      - name: Mac 的瀏覽器連回來聽歌
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: |
+          node tests/desk.mjs target/debug/rondo-tool webkit shots-desk
+          node tests/desk.mjs target/debug/rondo-tool chromium shots-desk
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ failure() }}
+        with:
+          name: 手機截圖
+          path: shots*/
+          retention-days: 7

@@ -1,0 +1,64 @@
+/* 手機當作播放位置：分頁多一格、播放畫面的格式、下載進度。 */
+@media (max-width: 700px) and (min-height: 480px) { .remote.six #nav { padding-inline: 4px; gap: 0; } .remote.six #nav a { font-size: 14px; } .remote.fixed body.playing #bar { height: 148px; } }
+.remote #now .sent { flex: 1; min-width: 0; width: auto; height: 46px; font-size: 13px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.remote.fixed .loud, .remote.fixed body.playing .loud, .remote.fixed .vol, .remote.here .sig { display: none; }
+.getting { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 14px; align-items: center; margin: 0 0 14px; }
+.getting span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .getting span + span { color: var(--soft); font-variant-numeric: tabular-nums; }
+.getting button { min-width: 44px; min-height: 44px; } .getting meter { grid-column: 1 / -1; }
+.remote dialog { overflow: visible; } .remote dialog .choose { min-height: 46px; } .remote dialog header button { width: 44px; height: 44px; display: grid; place-items: center; }
+
+.remote .knob { margin-left: auto; } .remote .form.auto { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; } .remote .form.auto > b { padding: 9px 0; color: var(--text); overflow-wrap: anywhere; } .remote .form.auto label { justify-self: end; min-height: 44px; } .remote .form.auto .choose { width: 110px; flex: none; }
+
+/* 換順序的把手：只有它擋住捲動。佇列多一格，歌名蓋的範圍跟著縮。 */
+.grip { display: grid; place-items: center; min-width: 44px; height: 48px; color: var(--soft); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.remote .qi { grid-template-columns: 44px minmax(0, 1fr) 44px 44px; column-gap: 6px; } .qi > .grip { grid-row: 1 / 3; } .remote .qi .body::after { right: 108px; } .remote .qi .x { justify-self: stretch; } .remote :is(.row, .qi).on .grip { color: inherit; }
+.ghost { position: fixed; z-index: 30; pointer-events: none; opacity: .92; background: var(--panel); border-radius: 10px; box-shadow: 0 8px 30px #000a; --row: 60px; }
+
+.remote .pick button, .remote dialog :is(.btn, input[type=text]) { min-height: 44px; } .remote dialog input[type=text] { font-size: 16px; } .remote #toast button { padding: 12px 14px; margin: -12px -14px -12px 2px; }
+
+/* 橫放的手機、平板、別台電腦的瀏覽器：和電腦上的排法一樣。 */
+@media not all and (max-width: 700px) and (min-height: 480px) {
+  .remote #nav { position: fixed; top: 14px; left: 50%; translate: -50%; z-index: 4; } .remote body.playing #nav { display: none; }
+  .remote #now .sent { flex: none; padding: 0 14px; width: auto; border-radius: 99px; } .remote .loud { display: none; }
+  .remote #pop { scroll-padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } .remote .side .acts { gap: 6px; }
+  .brief { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } .brief:empty { display: none; }
+}
+@media (max-width: 1080px) { .remote .right .brief { display: none; } }
+@media (max-width: 1000px) { @media not all and (max-width: 700px) and (min-height: 480px) { .remote #nav { left: 16px; translate: none; } } }
+@media (pointer: coarse) { .remote h2 a { display: inline-block; min-width: 44px; padding: 11px 0; margin: -11px 0; } }
+/* 波形還沒好時的細線：滑桿左右各多半個把手，線只畫到把手走得到的地方，才不會壓到兩邊的時間。 */
+.remote { --line: var(--over); --run: #fff; } .remote[data-look=shelf] { --line: var(--board); --run: var(--text); }
+.remote .track:not(.has) > input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #0000 calc(var(--knob) / 2), var(--run) 0 min(var(--p, 0%), 100% - var(--knob) / 2), var(--line) 0 calc(100% - var(--knob) / 2), #0000 0); }
+/* 手指點的，至少 44 px；沒有滑過的狀態，平常藏起來的按鈕要一直看得到。 */
+@media not all and (max-width: 700px) and (min-height: 480px) { @media (pointer: coarse) {
+  .remote #nav a, .remote .tabs button, .remote .choose, .remote .tools input, .remote .btn.small, .remote .all, .remote #queue header button { min-height: 44px; min-width: 44px; } .remote #nav a { display: grid; place-items: center; }
+  .remote .ctl button, .remote .right button, .remote .now .heart, .remote #queue header .auto { width: 44px; height: 44px; display: grid; place-items: center; } .remote .right .brief { width: auto; } .remote .right { gap: 0; } .remote .right button { flex: none; } .remote #now .top button { min-width: 44px; }
+  .remote .ctl .btns { gap: 2px; } .remote .btn, .remote .side .btn { min-height: 46px; } .remote .side .btn.dots { width: 46px; }
+  .remote .row, .remote .row.cov { grid-template-columns: 44px minmax(0, 1fr) 44px 50px 44px; gap: 8px; } .remote .row .comp { display: none; }
+  .remote .row :is(.num, .heart, .more) { height: 48px; } .remote .row .more, .remote .qi .x { opacity: 1; } .remote .row .num svg, .remote .card .go { display: none; } .remote .row:not(.cov) .num span { display: inline; }
+  .remote .qi { min-height: 56px; } .remote .qi .x { min-height: 44px; } .remote .qi .x { display: grid; place-items: center; }
+  .remote .tuned { grid-template-columns: 20px minmax(0, 1fr) 44px; padding: 2px 2px 2px 14px; } .remote .tuned button { height: 44px; display: grid; place-items: center; }
+  .remote #pop button { padding: 12px 16px; min-height: 46px; } .remote .bio button { min-height: 44px; } .remote .find #search, .remote .tools input { font-size: 16px; }
+  .remote .track { --knob: 28px; } .remote .track input { inset-block: -8px; height: calc(100% + 16px); }
+  .remote .track:not(.has) input::-webkit-slider-thumb { height: 14px; margin-top: -5.5px; background: radial-gradient(circle, var(--text) 7px, transparent 7.5px); border-radius: 0; } .remote .track.has input::-webkit-slider-thumb { background-size: 2px calc(100% - 16px); }
+} }
+/* 橫放的手機：高度只有三百多，選單、搜尋、播放列各縮成一條，左右避開瀏海。 */
+@media (max-height: 479px) {
+  .remote { --l: calc(12px + env(safe-area-inset-left)); --r: calc(12px + env(safe-area-inset-right)); --side: calc(var(--l) + 8px); --right: calc(var(--r) + 8px); --low: calc(6px + env(safe-area-inset-bottom)); --head: 62px; --foot: 90px; }
+  .remote #top { height: 58px; padding: 0 var(--r) 0 var(--l); } .remote #nav { top: 6px; left: var(--l); translate: none; padding: 1px; } .remote #nav a { padding: 0 13px; }
+  .remote #main { padding-top: 66px; padding-bottom: calc(var(--low) + 76px); } .remote h1 { font-size: 28px; } .remote #main h2 { font-size: 20px; margin: 26px 0 12px; } .remote #main .head h2 { margin: 0 auto 0 0; } .remote .head { margin: 0 0 14px; } .remote .jump { top: -8px; }
+  .remote #bar { bottom: var(--low); height: 62px; width: calc(100% - var(--l) - var(--r)); left: var(--l); translate: none; grid-template: minmax(0, 1fr) / minmax(120px, 1fr) minmax(0, 2.4fr) auto; padding: 0 8px 0 5px; gap: 8px; border-radius: 16px; } .remote .now { gap: 10px; } .remote .now :is(img, .nocover) { width: 48px; height: 48px; } .remote .seek { flex: 1; gap: 10px; padding: 0; font-size: 12px; } .remote .ctl { display: flex; align-items: center; gap: 10px; } .remote .right { grid-area: auto; }
+  .remote #queue { inset: 6px var(--r) calc(var(--low) + 68px) auto; padding-top: 6px; } .remote :is(#toast, #far) { bottom: calc(var(--low) + 72px); } .remote body.playing #top { display: none; }
+  .remote #pop { max-height: calc(100dvh - 16px - env(safe-area-inset-bottom)); } .remote dialog { max-height: calc(100dvh - 12px - env(safe-area-inset-bottom)); overflow: hidden; } .remote dialog header { padding: 6px 16px 4px 24px; }
+  .remote .hero { grid-template-columns: 190px minmax(0, 1fr); gap: 28px; min-height: 0; } .remote .hero h1 { font-size: 26px; -webkit-line-clamp: 2; } .remote .hero p { font-size: 16px; margin-top: 6px; } .remote .acts { margin: 14px 0; }
+  .remote .album { grid-template-columns: 230px minmax(0, 1fr); gap: 26px; } .remote .side img.cover { max-height: 190px; margin: 0 auto; } .remote .side .art { max-width: 190px; } .remote .side .btn { padding: 0 11px; } .remote .album .rows { margin-top: 12px; }
+  .remote .person { margin-top: -66px; padding-top: 66px; } .remote .person header { min-height: 210px; } .remote .person h1 { font-size: 34px; }
+  .remote #now .top { top: 6px; left: var(--l); right: var(--r); } .remote #now .stage, .remote #now.silent .stage { padding: 54px var(--right) calc(var(--low) + 72px) var(--side); gap: 24px; } .remote #now .stage { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
+  .remote #now.silent .stage { grid-template-columns: minmax(0, 1fr); }
+  .remote #now .staff { display: none; } .remote #now h1 { font-size: 20px; margin-top: 8px; } .remote #now .about { gap: 2px; } .remote #now .about > .who { font-size: 15px; max-height: 1.5em; }
+  .remote #now .lead > .cover { max-height: calc(100dvh - 240px); min-height: 90px; } .remote #now .lead > .nocover { width: calc(100dvh - 240px); min-width: 90px; font-size: 14px; padding: 8px; }
+  .remote #now.silent .lead { grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; justify-content: center; text-align: left; } .remote #now.silent h1 { font-size: 26px; margin: 0; } .remote #now.silent .lead > .cover { max-height: calc(100dvh - 150px - env(safe-area-inset-bottom)); max-width: 40vw; } .remote #now.silent .lead > .nocover { width: calc(100dvh - 160px); }
+  .remote #now .words { height: calc(100dvh - 140px); } .remote #now .words button { font-size: 20px; }
+}
+.getting.lost { grid-template-columns: minmax(0, 1fr) auto; } .getting.lost[hidden] { display: none; } .getting.lost span:first-child { white-space: normal; }
+.remote .row.pack { grid-template-columns: 44px minmax(0, 1fr) auto 44px; } .remote .row.pack .what { color: inherit; } .remote .row.pack .time { display: block; }

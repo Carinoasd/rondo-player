@@ -1,0 +1,69 @@
+{
+ "data": {
+  "Page": {
+   "characters": [
+    {
+     "id": 900205,
+     "name": {
+      "native": "千石撫子",
+      "full": "Nadeko Sengoku",
+      "alternative": []
+     },
+     "siteUrl": "https://anilist.co/character/900205",
+     "media": {
+      "edges": [
+       {
+        "node": {
+         "id": 900011,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "native": "化物語",
+          "romaji": "Bakemonogatari"
+         },
+         "siteUrl": "https://anilist.co/anime/900011",
+         "startDate": {
+          "year": 2009
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900104,
+          "name": {
+           "native": "花澤香菜",
+           "full": "Kana Hanazawa"
+          }
+         }
+        ]
+       },
+       {
+        "node": {
+         "id": 900012,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "native": "架空の続編",
+          "romaji": "Kakuu no Zokuhen"
+         },
+         "siteUrl": "https://anilist.co/anime/900012",
+         "startDate": {
+          "year": 2012
+         }
+        },
+        "voiceActors": [
+         {
+          "id": 900104,
+          "name": {
+           "native": "花澤香菜",
+           "full": "Kana Hanazawa"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

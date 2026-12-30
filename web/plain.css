@@ -1,0 +1,36 @@
+/* 素色背景：夜場的純黑、書架的純白。只在 <html data-plain> 時有效，選擇由 look.js 套用。
+   層次只靠間距與細線：--line 在底色上有 3:1，封面和背景同色時也看得出邊界（tests/test_shelf.py 會檢查）。 */
+:root[data-plain]:not([data-look]) { --base: #000; --glass: #000; --dock: #000; --panel: #000; --lift: #ffffff14; --over: #ffffff29; --hover: #ffffff14; --line: #5c5c5c; }
+:root[data-plain][data-look=shelf] { --base: #fff; --glass: #fff; --dock: #fff; --panel: #fff; --board: #c3ccce; --line: #87949a; }
+
+:where(:root[data-plain]) {
+  #air { display: none; }
+  .card .art, .row .num :is(img, .nocover), .now :is(img, .nocover), .qi :is(img, .nocover), .hero .cover, .side .cover, #now .lead > .cover, img.face { box-shadow: 0 0 0 1px var(--line); }
+  /* 這兩處的封面照原比例放，線要貼著圖，不是貼著外框 */
+  .side img.cover, #now .lead > img.cover { box-shadow: none; filter: drop-shadow(1px 0 var(--line)) drop-shadow(-1px 0 var(--line)) drop-shadow(0 1px var(--line)) drop-shadow(0 -1px var(--line)); }
+  .cover, .nocover, #now .lead > .nocover, .face { background: var(--base); } div.face { box-shadow: inset 0 0 0 1px var(--line); }
+  #pop, dialog { box-shadow: 0 0 0 1px var(--line); }
+}
+
+:where(:root[data-plain]:not([data-look])) {
+  #nav, .find, .tail :is(.set, .back), #scan, #bar, #queue { box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: none; }
+  .tail .set[aria-current] { box-shadow: none; }
+  input[type=search], input[type=text], input[type=number], textarea, .choose, .btn, .bubbles a, .tuned, input[type=checkbox] { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+  #search, .cmd input { box-shadow: none; } input::file-selector-button { background: none; border: 1px solid var(--line); }
+  .btn:hover, .choose:hover, .choose[aria-expanded=true] { background: var(--over); } .btn.main, .btn.main:hover, .btn[aria-pressed=true], .bubbles a:hover, input[type=checkbox]:checked { background: #fff; box-shadow: none; }
+  #pop { background: #000; } .curve { box-shadow: inset 0 0 0 1px var(--line); }
+  &.remote { #nav { background: #000; box-shadow: 0 -1px var(--line); } #bar { background: #000; } .find, #top .set { background: #000; } }
+}
+
+:where(:root[data-plain][data-look=shelf]) {
+  input[type=search], input[type=text], input[type=number], textarea, .choose { border-color: var(--line); } #search { border: 0; }
+  .nocover { box-shadow: inset 0 0 0 1px var(--line), inset 6px 0 var(--board); }
+  /* 層板改用線畫 */
+  .strip:has(.book) { background-image: linear-gradient(var(--text) 1px, var(--base) 1px 9px, var(--line) 9px); }
+  .board { border-bottom-color: transparent; background: linear-gradient(var(--text) 1px, var(--base) 1px 9px, var(--line) 9px) left bottom / 100% 10px no-repeat border-box; }
+  .spine { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c), #000 40%); }
+  .pull, .case { box-shadow: 0 0 0 1px var(--line); } .pull .cover { border-right: 1px solid var(--line); } .pull .nocover { background: var(--c); box-shadow: none; }
+  .case img.cover, #now .lead .case img.cover { box-shadow: none; filter: none; } .portrait img { box-shadow: 0 0 0 1px var(--line); } .case .nocover, #now .lead .case .nocover { background: var(--c); box-shadow: inset 0 0 0 20px var(--c), inset 0 0 0 21px var(--f); }
+  .tab { box-shadow: inset 0 3px var(--hot), inset 0 0 0 1px var(--line); }
+  #bar, #queue, .curve { border-color: var(--line); } .btn:hover { background: var(--hover); }
+}

@@ -1,0 +1,76 @@
+# Mac 小檢查工具的編譯。先放在這裡不會執行；要用時改名放進
+# .github/workflows/mac-check.yml。手動觸發要等這個檔案在預設分支上才會出現按鈕。
+#
+# 估計（沒有在 Mac 上量過）：編 2～3 分鐘、測試 2 分鐘、其他 1 分鐘，一次大約 6 分鐘；不勾測試約 4 分鐘。
+# Mac 的 runner 每分鐘 0.062 美元（GitHub 2026-12 的價目表，是 Linux 的十倍），一次約 0.4 美元，從每月的額度扣。
+name: Mac 小檢查
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 在 Mac 上也跑一次測試（多約 2 分鐘）
+        type: boolean
+        default: true
+
+concurrency:
+  group: mac-check
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # 舊一點的 Mac 也打得開；Apple 晶片的 Mac 最舊就是 11
+  MACOSX_DEPLOYMENT_TARGET: '11.0'
+
+jobs:
+  check:
+    runs-on: macos-15 # Apple 晶片
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: rustup target add aarch64-apple-darwin
+      - run: cargo build --locked --release -p rondo-check --target aarch64-apple-darwin
+      - name: 測試（對模擬的播放機）
+        if: inputs.test
+        run: |
+          cargo test --locked -p rondo-check --lib
+          # 只跑完整走一遍的幾個；「每個畫面都按停止」要七分鐘，在 Linux 上跑過就好
+          cargo test --locked -p rondo-check --test whole -- whole refused nobody_there own_songs
+      - name: 包起來
+        run: |
+          set -euo pipefail
+          d="out/Rondo 小檢查"
+          mkdir -p "$d"
+          cp target/aarch64-apple-darwin/release/rondo-check "$d/rondo-check"
+          cp check/mac/open.command "$d/打開小檢查.command"
+          cp check/mac/readme.txt "$d/先看這個.txt"
+          chmod +x "$d/rondo-check" "$d/打開小檢查.command"
+          # 沒有 Apple 的簽章；Apple 晶片連沒簽的都不給跑，所以要有這種只證明沒壞掉的
+          codesign --force --sign - "$d/rondo-check"
+          codesign --verify --strict "$d/rondo-check"
+          file "$d/rondo-check" | grep -q arm64
+          # 用 ditto，中文檔名與「可以執行」的記號才會留著
+          ditto -c -k --keepParent "$d" "out/Rondo-check-mac.zip"
+      - name: 解開來開開看
+        run: |
+          set -euo pipefail
+          mkdir try && ditto -x -k out/Rondo-check-mac.zip try
+          "try/Rondo 小檢查/rondo-check" --no-open --port 8791 > log.txt &
+          pid=$!
+          for i in $(seq 20); do grep -q 'http://127' log.txt && break; sleep 0.5; done
+          url=$(grep -o 'http://127[^ ]*' log.txt)
+          curl -sSf "$url" | grep -q 'Rondo 小檢查'
+          curl -sSf "${url}state" | grep -q '"steps"'
+          kill -TERM $pid
+          wait $pid
+      # 下載下來是 zip 裡面再一個 Rondo-check-mac.zip，把裡面那個給要測的人
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rondo-check-mac
+          path: out/Rondo-check-mac.zip
+          if-no-files-found: error
+          retention-days: 14

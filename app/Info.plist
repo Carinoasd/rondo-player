@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Tauri 打包 Mac 版時合併進 .app 的 Info.plist，這裡的值優先；其他欄位由 tauri.conf.json 產生。
+     說明文字要多語言時：在 en.lproj/InfoPlist.strings 等檔案寫 "鍵" = "文字";，再用 bundle.macOS.files 放到 Resources/en.lproj/ -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh-Hant</string>
+	<!-- 介面有的語言；選資料夾的視窗等系統畫面照這個挑 -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hant</string>
+		<string>zh-Hans</string>
+		<string>ja</string>
+		<string>en</string>
+	</array>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.music</string>
+	<!-- 視窗載入的是 http://127.0.0.1:埠；macOS 14 起，IP 位址沒有這項就不能用 http -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<!-- macOS 15 起第一次連到區域網路時會問；被別人連進來不用問，但找播放機要 -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Rondo 用它找到家裡的網路播放機，並讓你的手機連進來聽歌。</string>
+	<!-- 沒有沙盒也有效：第一次讀這些位置時系統會問。用選擇視窗挑的資料夾不會問 -->
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>你的音樂資料夾在桌面。Rondo 只讀取歌曲，不會更動檔案。</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>你的音樂資料夾在「文件」裡。Rondo 只讀取歌曲，不會更動檔案。</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>你的音樂資料夾在「下載項目」裡。Rondo 只讀取歌曲，不會更動檔案。</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>你的音樂資料夾在外接磁碟上。Rondo 只讀取歌曲，不會更動檔案。</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>你的音樂資料夾在網路磁碟上。Rondo 只讀取歌曲，不會更動檔案。</string>
+</dict>
+</plist>

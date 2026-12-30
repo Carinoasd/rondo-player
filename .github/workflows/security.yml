@@ -1,0 +1,36 @@
+name: 元件安全
+
+# 只用 Linux 查已公開的弱點，不編譯。排程只有這個檔案在預設分支時才會執行
+on:
+  pull_request:
+    paths: [Cargo.lock, requirements.txt, app/get-mpv.ps1, app/licenses/mpv/README.txt, core/src/player.rs, core/src/eq.rs, core/src/stream.rs, core/src/loudness.rs, .github/check-mpv.py, .github/reviewed-ffmpeg.txt, .github/workflows/security.yml]
+  schedule:
+    - cron: '17 21 * * 0' # 台灣時間每週一早上
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Rust 套件
+        run: |
+          v=cargo-audit-x86_64-unknown-linux-musl-v0.22.0
+          curl -sSfL --retry 5 --retry-all-errors -o audit.tgz "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.22.0/$v.tgz"
+          echo '0ea7a15f67d5007af5bd18f89be38a90ebd004f149dc36ebfab0aedba24cbb4f  audit.tgz' | sha256sum -c
+          tar xzf audit.tgz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$v/cargo-audit" audit
+      # CVE-2026-137940 在 Pillow 的 ImageMath，還沒有修正版；Python 版沒有用到 ImageMath
+      - name: Python 套件
+        if: ${{ !cancelled() }}
+        run: |
+          pipx run pip-audit==2.10.1 -r requirements.txt --ignore-vuln CVE-2026-137940
+      - name: 內附的 mpv
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/check-mpv.py

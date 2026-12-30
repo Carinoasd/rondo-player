@@ -1,0 +1,871 @@
+{
+ "works": [
+  {
+   "id": 1,
+   "title": "星空戦記甲号",
+   "year": 2001,
+   "songs": [
+    {
+     "id": 101,
+     "title": "夜明けの歌春",
+     "artist": "歌手甲組",
+     "use": "op",
+     "date": "2001-04-20",
+     "disc": "夜明けの歌春"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "星空戦記乙号",
+   "year": 2002,
+   "songs": [
+    {
+     "id": 201,
+     "title": "夜明けの歌夏",
+     "artist": "歌手乙組",
+     "use": "op",
+     "date": "2002-04-20",
+     "disc": "夜明けの歌夏"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "星空戦記丙号",
+   "year": 2003,
+   "songs": [
+    {
+     "id": 301,
+     "title": "夜明けの歌秋",
+     "artist": "歌手丙組",
+     "use": "op",
+     "date": "2003-04-20",
+     "disc": "夜明けの歌秋"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "星空戦記丁号",
+   "year": 2004,
+   "songs": [
+    {
+     "id": 401,
+     "title": "夜明けの歌冬",
+     "artist": "歌手丁組",
+     "use": "op",
+     "date": "2004-04-20",
+     "disc": "夜明けの歌冬"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "星空戦記戊号",
+   "year": 2005,
+   "songs": [
+    {
+     "id": 501,
+     "title": "夜明けの歌朝",
+     "artist": "歌手戊組",
+     "use": "op",
+     "date": "2005-04-20",
+     "disc": "夜明けの歌朝"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "星空戦記己号",
+   "year": 2006,
+   "songs": [
+    {
+     "id": 601,
+     "title": "夜明けの歌夕",
+     "artist": "歌手己組",
+     "use": "op",
+     "date": "2006-04-20",
+     "disc": "夜明けの歌夕"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "字形の庭",
+   "year": 2019,
+   "songs": [
+    {
+     "id": 701,
+     "title": "紅蓮華",
+     "artist": "梨沙歌",
+     "use": "op",
+     "date": "2019-04-20",
+     "disc": "紅蓮華"
+    },
+    {
+     "id": 702,
+     "title": "歌姫",
+     "artist": "中森秋",
+     "use": "ed",
+     "date": "2019-04-20",
+     "disc": "歌姫"
+    },
+    {
+     "id": 703,
+     "title": "嵐の姫君",
+     "artist": "嵐子",
+     "use": "in",
+     "date": "2019-04-20",
+     "disc": "嵐の姫君"
+    },
+    {
+     "id": 704,
+     "title": "産声",
+     "artist": "産子",
+     "use": "in",
+     "date": "2019-04-20",
+     "disc": "産声"
+    },
+    {
+     "id": 705,
+     "title": "歳月",
+     "artist": "歳子",
+     "use": "in",
+     "date": "2019-04-20",
+     "disc": "歳月"
+    },
+    {
+     "id": 706,
+     "title": "謳歌",
+     "artist": "謳子",
+     "use": "in",
+     "date": "2019-04-20",
+     "disc": "謳歌"
+    },
+    {
+     "id": 707,
+     "title": "蒼藍",
+     "artist": "藍子",
+     "use": "in",
+     "date": "2019-04-20",
+     "disc": "蒼藍"
+    },
+    {
+     "id": 708,
+     "title": "嘘",
+     "artist": "シド風",
+     "use": "ed",
+     "date": "2019-04-20",
+     "disc": "嘘"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "使徒の街",
+   "year": 1995,
+   "songs": [
+    {
+     "id": 801,
+     "title": "残酷な天使のテーゼ",
+     "artist": "高橋洋子",
+     "use": "op",
+     "date": "1995-04-20",
+     "disc": "残酷な天使のテーゼ"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "槍の街",
+   "year": 1996,
+   "songs": [
+    {
+     "id": 901,
+     "title": "無慈悲な悪魔の論文",
+     "artist": "高橋洋介",
+     "use": "op",
+     "date": "1996-04-20",
+     "disc": "無慈悲な悪魔の論文"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "羅馬字の丘",
+   "year": 2009,
+   "songs": [
+    {
+     "id": 1001,
+     "title": "深愛",
+     "artist": "水樹奈々",
+     "use": "op",
+     "date": "2009-04-20",
+     "disc": "深愛"
+    },
+    {
+     "id": 1002,
+     "title": "鳥の詩",
+     "artist": "リア",
+     "use": "ed",
+     "date": "2009-04-20",
+     "disc": "鳥の詩"
+    },
+    {
+     "id": 1003,
+     "title": "紅蓮の弓矢",
+     "artist": "地平線",
+     "use": "in",
+     "date": "2009-04-20",
+     "disc": "紅蓮の弓矢"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "花見の丘",
+   "year": 2005,
+   "songs": [
+    {
+     "id": 1101,
+     "title": "桜",
+     "artist": "小渕黒田",
+     "use": "op",
+     "date": "2005-04-20",
+     "disc": "桜"
+    },
+    {
+     "id": 1102,
+     "title": "ひまわりのやくそく",
+     "artist": "秦基",
+     "use": "ed",
+     "date": "2005-04-20",
+     "disc": "ひまわりのやくそく"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "一字の丘",
+   "year": 2010,
+   "songs": [
+    {
+     "id": 1201,
+     "title": "虹",
+     "artist": "電気溝",
+     "use": "op",
+     "date": "2010-04-20",
+     "disc": "虹"
+    },
+    {
+     "id": 1202,
+     "title": "楓",
+     "artist": "洋梨団",
+     "use": "ed",
+     "date": "2010-04-20",
+     "disc": "楓"
+    },
+    {
+     "id": 1203,
+     "title": "絆",
+     "artist": "亀和",
+     "use": "in",
+     "date": "2010-04-20",
+     "disc": "絆"
+    },
+    {
+     "id": 1204,
+     "title": "光",
+     "artist": "宇多",
+     "use": "in",
+     "date": "2010-04-20",
+     "disc": "光"
+    },
+    {
+     "id": 1205,
+     "title": "蕾",
+     "artist": "小渕",
+     "use": "in",
+     "date": "2010-04-20",
+     "disc": "蕾"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "一軌の丘",
+   "year": 2003,
+   "songs": [
+    {
+     "id": 1301,
+     "title": "星の歌の夜",
+     "artist": "星子",
+     "use": "op",
+     "date": "2003-04-20",
+     "disc": "星の歌の夜"
+    },
+    {
+     "id": 1302,
+     "title": "雪の歌の朝",
+     "artist": "雪子",
+     "use": "ed",
+     "date": "2003-04-20",
+     "disc": "星の歌の夜"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "蝶の丘",
+   "year": 1999,
+   "songs": [
+    {
+     "id": 1401,
+     "title": "Butter-Fly Wing",
+     "artist": "和田光治",
+     "use": "op",
+     "date": "1999-04-20",
+     "disc": "Butter-Fly Wing"
+    },
+    {
+     "id": 1402,
+     "title": "Rising Hopes",
+     "artist": "リサ子",
+     "use": "ed",
+     "date": "1999-04-20",
+     "disc": "Rising Hopes"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "漢訳の丘",
+   "year": 2014,
+   "songs": [
+    {
+     "id": 1501,
+     "title": "打上の花火",
+     "artist": "DAO",
+     "use": "op",
+     "date": "2014-04-20",
+     "disc": "打上の花火"
+    },
+    {
+     "id": 1502,
+     "title": "夜に駆けろ",
+     "artist": "夜遊組",
+     "use": "ed",
+     "date": "2014-04-20",
+     "disc": "夜に駆けろ"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "沒有的丘",
+   "year": 2012,
+   "songs": [
+    {
+     "id": 1601,
+     "title": "Starlight Road",
+     "artist": "星組",
+     "use": "op",
+     "date": "2012-04-20",
+     "disc": "Star"
+    },
+    {
+     "id": 1602,
+     "title": "夏の歌だけ feat. 乙",
+     "artist": "甲山",
+     "use": "ed",
+     "date": "2012-04-20",
+     "disc": "夏の歌だけ feat. 乙"
+    },
+    {
+     "id": 1603,
+     "title": "消えた手紙",
+     "artist": "白川静",
+     "use": "in",
+     "date": "2012-04-20",
+     "disc": "消えた手紙"
+    }
+   ]
+  }
+ ],
+ "library": [
+  {
+   "title": "オープニングテーマ",
+   "artist": "",
+   "album": "TVアニメ「星空戦記甲号」オリジナルサウンドトラック",
+   "year": 2001,
+   "dur": 240,
+   "path": "/審查/0/x0.flac"
+  },
+  {
+   "title": "オープニングテーマ (TVサイズ)",
+   "artist": "",
+   "album": "TVアニメ「星空戦記乙号」オリジナルサウンドトラック",
+   "year": 2002,
+   "dur": 240,
+   "path": "/審查/1/x1.flac"
+  },
+  {
+   "title": "主題歌",
+   "artist": "",
+   "album": "TVアニメ「星空戦記丙号」オリジナルサウンドトラック",
+   "year": 2003,
+   "dur": 240,
+   "path": "/審查/2/x2.flac"
+  },
+  {
+   "title": "Opening 1",
+   "artist": "",
+   "album": "TVアニメ「星空戦記丁号」オリジナルサウンドトラック",
+   "year": 2004,
+   "dur": 240,
+   "path": "/審查/3/x3.flac"
+  },
+  {
+   "title": "NCED",
+   "artist": "",
+   "album": "TVアニメ「星空戦記戊号」オリジナルサウンドトラック",
+   "year": 2005,
+   "dur": 240,
+   "path": "/審查/4/x4.flac"
+  },
+  {
+   "title": "OP1",
+   "artist": "",
+   "album": "TVアニメ「星空戦記己号」オリジナルサウンドトラック",
+   "year": 2006,
+   "dur": 240,
+   "path": "/審查/5/x5.flac"
+  },
+  {
+   "title": "红莲华",
+   "artist": "梨沙歌",
+   "album": "鬼",
+   "year": 2019,
+   "dur": 240,
+   "path": "/審查/6/x6.flac"
+  },
+  {
+   "title": "歌姬",
+   "artist": "中森秋",
+   "album": "精選",
+   "year": 2010,
+   "dur": 240,
+   "path": "/審查/7/x7.flac"
+  },
+  {
+   "title": "嵐之姬君",
+   "artist": "嵐子",
+   "album": "精選",
+   "year": 2015,
+   "dur": 240,
+   "path": "/審查/8/x8.flac"
+  },
+  {
+   "title": "產聲",
+   "artist": "産子",
+   "album": "精選",
+   "year": 2015,
+   "dur": 240,
+   "path": "/審查/9/x9.flac"
+  },
+  {
+   "title": "歲月",
+   "artist": "歳子",
+   "album": "精選",
+   "year": 2015,
+   "dur": 240,
+   "path": "/審查/10/x10.flac"
+  },
+  {
+   "title": "讴歌",
+   "artist": "謳子",
+   "album": "精選",
+   "year": 2015,
+   "dur": 240,
+   "path": "/審查/11/x11.flac"
+  },
+  {
+   "title": "苍蓝",
+   "artist": "藍子",
+   "album": "精選",
+   "year": 2015,
+   "dur": 240,
+   "path": "/審查/12/x12.flac"
+  },
+  {
+   "title": "噓",
+   "artist": "シド風",
+   "album": "精選",
+   "year": 2009,
+   "dur": 240,
+   "path": "/審查/13/x13.flac"
+  },
+  {
+   "title": "A Cruel Angel's Thesis",
+   "artist": "Yoko Takahashi",
+   "album": "Best Anime 2015",
+   "year": 2015,
+   "dur": 240,
+   "path": "/審查/14/x14.flac"
+  },
+  {
+   "title": "A Merciless Devil's Essay",
+   "artist": "高橋洋介",
+   "album": "歌集",
+   "year": 2009,
+   "dur": 240,
+   "path": "/審查/15/x15.flac"
+  },
+  {
+   "title": "夜の歌い手",
+   "artist": "高橋洋介",
+   "album": "歌集",
+   "year": 2009,
+   "dur": 240,
+   "path": "/審查/16/x16.flac"
+  },
+  {
+   "title": "朝の歌い手",
+   "artist": "高橋洋介",
+   "album": "歌集",
+   "year": 2009,
+   "dur": 240,
+   "path": "/審查/17/x17.flac"
+  },
+  {
+   "title": "昼の歌い手",
+   "artist": "高橋洋介",
+   "album": "歌集",
+   "year": 2009,
+   "dur": 240,
+   "path": "/審查/18/x18.flac"
+  },
+  {
+   "title": "Shin'ai",
+   "artist": "Nana Mizuki",
+   "album": "Best 2018",
+   "year": 2018,
+   "dur": 240,
+   "path": "/審查/19/x19.flac"
+  },
+  {
+   "title": "Tori no Uta",
+   "artist": "V.A.",
+   "album": "Songs",
+   "year": 2000,
+   "dur": 240,
+   "path": "/審查/20/x20.flac"
+  },
+  {
+   "title": "Guren no Yumiya",
+   "artist": "",
+   "album": "Songs",
+   "year": 2013,
+   "dur": 240,
+   "path": "/審查/21/x21.flac"
+  },
+  {
+   "title": "さくら",
+   "artist": "小渕黒田",
+   "album": "全部",
+   "year": 2012,
+   "dur": 240,
+   "path": "/審查/22/x22.flac"
+  },
+  {
+   "title": "向日葵の約束",
+   "artist": "秦基",
+   "album": "全部",
+   "year": 2016,
+   "dur": 240,
+   "path": "/審查/23/x23.flac"
+  },
+  {
+   "title": "虹 (TV Size)",
+   "artist": "Denki Groove",
+   "album": "X",
+   "year": 2010,
+   "dur": 240,
+   "path": "/審查/24/x24.flac"
+  },
+  {
+   "title": "楓 / 洋梨団",
+   "artist": "Younashi",
+   "album": "Y",
+   "year": 2010,
+   "dur": 240,
+   "path": "/審查/25/x25.flac"
+  },
+  {
+   "title": "絆 -Album Ver.-",
+   "artist": "",
+   "album": "Z",
+   "year": 2010,
+   "dur": 240,
+   "path": "/審查/26/x26.flac"
+  },
+  {
+   "title": "Track 01",
+   "artist": "",
+   "album": "W",
+   "year": 0,
+   "dur": 240,
+   "path": "/光/宇多 - 光.mp3"
+  },
+  {
+   "title": "小渕 - 蕾",
+   "artist": "",
+   "album": "V",
+   "year": 2010,
+   "dur": 240,
+   "path": "/審查/28/x28.flac"
+  },
+  {
+   "title": "星の歌の夜",
+   "artist": "星子",
+   "album": "星の歌の夜",
+   "year": 2003,
+   "dur": 1500,
+   "path": "/審查/29/x29.flac"
+  },
+  {
+   "title": "バターフライ・ウイング",
+   "artist": "",
+   "album": "歌",
+   "year": 0,
+   "dur": 240,
+   "path": "/審查/30/x30.flac"
+  },
+  {
+   "title": "ライジングホープス",
+   "artist": "V.A.",
+   "album": "歌",
+   "year": 2016,
+   "dur": 240,
+   "path": "/審查/31/x31.flac"
+  },
+  {
+   "title": "升起的煙花",
+   "artist": "DAO",
+   "album": "打上の花火",
+   "year": 2017,
+   "dur": 240,
+   "path": "/審查/32/x32.flac"
+  },
+  {
+   "title": "向夜晚奔去",
+   "artist": "夜遊組",
+   "album": "夜",
+   "year": 2014,
+   "dur": 240,
+   "path": "/審查/33/x33.flac"
+  },
+  {
+   "title": "Star",
+   "artist": "星組",
+   "album": "Star",
+   "year": 2012,
+   "dur": 240,
+   "path": "/審查/34/x34.flac"
+  },
+  {
+   "title": "夏の歌だけ",
+   "artist": "甲山",
+   "album": "甲山 LIVE TOUR 2016",
+   "year": 2016,
+   "dur": 240,
+   "path": "/審查/35/x35.flac"
+  },
+  {
+   "title": "Morning",
+   "artist": "白川静",
+   "album": "朝",
+   "year": 2003,
+   "dur": 240,
+   "path": "/審查/36/x36.flac"
+  }
+ ],
+ "want": [
+  {
+   "song": 101,
+   "say": "held",
+   "why": "usage_only"
+  },
+  {
+   "song": 201,
+   "say": "held",
+   "why": "usage_only"
+  },
+  {
+   "song": 301,
+   "say": "held",
+   "why": "usage_only"
+  },
+  {
+   "song": 401,
+   "say": "held",
+   "why": "usage_only"
+  },
+  {
+   "song": 501,
+   "say": "held",
+   "why": "usage_only"
+  },
+  {
+   "song": 601,
+   "say": "held",
+   "why": "usage_only"
+  },
+  {
+   "song": 701,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 702,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 703,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 704,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 705,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 706,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 707,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 708,
+   "say": "held",
+   "why": "zh_glyph"
+  },
+  {
+   "song": 801,
+   "say": "held",
+   "why": "english_in_best"
+  },
+  {
+   "song": 901,
+   "say": "held",
+   "why": "english_in_native"
+  },
+  {
+   "song": 1001,
+   "say": "held",
+   "why": "romaji_other_year"
+  },
+  {
+   "song": 1002,
+   "say": "held",
+   "why": "romaji_va"
+  },
+  {
+   "song": 1003,
+   "say": "held",
+   "why": "romaji_blank"
+  },
+  {
+   "song": 1101,
+   "say": "held",
+   "why": "kanji_to_kana"
+  },
+  {
+   "song": 1102,
+   "say": "held",
+   "why": "kana_to_kanji"
+  },
+  {
+   "song": 1201,
+   "say": "held",
+   "why": "one_char"
+  },
+  {
+   "song": 1202,
+   "say": "held",
+   "why": "one_char"
+  },
+  {
+   "song": 1203,
+   "say": "held",
+   "why": "one_char"
+  },
+  {
+   "song": 1204,
+   "say": "held",
+   "why": "one_char"
+  },
+  {
+   "song": 1205,
+   "say": "held",
+   "why": "one_char"
+  },
+  {
+   "song": 1301,
+   "say": "have",
+   "why": "whole_disc"
+  },
+  {
+   "song": 1302,
+   "say": "held",
+   "why": "whole_disc_other_singer"
+  },
+  {
+   "song": 1401,
+   "say": "held",
+   "why": "english_to_kana_blank"
+  },
+  {
+   "song": 1402,
+   "say": "held",
+   "why": "english_to_kana_va"
+  },
+  {
+   "song": 1501,
+   "say": "held",
+   "why": "zh_translated"
+  },
+  {
+   "song": 1502,
+   "say": "held",
+   "why": "zh_translated"
+  },
+  {
+   "song": 1601,
+   "say": "lack",
+   "why": "prefix_same_single"
+  },
+  {
+   "song": 1602,
+   "say": "maybe",
+   "why": "live_album"
+  },
+  {
+   "song": 1603,
+   "say": "lack",
+   "why": "same_artist_other"
+  }
+ ]
+}

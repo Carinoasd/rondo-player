@@ -1,0 +1,12 @@
+/* 還缺的歌（missing.js） */
+.gapbox:empty { display: none; }
+.gapbox h3 { margin: 22px 0 6px; font-size: 16px; } .gapbox h3 small, .gap h2 small { margin-left: 12px; color: var(--soft); font-size: 14px; font-weight: 400; }
+.gapbox .from { display: block; margin-top: 10px; color: var(--soft); font-size: 13px; }
+.gaps { list-style: none; margin: 0; padding: 0; }
+.gaps li { display: grid; grid-template-columns: 72px minmax(0, 5fr) minmax(0, 4fr); gap: 2px 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--lift); overflow-wrap: anywhere; }
+.gaps b { font-weight: 500; } .gaps small { margin-left: 12px; color: var(--soft); font-size: 13px; white-space: nowrap; }
+.gaps .by, .gaps .near, .gaps .have .say, .gaps .maybe .say { color: var(--soft); } .gaps .near { grid-column: 2 / -1; font-size: 14px; }
+.gaps .none .say { font-weight: 700; }
+.gaps a:hover, .gap h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gaplist { max-width: 1100px; } .gap { margin-top: 34px; } .gap h2 { margin: 0 0 4px; }
+@media (max-width: 700px) { .gaps li { grid-template-columns: 56px minmax(0, 1fr); gap: 2px 10px; } .gaps .by, .gaps .near { grid-column: 2; font-size: 14px; } }

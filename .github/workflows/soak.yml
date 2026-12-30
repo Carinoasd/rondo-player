@@ -1,0 +1,68 @@
+name: 長時間實測
+
+# 只能手動執行，不隨推送或 PR 執行。pull_request 只是讓 GitHub 認得這個檔案，工作本身會略過
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 要測的分支、標籤或 commit；空白就是執行時選的分支
+        default: ''
+      minutes:
+        description: 幾分鐘
+        default: '60'
+  pull_request:
+    paths: [.github/workflows/soak.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 330
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.version || github.sha }}
+          path: tested
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          workspaces: tested
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            app/vendor/download
+            ffmpeg.7z
+          key: tools-mpv-0.41.0-ffmpeg-9.1
+      - name: 準備 mpv 與 ffmpeg
+        run: |
+          ./app/get-mpv.ps1
+          "RONDO_MPV=$PWD\app\vendor\mpv\mpv.exe" >> $env:GITHUB_ENV
+          if (-not (Test-Path ffmpeg.7z)) {
+            curl.exe -sSfL --retry 5 --retry-all-errors -o ffmpeg.7z https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.7z
+          }
+          if ((Get-FileHash ffmpeg.7z).Hash -ne '835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c') { Remove-Item ffmpeg.7z; throw 'ffmpeg 的雜湊不符' }
+          7z e -y "-o$env:RUNNER_TEMP\ffmpeg" ffmpeg.7z ffmpeg.exe -r | Out-Null
+          "$env:RUNNER_TEMP\ffmpeg" >> $env:GITHUB_PATH
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.13'
+      - run: pip install aiohttp psutil==7.2.2
+      - name: 編譯要測的版本
+        run: cargo build --locked --release -p rondo-core
+        working-directory: tested
+      - name: 實測
+        env:
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          git -C tested log -1 --format='測的是 %H %s'
+          python tests/soak.py tested/target/release/rondo-tool.exe --minutes $env:MINUTES --out soak
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: 長時間實測記錄
+          path: soak

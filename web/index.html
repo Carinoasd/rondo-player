@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rondo</title>
+<script src="/first.js" data-ask="/api/welcome /api/home /api/daily"></script>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/missing.css">
+<link rel="stylesheet" href="/shelf.css">
+<link rel="stylesheet" href="/plain.css">
+<script src="/look.js"></script>
+<link rel="modulepreload" href="/app.js">
+<link rel="modulepreload" href="/ui.js">
+<link rel="modulepreload" href="/items.js">
+<link rel="modulepreload" href="/match.js">
+<link rel="modulepreload" href="/air.js">
+<link rel="modulepreload" href="/shelf.js">
+<link rel="modulepreload" href="/player.js">
+<link rel="modulepreload" href="/pages.js">
+<link rel="modulepreload" href="/playlist.js">
+<link rel="modulepreload" href="/playlist-pick.js">
+<link rel="modulepreload" href="/update.js">
+<link rel="modulepreload" href="/welcome.js">
+<link rel="modulepreload" href="/edit.js">
+<link rel="modulepreload" href="/palette.js">
+<link rel="modulepreload" href="/wave.js">
+<link rel="modulepreload" href="/playlist-tools.js">
+<link rel="modulepreload" href="/queue-drag.js">
+<link rel="modulepreload" href="/settings.js">
+<link rel="modulepreload" href="/far.js">
+<link rel="modulepreload" href="/eq.js">
+<link rel="modulepreload" href="/playlist-rule.js">
+<link rel="modulepreload" href="/playlist-import.js">
+<link rel="modulepreload" href="/report.js">
+<link rel="modulepreload" href="/stats.js">
+<link rel="modulepreload" href="/moved.js">
+<link rel="modulepreload" href="/missing.js">
+<link rel="modulepreload" href="/say.js">
+<link rel="modulepreload" href="/versions.js">
+<link rel="modulepreload" href="/sofa.js">
+</head>
+<body>
+<div id="air" aria-hidden="true"></div>
+<header id="top">
+  <div id="scan" role="status" hidden></div>
+  <nav id="nav" aria-label="主選單" data-t>
+    <a href="#/home" data-t>首頁</a>
+    <a href="#/albums" data-t>專輯</a>
+    <a href="#/people" data-t>人物</a>
+    <a href="#/tracks" data-t>曲目</a>
+    <a href="#/liked" data-t>最愛</a>
+    <a href="#/recent" data-t="選單">最近播放</a>
+    <a href="#/lists" data-t>播放清單</a>
+  </nav>
+  <div class="tail">
+    <button id="update" type="button" hidden></button>
+    <label class="find"><input id="search" type="search" placeholder="搜尋" aria-label="搜尋" autocomplete="off" spellcheck="false" data-t></label>
+    <a class="set" href="#/settings" aria-label="設定" title="設定" data-t></a>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<section id="now" aria-label="播放畫面" tabindex="-1" hidden data-t></section>
+<aside id="queue" aria-label="播放佇列" hidden data-t></aside>
+<footer id="bar" aria-label="播放控制" data-t></footer>
+<div id="pop" role="menu" hidden></div>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

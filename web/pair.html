@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant" class="remote">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e11">
+<title>Rondo</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/remote.css">
+<link rel="stylesheet" href="/shelf.css">
+<link rel="stylesheet" href="/plain.css">
+<script src="/look.js"></script>
+</head>
+<body class="pair">
+<form id="pair">
+  <img src="/icon.svg" alt="">
+  <h1>Rondo</h1>
+  <input id="code" type="text" aria-label="配對碼" placeholder="配對碼" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12" required data-t>
+  <button class="btn main" data-t>配對</button>
+  <p id="wrong" role="alert"></p>
+</form>
+<script type="module" src="/pair.js"></script>
+</body>
+</html>

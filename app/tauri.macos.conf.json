@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "icon": ["icons/mac/icon.icns", "icons/mac/icon.png"],
+    "category": "Music",
+    "macOS": {
+      "minimumSystemVersion": "15.0",
+      "signingIdentity": "-",
+      "hardenedRuntime": false,
+      "files": {
+        "MacOS/mpv": "vendor/mac/mpv",
+        "Resources/licenses": "vendor/mac/licenses"
+      }
+    }
+  }
+}

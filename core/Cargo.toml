@@ -1,0 +1,54 @@
+[package]
+name = "rondo-core"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+name = "rondo_core"
+
+[[bin]]
+name = "rondo-tool"
+path = "src/bin/rondo-tool.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "ws", "query", "matched-path"] }
+base64 = "0.22"
+caseless = "0.2"
+encoding_rs = "0.8"
+fast_image_resize = "6"
+flate2 = "1"
+fastrand = "2"
+getrandom = "0.3"
+if-addrs = "0.14"
+minisign-verify = "0.3"
+qrcodegen = "1"
+quick-xml = "0.42"
+sha2 = "0.11"
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+lumin = { package = "rondo-lumin", path = "../lumin" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+jpeg-encoder = { version = "0.7", features = ["simd"] }
+rayon = "1"
+regex = "1"
+rusqlite = { version = "0.41", features = ["bundled", "backup"] }
+semver = "1"
+serde = "1"
+serde_json = "1"
+sha1 = "0.10"
+tokio = { version = "1", features = ["rt", "net", "io-util", "sync", "time", "macros", "process"] }
+unicode-normalization = "0.1"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier", "gzip"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_JobObjects", "Win32_System_Power", "Win32_System_ProcessStatus", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+lumin = { package = "rondo-lumin", path = "../lumin", features = ["fake"] }
+minisign = "0.9"
+image = { version = "0.25", default-features = false, features = ["png"] }
+tempfile = "3"
+tokio = { version = "1", features = ["test-util"] }

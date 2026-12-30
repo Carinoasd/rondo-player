@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Rondo",
+  "identifier": "rondo.player",
+  "app": { "windows": [], "security": { "csp": null } },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["../rondo.ico"],
+    "publisher": "Rondo",
+    "copyright": "",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "template": "installer.nsi",
+        "languages": ["TradChinese"],
+        "displayLanguageSelector": false,
+        "installerIcon": "../rondo.ico"
+      }
+    }
+  }
+}

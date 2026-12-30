@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant" class="remote">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e11">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rondo">
+<meta name="files" content="{files}">
+<title>Rondo</title>
+<script src="/first.js" data-ask="/api/home /api/daily" data-wait="30000"></script>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/remote.css" media="(max-width: 700px) and (min-height: 480px)">
+<link rel="stylesheet" href="/phone.css">
+<link rel="manifest" href="/phone.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/missing.css">
+<link rel="stylesheet" href="/shelf.css">
+<link rel="stylesheet" href="/plain.css">
+<script src="/look.js"></script>
+<link rel="modulepreload" href="/phone.js">
+<link rel="modulepreload" href="/app.js">
+<link rel="modulepreload" href="/ui.js">
+<link rel="modulepreload" href="/phone-log.js">
+<link rel="modulepreload" href="/phone-engine.js">
+<link rel="modulepreload" href="/phone-store.js">
+<link rel="modulepreload" href="/phone-library.js">
+<link rel="modulepreload" href="/player.js">
+<link rel="modulepreload" href="/phone-drag.js">
+<link rel="modulepreload" href="/pages.js">
+<link rel="modulepreload" href="/items.js">
+<link rel="modulepreload" href="/far.js">
+<link rel="modulepreload" href="/match.js">
+<link rel="modulepreload" href="/air.js">
+<link rel="modulepreload" href="/shelf.js">
+<link rel="modulepreload" href="/playlist.js">
+<link rel="modulepreload" href="/playlist-pick.js">
+<link rel="modulepreload" href="/update.js">
+<link rel="modulepreload" href="/welcome.js">
+<link rel="modulepreload" href="/edit.js">
+<link rel="modulepreload" href="/palette.js">
+<link rel="modulepreload" href="/phone-find.js">
+<link rel="modulepreload" href="/wave.js">
+<link rel="modulepreload" href="/playlist-tools.js">
+<link rel="modulepreload" href="/queue-drag.js">
+<link rel="modulepreload" href="/settings.js">
+<link rel="modulepreload" href="/eq.js">
+<link rel="modulepreload" href="/playlist-rule.js">
+<link rel="modulepreload" href="/playlist-import.js">
+<link rel="modulepreload" href="/report.js">
+<link rel="modulepreload" href="/stats.js">
+<link rel="modulepreload" href="/moved.js">
+<link rel="modulepreload" href="/missing.js">
+<link rel="modulepreload" href="/say.js">
+<link rel="modulepreload" href="/versions.js">
+<link rel="modulepreload" href="/sofa.js">
+</head>
+<body>
+<div id="air" aria-hidden="true"></div>
+<header id="top"><div class="tail"><label class="find"><input id="search" type="search" placeholder="搜尋" aria-label="搜尋" autocomplete="off" spellcheck="false" data-t></label><a class="set" href="#/settings" aria-label="設定" title="設定" data-t></a></div></header>
+<main id="main" tabindex="-1"></main>
+<aside id="queue" aria-label="播放佇列" hidden data-t></aside>
+<section id="now" aria-label="播放畫面" tabindex="-1" hidden data-t></section>
+<footer id="bar" aria-label="播放控制" data-t></footer>
+<nav id="nav" aria-label="主選單" data-t>
+  <a href="#/home" data-t>首頁</a>
+  <a href="#/albums" data-t>專輯</a>
+  <a href="#/people" data-t>人物</a>
+  <a href="#/tracks" data-t>曲目</a>
+  <a href="#/liked" data-t>最愛</a>
+  <a href="#/lists" data-t>清單</a>
+  <a class="extra" href="#/recent" data-t="選單">最近播放</a>
+  <div id="scan" hidden></div>
+</nav>
+<div id="pop" role="menu" hidden></div>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="/phone.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

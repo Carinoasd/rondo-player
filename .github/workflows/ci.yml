@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  pull_request:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+# 有新的提交就取消舊的，不浪費分鐘數
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          cache-on-failure: true
+      - run: cargo clippy --locked -p rondo-core --all-targets -- -D warnings
+      - name: 發布腳本（不編譯、不連網）
+        shell: pwsh
+        run: ./app/release-test.ps1
+
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      RONDO_REQUIRE: 1 # 少了工具就是失敗，不能悄悄略過
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          cache-on-failure: true
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            app/vendor/download
+            ffmpeg.7z
+          key: tools-mpv-0.41.0-ffmpeg-9.1
+      - name: 準備 mpv 與 ffmpeg
+        run: |
+          ./app/get-mpv.ps1
+          "RONDO_MPV=$PWD\app\vendor\mpv\mpv.exe" >> $env:GITHUB_ENV
+          if (-not (Test-Path ffmpeg.7z)) {
+            curl.exe -sSfL --retry 5 --retry-all-errors -o ffmpeg.7z https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.7z
+          }
+          if ((Get-FileHash ffmpeg.7z).Hash -ne '835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c') { Remove-Item ffmpeg.7z; throw 'ffmpeg 的雜湊不符' }
+          7z e -y "-o$env:RUNNER_TEMP\ffmpeg" ffmpeg.7z ffmpeg.exe -r | Out-Null
+          "$env:RUNNER_TEMP\ffmpeg" >> $env:GITHUB_PATH
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt pytest psutil==7.2.2
+      - name: Rust 測試（含真 mpv 無聲播放）
+        run: cargo test --locked --no-fail-fast -p rondo-core
+      - name: Python 版測試與兩版對照
+        if: ${{ !cancelled() }}
+        run: python -m pytest -q tests
+
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          cache-on-failure: true
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: app/vendor/download
+          key: mpv-0.41.0
+      - run: ./app/get-mpv.ps1
+      - run: python app/get-licenses.py
+        env:
+          PYTHONUTF8: 1
+      - run: cargo build --locked --release -p rondo-core
+      - name: 五萬首：閒置不占資源、新專輯 10 秒內出現
+        run: |
+          $env:RONDO_MPV = "$PWD\app\vendor\mpv\mpv.exe"; $env:PYTHONUTF8 = 1
+          python -u tests/bench_watch.py target/release/rondo-tool.exe "$env:RUNNER_TEMP\五萬首" 50000
+      - name: 產生安裝檔
+        working-directory: app
+        run: npx --yes @tauri-apps/cli@2.13.1 build --config installer.json
+      - name: 全新安裝、更新、移除
+        run: ./app/smoke.ps1 -Setup (Get-Item target/release/bundle/nsis/*-setup.exe).FullName -Shot fresh.png
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: Rondo-安裝檔
+          path: |
+            target/release/bundle/nsis/*-setup.exe
+            *.png
+          retention-days: 30
+          compression-level: 0
+
+  # 用臨時金鑰做的安裝檔，只在這裡用，不留下來
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          cache-on-failure: true
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: app/vendor/download
+          key: mpv-0.41.0
+      - run: ./app/get-mpv.ps1
+      - name: 線上更新：正常、竄改、截斷、斷線、降版、頻道、開不起來退回
+        run: ./app/update-test.ps1 -Work "$env:RUNNER_TEMP\update"
+      - name: 發布演練
+        if: ${{ !cancelled() }}
+        run: ./app/release.ps1 -Version 0.9.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: 更新測試紀錄
+          path: |
+            update.png
+            update.log
+          retention-days: 7

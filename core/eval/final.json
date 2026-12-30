@@ -1,0 +1,3245 @@
+{
+ "family": [
+  "渡邊",
+  "渡辺",
+  "廣澤",
+  "齋木",
+  "斎宮",
+  "髙瀬",
+  "高槻",
+  "國枝",
+  "櫻庭",
+  "桜井田",
+  "瀧本",
+  "滝川",
+  "濱嶋",
+  "浜名",
+  "眞鍋",
+  "真壁",
+  "龍造寺",
+  "竜胆",
+  "黒須",
+  "綾瀬川",
+  "霧島",
+  "三枝木",
+  "神代",
+  "藍沢",
+  "相澤",
+  "東雲",
+  "榎戸",
+  "鳴海坂",
+  "小鳥遊",
+  "柊木",
+  "五百旗頭",
+  "朝霧",
+  "遠藤寺",
+  "穂積",
+  "梶ヶ谷",
+  "一ノ瀬",
+  "佐久良",
+  "水無瀬",
+  "月城",
+  "御子柴",
+  "早乙女",
+  "花邑",
+  "雨宮",
+  "白鷺",
+  "真柴",
+  "久遠寺",
+  "篠ノ井",
+  "鷲尾",
+  "九重",
+  "日向野",
+  "椎葉",
+  "若槻",
+  "塔ノ沢",
+  "氷室",
+  "風早",
+  "緑川",
+  "円城寺",
+  "八重樫",
+  "クロイ",
+  "レイモンド",
+  "ヴァレンタイン"
+ ],
+ "given": [
+  "透子",
+  "千紘",
+  "蒼士",
+  "響子",
+  "奏多",
+  "悠真",
+  "詩織里",
+  "朔",
+  "海",
+  "圭一郎",
+  "健吾",
+  "澄香",
+  "咲",
+  "文乃",
+  "律",
+  "慎吾",
+  "剛",
+  "美月",
+  "陽菜子",
+  "紗雪",
+  "結",
+  "凛太郎",
+  "楓",
+  "怜",
+  "真琴",
+  "朱音",
+  "琴葉",
+  "千早",
+  "彩夏",
+  "直哉",
+  "航平",
+  "和樹",
+  "誠司",
+  "瑞希",
+  "雪乃",
+  "伊織",
+  "晶",
+  "望",
+  "優",
+  "遥",
+  "翔子",
+  "みなも",
+  "ゆらら",
+  "ことね",
+  "りつ",
+  "まひろ",
+  "つぐみ",
+  "やよい",
+  "ひなた",
+  "あずさ",
+  "さくら",
+  "めぐみ",
+  "ほのか",
+  "いろは",
+  "すみれ",
+  "のぞみ",
+  "かなで",
+  "ちはや",
+  "こはる",
+  "あおい",
+  "ナツメ",
+  "リツカ",
+  "ミオリ",
+  "カノン",
+  "アリサ",
+  "ヒカル",
+  "レン",
+  "ハル",
+  "ユウ",
+  "メイ",
+  "セイラ",
+  "エリカ",
+  "ルカ",
+  "サラ",
+  "マリナ",
+  "カイ",
+  "ノア",
+  "リオ",
+  "ジュン",
+  "アキラ"
+ ],
+ "latin": [
+  "Lumirei",
+  "KAEDE.N",
+  "nozoMix",
+  "Yurika Hollow",
+  "DJ Pudding",
+  "mellowtone",
+  "Ash Ferrin",
+  "Mirelle",
+  "hana-chi",
+  "SHIZUMA",
+  "Kotetsu",
+  "Rin Averill",
+  "TOHRU-K",
+  "noa.",
+  "Ellie Marchbank",
+  "YUZUKI",
+  "t.sakana",
+  "Orihime D",
+  "JUNO7",
+  "Sora Lindqvist"
+ ],
+ "units": [
+  "☆StarDrop☆",
+  "Re:verie",
+  "放課後エーテル",
+  "七色△クレヨン",
+  "No.13 Parade",
+  "P.O.L.A.R.I.S.",
+  "夜光虫オーケストラ",
+  "トリコ*ロール",
+  "Un;known",
+  "24時のシンデレラ",
+  "ｍｉｌｋ＋",
+  "Clock/Work",
+  "Ne:Mu:Ri",
+  "くじらの骨",
+  "金魚鉢サイダー",
+  "BLUE∞NOTEBOOK",
+  "the Lemon Thieves",
+  "みかづき団",
+  "A-LINER",
+  "ネコ科。",
+  "Q.E.D?",
+  "喫茶ノクターン",
+  "†Ebony Rosary†",
+  "ぱすてる♡ぱれっと部",
+  "LANTERN'S",
+  "10 Minutes Late",
+  "鉄塔少女",
+  "VerteX4",
+  "sugar&bitter",
+  "S.T.R.A.Y",
+  "ラムネ色楽団",
+  "電波塔の下で",
+  "Hz(ヘルツ)",
+  "OVER_DUE",
+  "三日坊主ズ",
+  "Étoile Filante",
+  "Mono/Chrome",
+  "ふたごぼし",
+  "銀河鈍行",
+  "KNOCK! KNOCK!"
+ ],
+ "chars": [
+  "セレナ",
+  "朝比奈ひより",
+  "リュカ",
+  "ミルフィ",
+  "ガルド",
+  "ノエル",
+  "アイリス",
+  "天城玲於",
+  "ティア",
+  "フェリクス",
+  "白雪こはく",
+  "真宵",
+  "イザベラ",
+  "クロエ",
+  "ルゥ",
+  "桃園りんご",
+  "司城あきら",
+  "ジークハルト",
+  "ベルタ",
+  "ココ",
+  "如月まどか",
+  "ヴィオラ",
+  "シャル",
+  "氷川千景",
+  "アルト",
+  "ミュウ",
+  "篝",
+  "花咲つむぎ",
+  "レオニード",
+  "エマ",
+  "キリエ",
+  "三日月ねむ",
+  "オルガ",
+  "ピノ",
+  "ラピス",
+  "藤堂司",
+  "ゼクス",
+  "小町",
+  "ユーフェ",
+  "スピカ",
+  "九条みやび",
+  "ダリア",
+  "トワ",
+  "猫屋敷すず",
+  "ロゼッタ",
+  "日野あかね",
+  "アズール",
+  "鈴蘭",
+  "カシム",
+  "星乃みらい",
+  "フィーネ",
+  "黒羽冴",
+  "マオ",
+  "リーゼロッテ",
+  "春日井なな",
+  "ギル",
+  "ハヅキ",
+  "雪代小夜",
+  "ネモ",
+  "エステル"
+ ],
+ "words": [
+  "空",
+  "星",
+  "雨",
+  "夜",
+  "朝",
+  "夢",
+  "花",
+  "風",
+  "海",
+  "月",
+  "光",
+  "影",
+  "雪",
+  "涙",
+  "恋",
+  "声",
+  "心",
+  "翼",
+  "鏡",
+  "灯",
+  "戦",
+  "剣",
+  "暁",
+  "楽園",
+  "霊",
+  "気配",
+  "黄昏",
+  "黒",
+  "緑",
+  "帰り道",
+  "円舞曲",
+  "伝説",
+  "双子",
+  "学園",
+  "約束",
+  "未来",
+  "記憶",
+  "世界",
+  "永遠",
+  "奇跡",
+  "旅人",
+  "季節",
+  "桜",
+  "青春",
+  "物語",
+  "旋律",
+  "運命",
+  "鼓動",
+  "迷宮",
+  "坂道",
+  "夜明け",
+  "星屑",
+  "蒼穹",
+  "国境",
+  "真実",
+  "竜",
+  "ひかり",
+  "そら",
+  "ゆめ",
+  "きみ",
+  "ぼく",
+  "さよなら",
+  "ありがとう",
+  "ひだまり",
+  "かけら",
+  "ほたる",
+  "きらきら",
+  "ささやき",
+  "まぼろし",
+  "ただいま",
+  "おやすみ",
+  "つばさ",
+  "なみだ",
+  "メロディ",
+  "シグナル",
+  "カナリア",
+  "レゾナンス",
+  "ランデヴー",
+  "プリズム",
+  "エトランゼ",
+  "ノスタルジア",
+  "ワルツ",
+  "キャラバン",
+  "パレード",
+  "シンフォニー",
+  "ステップ",
+  "ハート",
+  "スカイ",
+  "リボン",
+  "クローバー",
+  "ダイアリー",
+  "コンパス",
+  "オルゴール",
+  "フィナーレ",
+  "ドロップ",
+  "マーチ",
+  "Star",
+  "Dream",
+  "Midnight",
+  "Light",
+  "Sky",
+  "Heart",
+  "Rain",
+  "Snow",
+  "Story",
+  "Blue",
+  "Shine",
+  "Forever",
+  "Lantern",
+  "Caramel",
+  "Parade",
+  "Echo",
+  "Wing",
+  "Flower",
+  "Memory",
+  "Runner",
+  "Zero",
+  "Last",
+  "Hello",
+  "Color",
+  "Train"
+ ],
+ "works": [
+  "星詠みのアルカディア",
+  "星詠みのアルカディアII",
+  "放課後ダンジョン食堂",
+  "放課後ダンジョン食堂 第二期",
+  "魔女と灰色の時計塔",
+  "魔女と灰色の時計塔 The Movie -刻限の庭-",
+  "鋼殻のヴァルトラウテ",
+  "鋼殻のヴァルトラウテ:Re",
+  "喫茶ふくろうの事件簿",
+  "ひだまり荘の七人姉妹",
+  "転職したら魔王の秘書でした",
+  "転職したら魔王の秘書でした!!",
+  "銀糸の戦姫",
+  "銀糸の戦姫 ～終焉のフーガ～",
+  "ぽんぽこ♪サーカス団",
+  "少女機関G.E.A.R.",
+  "Cobalt Line",
+  "Cobalt Line: Afterimage",
+  "硝子の国のオペラ",
+  "月曜日の幽霊部員",
+  "月曜日の幽霊部員 おかわり",
+  "竜騎士学園の落第生",
+  "神様、残業中につき",
+  "十三番街のネクロマンサー",
+  "お隣の勇者さんは家事ができない",
+  "カラメル・ラプソディ",
+  "水底図書館",
+  "アトリエ・ノワールの弟子",
+  "電脳巫女ミコト",
+  "電脳巫女ミコト 2nd Season",
+  "百鬼夜行ダイヤ改正",
+  "ゆるふわ登山同好会",
+  "ブレイズ×クロニクル",
+  "ブレイズ×クロニクル III",
+  "最果てのランプ職人",
+  "夕凪コンビニエンス",
+  "ラビット・イン・ザ・シェル",
+  "異国飯店へようこそ",
+  "桜坂将棋クラブ",
+  "虚空のエンフィールド",
+  "虚空のエンフィールド 0 ZERO",
+  "マジカル☆デリバリー",
+  "シンクロ率120%",
+  "ぬいぐるみ探偵モフ",
+  "暁のスカイレイダーズ",
+  "白銀のクラウディア",
+  "箱庭少女は眠らない",
+  "Dolls;Garden",
+  "ナイト・オブ・ナインティーン",
+  "霊能物件、即入居可。",
+  "勇者パーティーの経理担当",
+  "雷鳴のグラディエル",
+  "くるくるパティシエール",
+  "深海郵便局",
+  "劇場版 深海郵便局 青い切手",
+  "終電後、異世界。",
+  "オトメ円舞曲",
+  "学園都市ミラージュ",
+  "猫と剣と三丁目",
+  "ロスト・メリディアン",
+  "RE:TURN HERO",
+  "飴色プラネタリウム",
+  "僕と彼女の観測日誌",
+  "錬金術師は週休三日",
+  "千年茶房",
+  "コード:スワロー",
+  "フラワーナイト・タクティカ",
+  "風待ち島の約束",
+  "ヴァンパイアさんは低血圧",
+  "はじめての惑星開拓"
+ ],
+ "swap": [
+  [
+   "戰",
+   "戦"
+  ],
+  [
+   "澤",
+   "沢"
+  ],
+  [
+   "邊",
+   "辺"
+  ],
+  [
+   "邉",
+   "辺"
+  ],
+  [
+   "齋",
+   "斎"
+  ],
+  [
+   "髙",
+   "高"
+  ],
+  [
+   "廣",
+   "広"
+  ],
+  [
+   "國",
+   "国"
+  ],
+  [
+   "櫻",
+   "桜"
+  ],
+  [
+   "瀧",
+   "滝"
+  ],
+  [
+   "濱",
+   "浜"
+  ],
+  [
+   "嶋",
+   "島"
+  ],
+  [
+   "眞",
+   "真"
+  ],
+  [
+   "龍",
+   "竜"
+  ],
+  [
+   "綠",
+   "緑"
+  ],
+  [
+   "淚",
+   "涙"
+  ],
+  [
+   "戀",
+   "恋"
+  ],
+  [
+   "樂",
+   "楽"
+  ],
+  [
+   "靈",
+   "霊"
+  ],
+  [
+   "氣",
+   "気"
+  ],
+  [
+   "黃",
+   "黄"
+  ],
+  [
+   "黑",
+   "黒"
+  ],
+  [
+   "歸",
+   "帰"
+  ],
+  [
+   "聲",
+   "声"
+  ],
+  [
+   "圓",
+   "円"
+  ],
+  [
+   "傳",
+   "伝"
+  ],
+  [
+   "劍",
+   "剣"
+  ],
+  [
+   "曉",
+   "暁"
+  ],
+  [
+   "雙",
+   "双"
+  ],
+  [
+   "學",
+   "学"
+  ]
+ ],
+ "plant": [
+  {
+   "title": "蒼穹レゾナンス",
+   "artist": [
+    "廣澤透子"
+   ],
+   "album": "蒼穹レゾナンス",
+   "albumartist": [
+    "廣澤透子"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "廣澤透子"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 212,
+   "year": 2016
+  },
+  {
+   "title": "蒼穹レゾナンス (TV Size)",
+   "artist": [
+    "廣澤透子"
+   ],
+   "album": "星詠みのアルカディア オリジナルサウンドトラック",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "廣澤透子"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 18,
+   "year": 2016
+  },
+  {
+   "title": "戦場に咲く子守唄",
+   "artist": [
+    "廣澤透子"
+   ],
+   "album": "銀糸の戦姫 ボーカルコレクション",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "水無瀬文乃"
+   ],
+   "arranger": [
+    "穂積圭一郎"
+   ],
+   "plays": 77,
+   "year": 2018
+  },
+  {
+   "title": "雨",
+   "artist": [
+    "齋木みなも"
+   ],
+   "album": "水たまりの地図",
+   "albumartist": [
+    "齋木みなも"
+   ],
+   "composer": [
+    "齋木みなも"
+   ],
+   "lyricist": [
+    "齋木みなも"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 64,
+   "year": 2012
+  },
+  {
+   "title": "雨",
+   "artist": [
+    "くじらの骨"
+   ],
+   "album": "骨のうた",
+   "albumartist": [
+    "くじらの骨"
+   ],
+   "composer": [
+    "柊木レン"
+   ],
+   "lyricist": [
+    "柊木レン"
+   ],
+   "arranger": [
+    "くじらの骨"
+   ],
+   "plays": 9,
+   "year": 2009
+  },
+  {
+   "title": "雨のち、ソーダ",
+   "artist": [
+    "齋木みなも"
+   ],
+   "album": "水たまりの地図",
+   "albumartist": [
+    "齋木みなも"
+   ],
+   "composer": [
+    "齋木みなも"
+   ],
+   "lyricist": [
+    "齋木みなも"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 33,
+   "year": 2012
+  },
+  {
+   "title": "鏡",
+   "artist": [
+    "國枝響子"
+   ],
+   "album": "硝子の国のオペラ 歌劇集",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "真柴怜"
+   ],
+   "lyricist": [
+    "國枝響子"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 41,
+   "year": 2014
+  },
+  {
+   "title": "灯",
+   "artist": [
+    "眞鍋詩織里"
+   ],
+   "album": "灯",
+   "albumartist": [
+    "眞鍋詩織里"
+   ],
+   "composer": [
+    "龍造寺朔"
+   ],
+   "lyricist": [
+    "眞鍋詩織里"
+   ],
+   "arranger": [
+    "龍造寺朔"
+   ],
+   "plays": 58,
+   "year": 2020
+  },
+  {
+   "title": "カナリア",
+   "artist": [
+    "髙瀬ゆらら"
+   ],
+   "album": "鳥籠エチュード",
+   "albumartist": [
+    "髙瀬ゆらら"
+   ],
+   "composer": [
+    "五百旗頭海"
+   ],
+   "lyricist": [
+    "髙瀬ゆらら"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 86,
+   "year": 2015
+  },
+  {
+   "title": "カナリヤ坂で待ってる",
+   "artist": [
+    "ラムネ色楽団"
+   ],
+   "album": "ラムネ色楽団 I",
+   "albumartist": [
+    "ラムネ色楽団"
+   ],
+   "composer": [
+    "遠藤寺ハル"
+   ],
+   "lyricist": [
+    "遠藤寺ハル"
+   ],
+   "arranger": [
+    "ラムネ色楽団"
+   ],
+   "plays": 14,
+   "year": 2011
+  },
+  {
+   "title": "ほたるび",
+   "artist": [
+    "櫻庭まひろ"
+   ],
+   "album": "夏の終点",
+   "albumartist": [
+    "櫻庭まひろ"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "水無瀬文乃"
+   ],
+   "arranger": [
+    "穂積圭一郎"
+   ],
+   "plays": 52,
+   "year": 2017
+  },
+  {
+   "title": "ほたり坂の少年",
+   "artist": [
+    "みかづき団"
+   ],
+   "album": "みかづき団のうた",
+   "albumartist": [
+    "みかづき団"
+   ],
+   "composer": [
+    "遠藤寺ハル"
+   ],
+   "lyricist": [
+    "遠藤寺ハル"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 7,
+   "year": 2008
+  },
+  {
+   "title": "そらのかけら",
+   "artist": [
+    "ミルフィ (CV. 榎戸つぐみ)"
+   ],
+   "album": "マジカル☆デリバリー キャラクターソング Vol.1",
+   "albumartist": [
+    "榎戸つぐみ"
+   ],
+   "composer": [
+    "梶ヶ谷健吾"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 45,
+   "year": 2013
+  },
+  {
+   "title": "きらきらデリバリー!",
+   "artist": [
+    "ミルフィ (CV. 榎戸つぐみ)",
+    "ココ (CV. 藍沢ミオリ)"
+   ],
+   "album": "マジカル☆デリバリー キャラクターソング Vol.1",
+   "albumartist": [
+    "榎戸つぐみ",
+    "藍沢ミオリ"
+   ],
+   "composer": [
+    "梶ヶ谷健吾"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 39,
+   "year": 2013
+  },
+  {
+   "title": "ツバサノオト",
+   "artist": [
+    "黒須アリサ"
+   ],
+   "album": "ツバサノオト",
+   "albumartist": [
+    "黒須アリサ"
+   ],
+   "composer": [
+    "瀧本奏多"
+   ],
+   "lyricist": [
+    "黒須アリサ"
+   ],
+   "arranger": [
+    "瀧本奏多"
+   ],
+   "plays": 120,
+   "year": 2010
+  },
+  {
+   "title": "ヴァイオレット・ヴェール",
+   "artist": [
+    "黒須アリサ"
+   ],
+   "album": "NOCTILUCA",
+   "albumartist": [
+    "黒須アリサ"
+   ],
+   "composer": [
+    "瀧本奏多"
+   ],
+   "lyricist": [
+    "黒須アリサ"
+   ],
+   "arranger": [
+    "瀧本奏多"
+   ],
+   "plays": 61,
+   "year": 2012
+  },
+  {
+   "title": "恋するオルゴォル",
+   "artist": [
+    "朝比奈ひより (CV. 小鳥遊文乃)"
+   ],
+   "album": "ひだまり荘の七人姉妹 キャラソンアルバム",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "五百旗頭海"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "五百旗頭海"
+   ],
+   "plays": 48,
+   "year": 2014
+  },
+  {
+   "title": "ひだまりノート",
+   "artist": [
+    "朝霧やよい"
+   ],
+   "album": "ひだまりノート",
+   "albumartist": [
+    "朝霧やよい"
+   ],
+   "composer": [
+    "梶ヶ谷健吾"
+   ],
+   "lyricist": [
+    "朝霧やよい"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 830,
+   "year": 2014
+  },
+  {
+   "title": "洗濯日和",
+   "artist": [
+    "朝霧剛"
+   ],
+   "album": "ひだまり座流星群",
+   "albumartist": [
+    "朝霧剛"
+   ],
+   "composer": [
+    "朝霧剛"
+   ],
+   "lyricist": [
+    "朝霧剛"
+   ],
+   "arranger": [
+    "朝霧剛"
+   ],
+   "plays": 3,
+   "year": 2004
+  },
+  {
+   "title": "Paper Lantern Parade",
+   "artist": [
+    "Yurika Hollow"
+   ],
+   "album": "Paper Lantern Parade",
+   "albumartist": [
+    "Yurika Hollow"
+   ],
+   "composer": [
+    "Ash Ferrin"
+   ],
+   "lyricist": [
+    "Yurika Hollow"
+   ],
+   "arranger": [
+    "Ash Ferrin"
+   ],
+   "plays": 73,
+   "year": 2019
+  },
+  {
+   "title": "Midnight Caramel",
+   "artist": [
+    "24時のシンデレラ"
+   ],
+   "album": "Midnight Caramel",
+   "albumartist": [
+    "24時のシンデレラ"
+   ],
+   "composer": [
+    "鳴海坂ヒカル"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "鳴海坂ヒカル"
+   ],
+   "plays": 1150,
+   "year": 2021
+  },
+  {
+   "title": "Midnight Ferry",
+   "artist": [
+    "mellowtone"
+   ],
+   "album": "Harbor Songs",
+   "albumartist": [
+    "mellowtone"
+   ],
+   "composer": [
+    "mellowtone"
+   ],
+   "lyricist": [
+    "mellowtone"
+   ],
+   "arranger": [
+    "mellowtone"
+   ],
+   "plays": 4,
+   "year": 2006
+  },
+  {
+   "title": "Last Train to Nowhere",
+   "artist": [
+    "No.13 Parade"
+   ],
+   "album": "PLATFORM 13",
+   "albumartist": [
+    "No.13 Parade"
+   ],
+   "composer": [
+    "柊木レン"
+   ],
+   "lyricist": [
+    "柊木レン"
+   ],
+   "arranger": [
+    "No.13 Parade"
+   ],
+   "plays": 66,
+   "year": 2017
+  },
+  {
+   "title": "Snowglobe",
+   "artist": [
+    "Sora Lindqvist"
+   ],
+   "album": "Snowglobe",
+   "albumartist": [
+    "Sora Lindqvist"
+   ],
+   "composer": [
+    "Sora Lindqvist"
+   ],
+   "lyricist": [
+    "Sora Lindqvist"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 37,
+   "year": 2022
+  },
+  {
+   "title": "Re:Re:Reply",
+   "artist": [
+    "Re:verie"
+   ],
+   "album": "Inbox Zero",
+   "albumartist": [
+    "Re:verie"
+   ],
+   "composer": [
+    "nozoMix"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "nozoMix"
+   ],
+   "plays": 69,
+   "year": 2020
+  },
+  {
+   "title": "don't cry, クジラ",
+   "artist": [
+    "くじらの骨"
+   ],
+   "album": "骨のうた",
+   "albumartist": [
+    "くじらの骨"
+   ],
+   "composer": [
+    "柊木レン"
+   ],
+   "lyricist": [
+    "柊木レン"
+   ],
+   "arranger": [
+    "くじらの骨"
+   ],
+   "plays": 22,
+   "year": 2009
+  },
+  {
+   "title": "∞",
+   "artist": [
+    "BLUE∞NOTEBOOK"
+   ],
+   "album": "8の字の夏",
+   "albumartist": [
+    "BLUE∞NOTEBOOK"
+   ],
+   "composer": [
+    "鳴海坂ヒカル"
+   ],
+   "lyricist": [
+    "鳴海坂ヒカル"
+   ],
+   "arranger": [
+    "鳴海坂ヒカル"
+   ],
+   "plays": 27,
+   "year": 2016
+  },
+  {
+   "title": "☆★☆",
+   "artist": [
+    "☆StarDrop☆"
+   ],
+   "album": "Twinkle☆Factory",
+   "albumartist": [
+    "☆StarDrop☆"
+   ],
+   "composer": [
+    "梶ヶ谷健吾"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 31,
+   "year": 2015
+  },
+  {
+   "title": "…",
+   "artist": [
+    "Un;known"
+   ],
+   "album": "n;ull",
+   "albumartist": [
+    "Un;known"
+   ],
+   "composer": [
+    "SHIZUMA"
+   ],
+   "lyricist": [
+    "SHIZUMA"
+   ],
+   "arranger": [
+    "SHIZUMA"
+   ],
+   "plays": 12,
+   "year": 2018
+  },
+  {
+   "title": "恋・愛・注・意・報",
+   "artist": [
+    "☆StarDrop☆"
+   ],
+   "album": "Twinkle☆Factory",
+   "albumartist": [
+    "☆StarDrop☆"
+   ],
+   "composer": [
+    "梶ヶ谷健吾"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 55,
+   "year": 2015
+  },
+  {
+   "title": "G.E.A.R. -歯車の誓い-",
+   "artist": [
+    "P.O.L.A.R.I.S."
+   ],
+   "album": "少女機関G.E.A.R. 主題歌集",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "SHIZUMA"
+   ],
+   "lyricist": [
+    "水無瀬文乃"
+   ],
+   "arranger": [
+    "SHIZUMA"
+   ],
+   "plays": 91,
+   "year": 2019
+  },
+  {
+   "title": "もしも明日世界が終わるなら、僕は君の隣で目玉焼きを焦がしていたい",
+   "artist": [
+    "放課後エーテル"
+   ],
+   "album": "朝ごはん戦線",
+   "albumartist": [
+    "放課後エーテル"
+   ],
+   "composer": [
+    "鳴海坂ヒカル"
+   ],
+   "lyricist": [
+    "遠藤寺ハル"
+   ],
+   "arranger": [
+    "放課後エーテル"
+   ],
+   "plays": 44,
+   "year": 2021
+  },
+  {
+   "title": "ハロー、ハロー、こちら屋上",
+   "artist": [
+    "放課後エーテル"
+   ],
+   "album": "朝ごはん戦線",
+   "albumartist": [
+    "放課後エーテル"
+   ],
+   "composer": [
+    "鳴海坂ヒカル"
+   ],
+   "lyricist": [
+    "遠藤寺ハル"
+   ],
+   "arranger": [
+    "放課後エーテル"
+   ],
+   "plays": 101,
+   "year": 2021
+  },
+  {
+   "title": "トライアングル△スクランブル",
+   "artist": [
+    "七色△クレヨン"
+   ],
+   "album": "七色△クレヨン1箱目",
+   "albumartist": [
+    "七色△クレヨン"
+   ],
+   "composer": [
+    "梶ヶ谷健吾"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 36,
+   "year": 2018
+  },
+  {
+   "title": "夜光虫",
+   "artist": [
+    "夜光虫オーケストラ"
+   ],
+   "album": "潮騒組曲",
+   "albumartist": [
+    "夜光虫オーケストラ"
+   ],
+   "composer": [
+    "真柴怜"
+   ],
+   "lyricist": [
+    "真柴怜"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 25,
+   "year": 2013
+  },
+  {
+   "title": "夜行列車とチェロ",
+   "artist": [
+    "東雲カノン"
+   ],
+   "album": "潮騒と切符",
+   "albumartist": [
+    "東雲カノン"
+   ],
+   "composer": [
+    "真柴怜"
+   ],
+   "lyricist": [
+    "東雲カノン"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 29,
+   "year": 2015
+  },
+  {
+   "title": "夜明けのシグナル",
+   "artist": [
+    "渡邊千紘"
+   ],
+   "album": "夜明けのシグナル",
+   "albumartist": [
+    "渡邊千紘"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "渡邊千紘"
+   ],
+   "arranger": [
+    "穂積圭一郎"
+   ],
+   "plays": 1280,
+   "year": 2019
+  },
+  {
+   "title": "夜明けのキャラバン",
+   "artist": [
+    "渡邊蒼士"
+   ],
+   "album": "砂の楽譜",
+   "albumartist": [
+    "渡邊蒼士"
+   ],
+   "composer": [
+    "渡邊蒼士"
+   ],
+   "lyricist": [
+    "渡邊蒼士"
+   ],
+   "arranger": [
+    "渡邊蒼士"
+   ],
+   "plays": 4,
+   "year": 2003
+  },
+  {
+   "title": "右手の体温",
+   "artist": [
+    "渡邊りつ"
+   ],
+   "album": "右手の体温",
+   "albumartist": [
+    "渡邊りつ"
+   ],
+   "composer": [
+    "渡邊りつ"
+   ],
+   "lyricist": [
+    "渡邊りつ"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 5,
+   "year": 2007
+  },
+  {
+   "title": "星屑ランデヴー",
+   "artist": [
+    "綾瀬川ことね"
+   ],
+   "album": "星屑ランデヴー",
+   "albumartist": [
+    "綾瀬川ことね"
+   ],
+   "composer": [
+    "鳴海坂ヒカル"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "鳴海坂ヒカル"
+   ],
+   "plays": 990,
+   "year": 2018
+  },
+  {
+   "title": "星屑の標本",
+   "artist": [
+    "綾瀬川ユウ"
+   ],
+   "album": "理科室の夜",
+   "albumartist": [
+    "綾瀬川ユウ"
+   ],
+   "composer": [
+    "綾瀬川ユウ"
+   ],
+   "lyricist": [
+    "綾瀬川ユウ"
+   ],
+   "arranger": [
+    "綾瀬川ユウ"
+   ],
+   "plays": 6,
+   "year": 2005
+  },
+  {
+   "title": "雪の降る町工場",
+   "artist": [
+    "神代リツカ"
+   ],
+   "album": "Rivet",
+   "albumartist": [
+    "神代リツカ"
+   ],
+   "composer": [
+    "瀧本奏多"
+   ],
+   "lyricist": [
+    "神代リツカ"
+   ],
+   "arranger": [
+    "瀧本奏多"
+   ],
+   "plays": 870,
+   "year": 2020
+  },
+  {
+   "title": "雪のしおり",
+   "artist": [
+    "神代慎吾"
+   ],
+   "album": "冬支度",
+   "albumartist": [
+    "神代慎吾"
+   ],
+   "composer": [
+    "神代慎吾"
+   ],
+   "lyricist": [
+    "神代慎吾"
+   ],
+   "arranger": [
+    "神代慎吾"
+   ],
+   "plays": 5,
+   "year": 2002
+  },
+  {
+   "title": "サヨナラの作法",
+   "artist": [
+    "一ノ瀬澄香"
+   ],
+   "album": "サヨナラの作法",
+   "albumartist": [
+    "一ノ瀬澄香"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "一ノ瀬澄香"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 83,
+   "year": 2011
+  },
+  {
+   "title": "サヨナラの作法",
+   "artist": [
+    "三枝木律"
+   ],
+   "album": "猫背のブルース",
+   "albumartist": [
+    "三枝木律"
+   ],
+   "composer": [
+    "三枝木律"
+   ],
+   "lyricist": [
+    "三枝木律"
+   ],
+   "arranger": [
+    "三枝木律"
+   ],
+   "plays": 11,
+   "year": 2016
+  },
+  {
+   "title": "緑の指輪",
+   "artist": [
+    "東雲カノン"
+   ],
+   "album": "潮騒と切符",
+   "albumartist": [
+    "東雲カノン"
+   ],
+   "composer": [
+    "真柴怜"
+   ],
+   "lyricist": [
+    "東雲カノン"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 34,
+   "year": 2015
+  },
+  {
+   "title": "暁に告ぐ",
+   "artist": [
+    "龍造寺朔"
+   ],
+   "album": "暁に告ぐ",
+   "albumartist": [
+    "龍造寺朔"
+   ],
+   "composer": [
+    "龍造寺朔"
+   ],
+   "lyricist": [
+    "龍造寺朔"
+   ],
+   "arranger": [
+    "龍造寺朔"
+   ],
+   "plays": 59,
+   "year": 2017
+  },
+  {
+   "title": "帰り道エトセトラ",
+   "artist": [
+    "濱嶋悠真"
+   ],
+   "album": "通学路の歩き方",
+   "albumartist": [
+    "濱嶋悠真"
+   ],
+   "composer": [
+    "遠藤寺ハル"
+   ],
+   "lyricist": [
+    "濱嶋悠真"
+   ],
+   "arranger": [
+    "梶ヶ谷健吾"
+   ],
+   "plays": 47,
+   "year": 2019
+  },
+  {
+   "title": "黒猫会議は踊る",
+   "artist": [
+    "ネコ科。"
+   ],
+   "album": "肉球宣言",
+   "albumartist": [
+    "ネコ科。"
+   ],
+   "composer": [
+    "五百旗頭海"
+   ],
+   "lyricist": [
+    "五百旗頭海"
+   ],
+   "arranger": [
+    "ネコ科。"
+   ],
+   "plays": 53,
+   "year": 2020
+  },
+  {
+   "title": "双子座アンサンブル",
+   "artist": [
+    "リュカ (CV. 濱嶋悠真)",
+    "ノエル (CV. 霧島 ナツメ)"
+   ],
+   "album": "星詠みのアルカディア オリジナルサウンドトラック",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "水無瀬文乃"
+   ],
+   "arranger": [
+    "穂積圭一郎"
+   ],
+   "plays": 42,
+   "year": 2016
+  },
+  {
+   "title": "氷の王冠",
+   "artist": [
+    "ノエル (CV. 霧島 ナツメ)"
+   ],
+   "album": "星詠みのアルカディアII キャラクターソング集",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "穂積圭一郎"
+   ],
+   "lyricist": [
+    "水無瀬文乃"
+   ],
+   "arranger": [
+    "穂積圭一郎"
+   ],
+   "plays": 38,
+   "year": 2018
+  },
+  {
+   "title": "声をきかせて",
+   "artist": [
+    "藍沢ミオリ"
+   ],
+   "album": "声をきかせて",
+   "albumartist": [
+    "藍沢ミオリ"
+   ],
+   "composer": [
+    "五百旗頭海"
+   ],
+   "lyricist": [
+    "藍沢ミオリ"
+   ],
+   "arranger": [
+    "五百旗頭海"
+   ],
+   "plays": 62,
+   "year": 2016
+  },
+  {
+   "title": "楽園行き最終便",
+   "artist": [
+    "レイモンド杏子"
+   ],
+   "album": "楽園行き最終便",
+   "albumartist": [
+    "レイモンド杏子"
+   ],
+   "composer": [
+    "Ash Ferrin"
+   ],
+   "lyricist": [
+    "レイモンド杏子"
+   ],
+   "arranger": [
+    "Ash Ferrin"
+   ],
+   "plays": 28,
+   "year": 2014
+  },
+  {
+   "title": "Dolls;Garden",
+   "artist": [
+    "†Ebony Rosary†"
+   ],
+   "album": "薔薇ト十字架",
+   "albumartist": [
+    "†Ebony Rosary†"
+   ],
+   "composer": [
+    "SHIZUMA"
+   ],
+   "lyricist": [
+    "SHIZUMA"
+   ],
+   "arranger": [
+    "SHIZUMA"
+   ],
+   "plays": 49,
+   "year": 2013
+  },
+  {
+   "title": "トーキョー・スーパーソニック",
+   "artist": [
+    "A-LINER"
+   ],
+   "album": "MACH 1.5",
+   "albumartist": [
+    "A-LINER"
+   ],
+   "composer": [
+    "nozoMix"
+   ],
+   "lyricist": [
+    "nozoMix"
+   ],
+   "arranger": [
+    "nozoMix"
+   ],
+   "plays": 57,
+   "year": 2018
+  },
+  {
+   "title": "ティータイムはお静かに",
+   "artist": [
+    "喫茶ノクターン"
+   ],
+   "album": "喫茶ふくろうの事件簿 サウンドトラック",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "東雲カノン"
+   ],
+   "lyricist": [
+    "佐久良咲"
+   ],
+   "arranger": [
+    "東雲カノン"
+   ],
+   "plays": 26,
+   "year": 2015
+  },
+  {
+   "title": "霊感ゼロの恋人",
+   "artist": [
+    "月城いろは"
+   ],
+   "album": "月曜日の幽霊部員 主題歌",
+   "albumartist": [
+    "Various Artists"
+   ],
+   "composer": [
+    "nozoMix"
+   ],
+   "lyricist": [
+    "月城いろは"
+   ],
+   "arranger": [
+    "nozoMix"
+   ],
+   "plays": 71,
+   "year": 2022
+  },
+  {
+   "title": "学生寮407号室",
+   "artist": [
+    "三日坊主ズ"
+   ],
+   "album": "三日で飽きた",
+   "albumartist": [
+    "三日坊主ズ"
+   ],
+   "composer": [
+    "三日坊主ズ"
+   ],
+   "lyricist": [
+    "三日坊主ズ"
+   ],
+   "arranger": [
+    "三日坊主ズ"
+   ],
+   "plays": 16,
+   "year": 2010
+  },
+  {
+   "title": "Étude No.4 \"Tiède\"",
+   "artist": [
+    "Étoile Filante"
+   ],
+   "album": "Cinq Études",
+   "albumartist": [
+    "Étoile Filante"
+   ],
+   "composer": [
+    "Mirelle"
+   ],
+   "lyricist": [
+    "Mirelle"
+   ],
+   "arranger": [
+    "Mirelle"
+   ],
+   "plays": 13,
+   "year": 2016
+  },
+  {
+   "title": "伝言ゲーム",
+   "artist": [
+    "椎葉すみれ"
+   ],
+   "album": "伝言ゲーム",
+   "albumartist": [
+    "椎葉すみれ"
+   ],
+   "composer": [
+    "瀧本奏多"
+   ],
+   "lyricist": [
+    "椎葉すみれ"
+   ],
+   "arranger": [
+    "瀧本奏多"
+   ],
+   "plays": 40,
+   "year": 2012
+  },
+  {
+   "title": "真夜中 2:47",
+   "artist": [
+    "JUNO7"
+   ],
+   "album": "Insomnia Tape",
+   "albumartist": [
+    "JUNO7"
+   ],
+   "composer": [
+    "JUNO7"
+   ],
+   "lyricist": [
+    "JUNO7"
+   ],
+   "arranger": [
+    "JUNO7"
+   ],
+   "plays": 19,
+   "year": 2021
+  },
+  {
+   "title": "朝顔",
+   "artist": [
+    "クロイ真琴"
+   ],
+   "album": "縁側",
+   "albumartist": [
+    "クロイ真琴"
+   ],
+   "composer": [
+    "クロイ真琴"
+   ],
+   "lyricist": [
+    "クロイ真琴"
+   ],
+   "arranger": [
+    "真柴怜"
+   ],
+   "plays": 24,
+   "year": 2013
+  }
+ ],
+ "queries": [
+  {
+   "q": "蒼穹レゾナンス",
+   "kind": "track",
+   "want": [
+    "蒼穹レゾナンス",
+    "蒼穹レゾナンス (TV Size)"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "雨",
+   "kind": "track",
+   "want": [
+    "雨"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "灯",
+   "kind": "track",
+   "want": [
+    "灯"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "鏡",
+   "kind": "track",
+   "want": [
+    "鏡"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "Paper Lantern Parade",
+   "kind": "track",
+   "want": [
+    "Paper Lantern Parade"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "∞",
+   "kind": "track",
+   "want": [
+    "∞"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "☆★☆",
+   "kind": "track",
+   "want": [
+    "☆★☆"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "サヨナラの作法",
+   "kind": "track",
+   "want": [
+    "サヨナラの作法"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "帰り道エトセトラ",
+   "kind": "track",
+   "want": [
+    "帰り道エトセトラ"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "もしも明日世界が終わるなら、僕は君の隣で目玉焼きを焦がしていたい",
+   "kind": "track",
+   "want": [
+    "もしも明日世界が終わるなら、僕は君の隣で目玉焼きを焦がしていたい"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "潮騒組曲",
+   "kind": "album",
+   "want": [
+    "潮騒組曲"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "Inbox Zero",
+   "kind": "album",
+   "want": [
+    "Inbox Zero"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "水たまりの地図",
+   "kind": "album",
+   "want": [
+    "水たまりの地図"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "Insomnia Tape",
+   "kind": "album",
+   "want": [
+    "Insomnia Tape"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "五百旗頭海",
+   "kind": "person",
+   "want": [
+    "五百旗頭海"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "小鳥遊文乃",
+   "kind": "person",
+   "want": [
+    "小鳥遊文乃"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "くじらの骨",
+   "kind": "person",
+   "want": [
+    "くじらの骨"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "Ash Ferrin",
+   "kind": "person",
+   "want": [
+    "Ash Ferrin"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "水無瀬文乃",
+   "kind": "person",
+   "want": [
+    "水無瀬文乃"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "SHIZUMA",
+   "kind": "person",
+   "want": [
+    "SHIZUMA"
+   ],
+   "type": "exact"
+  },
+  {
+   "q": "目玉焼き",
+   "kind": "track",
+   "want": [
+    "もしも明日世界が終わるなら、僕は君の隣で目玉焼きを焦がしていたい"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "もしも明日世界",
+   "kind": "track",
+   "want": [
+    "もしも明日世界が終わるなら、僕は君の隣で目玉焼きを焦がしていたい"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "歯車の誓い",
+   "kind": "track",
+   "want": [
+    "G.E.A.R. -歯車の誓い-"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "こちら屋上",
+   "kind": "track",
+   "want": [
+    "ハロー、ハロー、こちら屋上"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "スーパーソニック",
+   "kind": "track",
+   "want": [
+    "トーキョー・スーパーソニック"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "407",
+   "kind": "track",
+   "want": [
+    "学生寮407号室"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "最終便",
+   "kind": "track",
+   "want": [
+    "楽園行き最終便"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "子守唄",
+   "kind": "track",
+   "want": [
+    "戦場に咲く子守唄"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "to nowhere",
+   "kind": "track",
+   "want": [
+    "Last Train to Nowhere"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "lantern par",
+   "kind": "track",
+   "want": [
+    "Paper Lantern Parade"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "お静かに",
+   "kind": "track",
+   "want": [
+    "ティータイムはお静かに"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "カナリ",
+   "kind": "track",
+   "want": [
+    "カナリア",
+    "カナリヤ坂で待ってる"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "歌劇集",
+   "kind": "album",
+   "want": [
+    "硝子の国のオペラ 歌劇集"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "朝ごはん",
+   "kind": "album",
+   "want": [
+    "朝ごはん戦線"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "歩き方",
+   "kind": "album",
+   "want": [
+    "通学路の歩き方"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "platform",
+   "kind": "album",
+   "want": [
+    "PLATFORM 13"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "ヒカル",
+   "kind": "person",
+   "want": [
+    "鳴海坂ヒカル"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "旗頭",
+   "kind": "person",
+   "want": [
+    "五百旗頭海"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "Hollow",
+   "kind": "person",
+   "want": [
+    "Yurika Hollow"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "圭一郎",
+   "kind": "person",
+   "want": [
+    "穂積圭一郎"
+   ],
+   "type": "partial"
+  },
+  {
+   "q": "つばさのおと",
+   "kind": "track",
+   "want": [
+    "ツバサノオト"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ソラノカケラ",
+   "kind": "track",
+   "want": [
+    "そらのかけら"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "さよならの作法",
+   "kind": "track",
+   "want": [
+    "サヨナラの作法"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "かなりあ",
+   "kind": "track",
+   "want": [
+    "カナリア"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ﾎﾀﾙﾋﾞ",
+   "kind": "track",
+   "want": [
+    "ほたるび"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "蒼穹ﾚｿﾞﾅﾝｽ",
+   "kind": "track",
+   "want": [
+    "蒼穹レゾナンス",
+    "蒼穹レゾナンス (TV Size)"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "星屑らんでゔー",
+   "kind": "track",
+   "want": [
+    "星屑ランデヴー"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ｓｎｏｗｇｌｏｂｅ",
+   "kind": "track",
+   "want": [
+    "Snowglobe"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ﾄｰｷｮｰ",
+   "kind": "track",
+   "want": [
+    "トーキョー・スーパーソニック"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "キラキラでりばりー",
+   "kind": "track",
+   "want": [
+    "きらきらデリバリー!"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ゔぁいおれっと",
+   "kind": "track",
+   "want": [
+    "ヴァイオレット・ヴェール"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "学生寮４０７号室",
+   "kind": "track",
+   "want": [
+    "学生寮407号室"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "声ヲキカセテ",
+   "kind": "track",
+   "want": [
+    "声をきかせて"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ヒダマリノート",
+   "kind": "album",
+   "want": [
+    "ひだまりノート"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ＭＡＣＨ １．５",
+   "kind": "album",
+   "want": [
+    "MACH 1.5"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "骨ノウタ",
+   "kind": "album",
+   "want": [
+    "骨のうた"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "榎戸ツグミ",
+   "kind": "person",
+   "want": [
+    "榎戸つぐみ"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "神代りつか",
+   "kind": "person",
+   "want": [
+    "神代リツカ"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ａ－ｌｉｎｅｒ",
+   "kind": "person",
+   "want": [
+    "A-LINER"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "ﾈｺ科",
+   "kind": "person",
+   "want": [
+    "ネコ科。"
+   ],
+   "type": "kana"
+  },
+  {
+   "q": "戰場に咲く子守唄",
+   "kind": "track",
+   "want": [
+    "戦場に咲く子守唄"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "戀するオルゴォル",
+   "kind": "track",
+   "want": [
+    "恋するオルゴォル"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "綠の指輪",
+   "kind": "track",
+   "want": [
+    "緑の指輪"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "曉に告ぐ",
+   "kind": "track",
+   "want": [
+    "暁に告ぐ"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "歸り道",
+   "kind": "track",
+   "want": [
+    "帰り道エトセトラ"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "黑貓會議",
+   "kind": "track",
+   "want": [
+    "黒猫会議は踊る"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "雙子座",
+   "kind": "track",
+   "want": [
+    "双子座アンサンブル"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "聲をきかせて",
+   "kind": "track",
+   "want": [
+    "声をきかせて"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "樂園",
+   "kind": "track",
+   "want": [
+    "楽園行き最終便"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "靈感",
+   "kind": "track",
+   "want": [
+    "霊感ゼロの恋人"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "傳言",
+   "kind": "track",
+   "want": [
+    "伝言ゲーム"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "學生寮",
+   "kind": "track",
+   "want": [
+    "学生寮407号室"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "朝ごはん戰線",
+   "kind": "album",
+   "want": [
+    "朝ごはん戦線"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "銀絲の戰姬",
+   "kind": "album",
+   "want": [
+    "銀糸の戦姫 ボーカルコレクション"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "広沢透子",
+   "kind": "person",
+   "want": [
+    "廣澤透子"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "斎木みなも",
+   "kind": "person",
+   "want": [
+    "齋木みなも"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "高瀬ゆらら",
+   "kind": "person",
+   "want": [
+    "髙瀬ゆらら"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "浜島悠真",
+   "kind": "person",
+   "want": [
+    "濱嶋悠真"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "国枝",
+   "kind": "person",
+   "want": [
+    "國枝響子"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "竜造寺朔",
+   "kind": "person",
+   "want": [
+    "龍造寺朔"
+   ],
+   "type": "kanji"
+  },
+  {
+   "q": "恋愛注意報",
+   "kind": "track",
+   "want": [
+    "恋・愛・注・意・報"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "雨のちソーダ",
+   "kind": "track",
+   "want": [
+    "雨のち、ソーダ"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "ハローハローこちら屋上",
+   "kind": "track",
+   "want": [
+    "ハロー、ハロー、こちら屋上"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "dont cry クジラ",
+   "kind": "track",
+   "want": [
+    "don't cry, クジラ"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "rerereply",
+   "kind": "track",
+   "want": [
+    "Re:Re:Reply"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "トライアングルスクランブル",
+   "kind": "track",
+   "want": [
+    "トライアングル△スクランブル"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "トーキョースーパーソニック",
+   "kind": "track",
+   "want": [
+    "トーキョー・スーパーソニック"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "gear 歯車",
+   "kind": "track",
+   "want": [
+    "G.E.A.R. -歯車の誓い-"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "...",
+   "kind": "track",
+   "want": [
+    "…"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "dolls garden",
+   "kind": "track",
+   "want": [
+    "Dolls;Garden"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "etude no4 tiede",
+   "kind": "track",
+   "want": [
+    "Étude No.4 \"Tiède\""
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "真夜中2時47",
+   "kind": "track",
+   "want": [
+    "真夜中 2:47"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "twinkle factory",
+   "kind": "album",
+   "want": [
+    "Twinkle☆Factory"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "null",
+   "kind": "album",
+   "want": [
+    "n;ull"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "マジカルデリバリー vol1",
+   "kind": "album",
+   "want": [
+    "マジカル☆デリバリー キャラクターソング Vol.1"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "stardrop",
+   "kind": "person",
+   "want": [
+    "☆StarDrop☆"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "polaris",
+   "kind": "person",
+   "want": [
+    "P.O.L.A.R.I.S."
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "七色クレヨン",
+   "kind": "person",
+   "want": [
+    "七色△クレヨン"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "霧島ナツメ",
+   "kind": "person",
+   "want": [
+    "霧島 ナツメ"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "ebony rosary",
+   "kind": "person",
+   "want": [
+    "†Ebony Rosary†"
+   ],
+   "type": "punct"
+  },
+  {
+   "q": "ほたり",
+   "kind": "track",
+   "want": [
+    "ほたるび"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "蒼穹レゾンナス",
+   "kind": "track",
+   "want": [
+    "蒼穹レゾナンス",
+    "蒼穹レゾナンス (TV Size)"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "蒼窮レゾナンス",
+   "kind": "track",
+   "want": [
+    "蒼穹レゾナンス",
+    "蒼穹レゾナンス (TV Size)"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "カナリヤ",
+   "kind": "track",
+   "want": [
+    "カナリア"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "夜行虫",
+   "kind": "track",
+   "want": [
+    "夜光虫"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "ツバサノト",
+   "kind": "track",
+   "want": [
+    "ツバサノオト"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "そらのかげら",
+   "kind": "track",
+   "want": [
+    "そらのかけら"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "帰り道エトセトセラ",
+   "kind": "track",
+   "want": [
+    "帰り道エトセトラ"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "星屑ランテヴー",
+   "kind": "track",
+   "want": [
+    "星屑ランデヴー"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "恋するオルゴール",
+   "kind": "track",
+   "want": [
+    "恋するオルゴォル"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "サヨナラの作方",
+   "kind": "track",
+   "want": [
+    "サヨナラの作法"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "Snowglboe",
+   "kind": "track",
+   "want": [
+    "Snowglobe"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "Paper Lanturn Parade",
+   "kind": "track",
+   "want": [
+    "Paper Lantern Parade"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "Midnihgt Caramel",
+   "kind": "track",
+   "want": [
+    "Midnight Caramel"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "last trian to nowhere",
+   "kind": "track",
+   "want": [
+    "Last Train to Nowhere"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "ティタイムはお静かに",
+   "kind": "track",
+   "want": [
+    "ティータイムはお静かに"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "洗濯日より",
+   "kind": "track",
+   "want": [
+    "洗濯日和"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "伝元ゲーム",
+   "kind": "track",
+   "want": [
+    "伝言ゲーム"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "朝願",
+   "kind": "track",
+   "want": [
+    "朝顔"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "暁に継ぐ",
+   "kind": "track",
+   "want": [
+    "暁に告ぐ"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "潮騒組局",
+   "kind": "album",
+   "want": [
+    "潮騒組曲"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "ひたまりノート",
+   "kind": "album",
+   "want": [
+    "ひだまりノート"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "Imbox Zero",
+   "kind": "album",
+   "want": [
+    "Inbox Zero"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "通学路の歩きた方",
+   "kind": "album",
+   "want": [
+    "通学路の歩き方"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "鳴海板ヒカル",
+   "kind": "person",
+   "want": [
+    "鳴海坂ヒカル"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "小島遊文乃",
+   "kind": "person",
+   "want": [
+    "小鳥遊文乃"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "朝霧やいよ",
+   "kind": "person",
+   "want": [
+    "朝霧やよい"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "Yurika Holow",
+   "kind": "person",
+   "want": [
+    "Yurika Hollow"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "24時のシンデラレ",
+   "kind": "person",
+   "want": [
+    "24時のシンデレラ"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "五百旗頭梅",
+   "kind": "person",
+   "want": [
+    "五百旗頭海"
+   ],
+   "type": "typo"
+  },
+  {
+   "q": "雨 齋木みなも",
+   "kind": "track",
+   "want": [
+    "雨"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "雨 くじらの骨",
+   "kind": "track",
+   "want": [
+    "雨"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "サヨナラの作法 三枝木律",
+   "kind": "track",
+   "want": [
+    "サヨナラの作法"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "神代 雪",
+   "kind": "track",
+   "want": [
+    "雪の降る町工場",
+    "雪のしおり"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "黒須アリサ ヴェール",
+   "kind": "track",
+   "want": [
+    "ヴァイオレット・ヴェール"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "ノエル 王冠",
+   "kind": "track",
+   "want": [
+    "氷の王冠"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "アルカディア 双子座",
+   "kind": "track",
+   "want": [
+    "双子座アンサンブル"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "小鳥遊 恋する",
+   "kind": "track",
+   "want": [
+    "恋するオルゴォル"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "放課後エーテル ハロー",
+   "kind": "track",
+   "want": [
+    "ハロー、ハロー、こちら屋上"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "灯 眞鍋",
+   "kind": "track",
+   "want": [
+    "灯"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "蒼穹レゾナンス tv size",
+   "kind": "track",
+   "want": [
+    "蒼穹レゾナンス (TV Size)"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "polaris gear",
+   "kind": "track",
+   "want": [
+    "G.E.A.R. -歯車の誓い-"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "mellowtone midnight",
+   "kind": "track",
+   "want": [
+    "Midnight Ferry"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "くじらの骨 骨",
+   "kind": "album",
+   "want": [
+    "骨のうた"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "アルカディア サウンドトラック",
+   "kind": "album",
+   "want": [
+    "星詠みのアルカディア オリジナルサウンドトラック"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "東雲 潮騒",
+   "kind": "album",
+   "want": [
+    "潮騒と切符"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "廣澤 透子",
+   "kind": "person",
+   "want": [
+    "廣澤透子"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "アリサ 黒須",
+   "kind": "person",
+   "want": [
+    "黒須アリサ"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "Lindqvist Sora",
+   "kind": "person",
+   "want": [
+    "Sora Lindqvist"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "まひろ 櫻庭",
+   "kind": "person",
+   "want": [
+    "櫻庭まひろ"
+   ],
+   "type": "multi"
+  },
+  {
+   "q": "渡邊",
+   "kind": "person",
+   "want": [
+    "渡邊千紘"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "渡辺",
+   "kind": "person",
+   "want": [
+    "渡邊千紘"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "綾瀬川",
+   "kind": "person",
+   "want": [
+    "綾瀬川ことね"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "神代",
+   "kind": "person",
+   "want": [
+    "神代リツカ"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "朝霧",
+   "kind": "person",
+   "want": [
+    "朝霧やよい"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "夜明けの",
+   "kind": "track",
+   "want": [
+    "夜明けのシグナル"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "星屑",
+   "kind": "track",
+   "want": [
+    "星屑ランデヴー"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "雪の",
+   "kind": "track",
+   "want": [
+    "雪の降る町工場"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "midnight",
+   "kind": "track",
+   "want": [
+    "Midnight Caramel"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "ひだまり",
+   "kind": "album",
+   "want": [
+    "ひだまりノート"
+   ],
+   "type": "popular"
+  },
+  {
+   "q": "砂糖菓子の弁護士",
+   "kind": "track",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "Velvet Thermostat",
+   "kind": "track",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "蜃気楼ピクニック",
+   "kind": "track",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "ぺんぎん体操第三",
+   "kind": "track",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "錆びた観覧車",
+   "kind": "track",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "地下鉄ソナタ全集",
+   "kind": "album",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "Quiet Bicycle",
+   "kind": "album",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "猪苗代ゆきえ",
+   "kind": "person",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "勅使河原宗介",
+   "kind": "person",
+   "want": [],
+   "type": "none"
+  },
+  {
+   "q": "Gwendolyn Pike",
+   "kind": "person",
+   "want": [],
+   "type": "none"
+  }
+ ]
+}

@@ -1,0 +1,1360 @@
+{
+"works": [
+ {"id": 1, "title": "無敵ロボ トライダーG7", "year": 1980, "songs": [
+  {"id": 101, "title": "トライダーG7のテーマ", "artist": "たいらいさお、コロムビアゆりかご会", "use": "op", "date": "1980-05-24", "disc": "トライダーG7のテーマ"}
+ ]},
+ {"id": 2, "title": "トム・ソーヤーの冒険", "year": 1980, "songs": [
+  {"id": 201, "title": "誰よりも遠くへ", "artist": "日下まろん", "use": "op", "date": "1980-04-24", "disc": "誰よりも遠くへ"},
+  {"id": 202, "title": "ぼくのミシシッピー", "artist": "日下まろん", "use": "ed", "date": "1980-04-24", "disc": "誰よりも遠くへ"}
+ ]},
+ {"id": 3, "title": "ニルスのふしぎな旅", "year": 1980, "songs": [
+  {"id": 301, "title": "ニルスのふしぎな旅", "artist": "加橋かつみ", "use": "op", "date": "1980-04-24", "disc": "ニルスのふしぎな旅"}
+ ]},
+ {"id": 4, "title": "ふしぎな島のフローネ", "year": 1981, "songs": [
+  {"id": 401, "title": "裸足のフローネ", "artist": "潘恵子", "use": "op", "date": "1981-10-05", "disc": "裸足のフローネ"},
+  {"id": 402, "title": "フローネの夢", "artist": "潘恵子", "use": "ed", "date": "1981-10-05", "disc": "裸足のフローネ"}
+ ]},
+ {"id": 5, "title": "名犬ジョリィ", "year": 1981, "songs": [
+  {"id": 501, "title": "走れジョリィ", "artist": "堀江美都子", "use": "op", "date": "1981-02-05", "disc": "走れジョリィ"},
+  {"id": 502, "title": "ふたりで半分こ", "artist": "堀江美都子", "use": "ed", "date": "1981-02-05", "disc": "走れジョリィ"}
+ ]},
+ {"id": 6, "title": "南の虹のルーシー", "year": 1982, "songs": [
+  {"id": 601, "title": "虹になりたい", "artist": "やまがたすみこ", "use": "op", "date": "1982-10-10", "disc": "虹になりたい"},
+  {"id": 602, "title": "森へおいで", "artist": "やまがたすみこ", "use": "ed", "date": "1982-10-10", "disc": "虹になりたい"}
+ ]},
+ {"id": 7, "title": "魔法のプリンセス ミンキーモモ", "year": 1982, "songs": [
+  {"id": 701, "title": "ラブ・ラブ・ミンキーモモ", "artist": "小山茉美", "use": "op", "date": "1982-10-21", "disc": "ラブ・ラブ・ミンキーモモ"}
+ ]},
+ {"id": 8, "title": "パタリロ!", "year": 1982, "songs": [
+  {"id": 801, "title": "パタリロ!", "artist": "竹田えり", "use": "op", "date": "1982-01-10", "disc": "パタリロ!"},
+  {"id": 802, "title": "クックロビン音頭", "artist": "スラップスティック", "use": "ed", "date": "1982-02-10", "disc": "クックロビン音頭"},
+  {"id": 803, "title": "美しさは罪", "artist": "竹田えり", "use": "op", "date": "1982-01-10", "disc": "パタリロ!"}
+ ]},
+ {"id": 9, "title": "さすがの猿飛", "year": 1982, "songs": [
+  {"id": 901, "title": "恋の呪文はスキトキメキトキス", "artist": "伊藤さやか", "use": "op", "date": "1982-11-10", "disc": "恋の呪文はスキトキメキトキス"},
+  {"id": 902, "title": "恋のB級アクション", "artist": "伊藤さやか", "use": "ed", "date": "1982-11-10", "disc": "恋の呪文はスキトキメキトキス"}
+ ]},
+ {"id": 10, "title": "幻魔大戦", "year": 1983, "songs": [
+  {"id": 1001, "title": "光の天使", "artist": "ローズマリー・バトラー", "use": "ed", "date": "1983-04-10", "disc": "光の天使"}
+ ]},
+ {"id": 11, "title": "ストップ!!ひばりくん!", "year": 1983, "songs": [
+  {"id": 1101, "title": "ストップ!!ひばりくん!", "artist": "雪野ゆき", "use": "op", "date": "1983-10-21", "disc": "ストップ!!ひばりくん!"}
+ ]},
+ {"id": 12, "title": "巨神ゴーグ", "year": 1984, "songs": [
+  {"id": 1201, "title": "輝く瞳", "artist": "TAKU", "use": "op", "date": "1984-04-10", "disc": "輝く瞳"}
+ ]},
+ {"id": 13, "title": "Gu-Guガンモ", "year": 1984, "songs": [
+  {"id": 1301, "title": "ガンモ・ドキッ!", "artist": "スージー・松原", "use": "op", "date": "1984-01-05", "disc": "ガンモ・ドキッ!"}
+ ]},
+ {"id": 14, "title": "とんがり帽子のメモル", "year": 1984, "songs": [
+  {"id": 1401, "title": "とんがり帽子のメモル", "artist": "山野さと子", "use": "op", "date": "1984-07-21", "disc": "とんがり帽子のメモル"}
+ ]},
+ {"id": 15, "title": "小公女セーラ", "year": 1985, "songs": [
+  {"id": 1501, "title": "花のささやき", "artist": "下成佐登子", "use": "op", "date": "1985-08-24", "disc": "花のささやき"},
+  {"id": 1502, "title": "ひまわり", "artist": "下成佐登子", "use": "ed", "date": "1985-08-24", "disc": "花のささやき"}
+ ]},
+ {"id": 16, "title": "メガゾーン23", "year": 1985, "songs": [
+  {"id": 1601, "title": "背中ごしにセンチメンタル", "artist": "宮里久美", "use": "in", "date": "1985-11-21", "disc": "背中ごしにセンチメンタル"},
+  {"id": 1602, "title": "淋しくて眠れない", "artist": "宮里久美", "use": "in", "date": "1985-11-21", "disc": "背中ごしにセンチメンタル"}
+ ]},
+ {"id": 17, "title": "幻夢戦記レダ", "year": 1985, "songs": [
+  {"id": 1701, "title": "風とブーケのセレナーデ", "artist": "秋本理央", "use": "in", "date": "1985-07-10", "disc": "風とブーケのセレナーデ"}
+ ]},
+ {"id": 18, "title": "ハイスクール!奇面組", "year": 1985, "songs": [
+  {"id": 1801, "title": "うしろゆびさされ組", "artist": "うしろゆびさされ組", "use": "op", "date": "1985-10-24", "disc": "うしろゆびさされ組"},
+  {"id": 1802, "title": "象さんのすきゃんてぃ", "artist": "うしろゆびさされ組", "use": "op", "date": "1985-10-24", "disc": "うしろゆびさされ組"},
+  {"id": 1803, "title": "バナナの涙", "artist": "うしろゆびさされ組", "use": "ed", "date": "1985-10-24", "disc": "うしろゆびさされ組"},
+  {"id": 1804, "title": "渚の『・・・・・』", "artist": "うしろゆびさされ組", "use": "op", "date": "1985-10-24", "disc": "うしろゆびさされ組"}
+ ]},
+ {"id": 19, "title": "アリオン", "year": 1986, "songs": [
+  {"id": 1901, "title": "ペガサスの少女", "artist": "後藤恭子", "use": "ed", "date": "1986-11-05", "disc": "ペガサスの少女"}
+ ]},
+ {"id": 20, "title": "宇宙船サジタリウス", "year": 1986, "songs": [
+  {"id": 2001, "title": "スターダストボーイズ", "artist": "影山ヒロノブ", "use": "op", "date": "1986-02-10", "disc": "スターダストボーイズ"}
+ ]},
+ {"id": 21, "title": "愛少女ポリアンナ物語", "year": 1986, "songs": [
+  {"id": 2101, "title": "し・あ・わ・せカーニバル", "artist": "工藤夕貴", "use": "op", "date": "1986-05-25", "disc": "し・あ・わ・せカーニバル"},
+  {"id": 2102, "title": "微笑むあなたに会いたい", "artist": "堀江美都子", "use": "op", "date": "1986-04-25", "disc": "微笑むあなたに会いたい"}
+ ]},
+ {"id": 22, "title": "赤い光弾ジリオン", "year": 1987, "songs": [
+  {"id": 2201, "title": "ピュアストーン", "artist": "結城めぐみ", "use": "op", "date": "1987-10-10", "disc": "ピュアストーン"}
+ ]},
+ {"id": 23, "title": "ミスター味っ子", "year": 1987, "songs": [
+  {"id": 2301, "title": "ルネッサンス情熱", "artist": "国安わたる", "use": "op", "date": "1987-11-24", "disc": "ルネッサンス情熱"},
+  {"id": 2302, "title": "心のPhotograph", "artist": "国安わたる", "use": "ed", "date": "1987-11-24", "disc": "ルネッサンス情熱"}
+ ]},
+ {"id": 24, "title": "バブルガムクライシス", "year": 1987, "songs": [
+  {"id": 2401, "title": "今夜はハリケーン", "artist": "大森絹子", "use": "in", "date": "1987-05-21", "disc": "今夜はハリケーン"}
+ ]},
+ {"id": 25, "title": "それいけ!アンパンマン", "year": 1988, "songs": [
+  {"id": 2501, "title": "アンパンマンのマーチ", "artist": "ドリーミング", "use": "op", "date": "1988-07-21", "disc": "アンパンマンのマーチ"},
+  {"id": 2502, "title": "勇気りんりん", "artist": "ドリーミング", "use": "ed", "date": "1988-07-21", "disc": "アンパンマンのマーチ"},
+  {"id": 2503, "title": "アンパンマンたいそう", "artist": "ドリーミング", "use": "ed", "date": "1988-07-21", "disc": "アンパンマンのマーチ"}
+ ]},
+ {"id": 26, "title": "銀河英雄伝説", "year": 1988, "songs": [
+  {"id": 2601, "title": "光の橋を越えて", "artist": "小椋佳", "use": "ed", "date": "1988-04-05", "disc": "光の橋を越えて"},
+  {"id": 2602, "title": "歓送の歌", "artist": "小椋佳", "use": "ed", "date": "1988-04-05", "disc": "光の橋を越えて"},
+  {"id": 2603, "title": "Sea of the Stars", "artist": "LISA", "use": "op", "date": "1988-04-05", "disc": "Sea of the Stars"},
+  {"id": 2604, "title": "旅立ちの序曲", "artist": "小椋佳", "use": "ed", "date": "1988-04-05", "disc": "光の橋を越えて"}
+ ]},
+ {"id": 27, "title": "おそ松くん", "year": 1988, "songs": [
+  {"id": 2701, "title": "正調 おそ松節", "artist": "細川たかし", "use": "op", "date": "1988-07-05", "disc": "正調 おそ松節"}
+ ]},
+ {"id": 28, "title": "魔女の宅急便", "year": 1989, "songs": [
+  {"id": 2801, "title": "やさしさに包まれたなら", "artist": "荒井由実", "use": "ed", "date": "1989-05-21", "disc": "やさしさに包まれたなら"}
+ ]},
+ {"id": 29, "title": "機動戦士ガンダム0080 ポケットの中の戦争", "year": 1989, "songs": [
+  {"id": 2901, "title": "いつか空に届いて", "artist": "椎名恵", "use": "op", "date": "1989-10-21", "disc": "いつか空に届いて"}
+ ]},
+ {"id": 30, "title": "楽しいムーミン一家", "year": 1990, "songs": [
+  {"id": 3001, "title": "夢の世界へ", "artist": "白鳥英美子", "use": "op", "date": "1990-01-25", "disc": "夢の世界へ"},
+  {"id": 3002, "title": "遠いあこがれ", "artist": "白鳥英美子", "use": "ed", "date": "1990-01-25", "disc": "夢の世界へ"}
+ ]},
+ {"id": 31, "title": "ロードス島戦記", "year": 1990, "songs": [
+  {"id": 3101, "title": "炎と永遠", "artist": "加藤いづみ", "use": "op", "date": "1990-01-24", "disc": "炎と永遠"},
+  {"id": 3102, "title": "風のファンタジア", "artist": "加藤いづみ", "use": "ed", "date": "1990-01-24", "disc": "炎と永遠"}
+ ]},
+ {"id": 32, "title": "絶対無敵ライジンオー", "year": 1991, "songs": [
+  {"id": 3201, "title": "ドリーム・シフト", "artist": "SILK", "use": "op", "date": "1991-04-10", "disc": "ドリーム・シフト"}
+ ]},
+ {"id": 33, "title": "機動戦士ガンダムF91", "year": 1991, "songs": [
+  {"id": 3301, "title": "君を見つめて", "artist": "森口博子", "use": "in", "date": "1991-04-10", "disc": "君を見つめて"}
+ ]},
+ {"id": 34, "title": "紅の豚", "year": 1992, "songs": [
+  {"id": 3401, "title": "時には昔の話を", "artist": "加藤登紀子", "use": "ed", "date": "1992-08-10", "disc": "時には昔の話を"},
+  {"id": 3402, "title": "さくらんぼの実る頃", "artist": "加藤登紀子", "use": "in", "date": "1992-08-10", "disc": "時には昔の話を"}
+ ]},
+ {"id": 35, "title": "姫ちゃんのリボン", "year": 1992, "songs": [
+  {"id": 3501, "title": "笑顔のゲンキ", "artist": "SMAP", "use": "op", "date": "1992-01-05", "disc": "笑顔のゲンキ"}
+ ]},
+ {"id": 36, "title": "勇者特急マイトガイン", "year": 1993, "songs": [
+  {"id": 3601, "title": "嵐の勇者", "artist": "嵐ヒロ", "use": "op", "date": "1993-01-21", "disc": "嵐の勇者"}
+ ]},
+ {"id": 37, "title": "疾風!アイアンリーガー", "year": 1993, "songs": [
+  {"id": 3701, "title": "アイアンリーガー〜限りなき使命〜", "artist": "TAKERU", "use": "op", "date": "1993-04-21", "disc": "アイアンリーガー〜限りなき使命〜"}
+ ]},
+ {"id": 38, "title": "ああっ女神さまっ(OVA)", "year": 1993, "songs": [
+  {"id": 3801, "title": "My Heart 言い出せない、Your Heart 確かめたい", "artist": "女神family club", "use": "op", "date": "1993-04-25", "disc": "My Heart 言い出せない、Your Heart 確かめたい"},
+  {"id": 3802, "title": "Congratulations!", "artist": "女神family club", "use": "ed", "date": "1993-04-25", "disc": "My Heart 言い出せない、Your Heart 確かめたい"}
+ ]},
+ {"id": 39, "title": "魔法陣グルグル", "year": 1994, "songs": [
+  {"id": 3901, "title": "MAGIC OF LOVE", "artist": "奥井亜紀", "use": "op", "date": "1994-01-24", "disc": "MAGIC OF LOVE"},
+  {"id": 3902, "title": "晴れてハレルヤ", "artist": "奥井亜紀", "use": "op", "date": "1994-01-24", "disc": "MAGIC OF LOVE"},
+  {"id": 3903, "title": "Wind Climbing〜風にあそばれて〜", "artist": "奥井亜紀", "use": "ed", "date": "1994-01-24", "disc": "MAGIC OF LOVE"}
+ ]},
+ {"id": 40, "title": "マクロスプラス", "year": 1994, "songs": [
+  {"id": 4001, "title": "INFORMATION HIGH", "artist": "シャロン・アップル", "use": "in", "date": "1994-10-21", "disc": "INFORMATION HIGH"},
+  {"id": 4002, "title": "IDOL TALK", "artist": "シャロン・アップル", "use": "in", "date": "1994-10-21", "disc": "INFORMATION HIGH"}
+ ]},
+ {"id": 41, "title": "D・N・A² 〜何処かで失くしたあいつのアイツ〜", "year": 1994, "songs": [
+  {"id": 4101, "title": "シングルベッド", "artist": "シャ乱Q", "use": "ed", "date": "1994-04-25", "disc": "シングルベッド"}
+ ]},
+ {"id": 42, "title": "ママレード・ボーイ", "year": 1994, "songs": [
+  {"id": 4201, "title": "笑顔に会いたい", "artist": "濱田理恵", "use": "op", "date": "1994-04-05", "disc": "笑顔に会いたい"},
+  {"id": 4202, "title": "夢はひとりみるものじゃない", "artist": "平松晶子", "use": "ed", "date": "1994-05-05", "disc": "夢はひとりみるものじゃない"}
+ ]},
+ {"id": 43, "title": "BLUE SEED", "year": 1994, "songs": [
+  {"id": 4301, "title": "Carnival・Babel〜カルナバル・バベル〜", "artist": "高橋洋子", "use": "op", "date": "1994-11-21", "disc": "Carnival・Babel〜カルナバル・バベル〜"}
+ ]},
+ {"id": 44, "title": "ふしぎ遊戯", "year": 1995, "songs": [
+  {"id": 4401, "title": "いとおしい人のために", "artist": "佐藤朱美", "use": "op", "date": "1995-05-25", "disc": "いとおしい人のために"},
+  {"id": 4402, "title": "ときめきの導火線", "artist": "今野友加里", "use": "ed", "date": "1995-05-25", "disc": "ときめきの導火線"}
+ ]},
+ {"id": 45, "title": "ロミオの青い空", "year": 1995, "songs": [
+  {"id": 4501, "title": "空へ…", "artist": "笠原弘子", "use": "op", "date": "1995-10-24", "disc": "空へ…"}
+ ]},
+ {"id": 46, "title": "逮捕しちゃうぞ", "year": 1996, "songs": [
+  {"id": 4601, "title": "僕であるために", "artist": "FLYING KIDS", "use": "op", "date": "1996-04-21", "disc": "僕であるために"}
+ ]},
+ {"id": 47, "title": "セイバーマリオネットJ", "year": 1996, "songs": [
+  {"id": 4701, "title": "I'll be there", "artist": "林原めぐみ", "use": "ed", "date": "1996-04-21", "disc": "I'll be there"}
+ ]},
+ {"id": 48, "title": "みどりのマキバオー", "year": 1996, "songs": [
+  {"id": 4801, "title": "走れマキバオー", "artist": "F・MAP", "use": "op", "date": "1996-04-25", "disc": "走れマキバオー"},
+  {"id": 4802, "title": "とってもウマナミ", "artist": "F・MAP", "use": "ed", "date": "1996-04-25", "disc": "走れマキバオー"}
+ ]},
+ {"id": 49, "title": "夢のクレヨン王国", "year": 1997, "songs": [
+  {"id": 4901, "title": "ん・パカ マーチ", "artist": "徳垣とも子", "use": "op", "date": "1997-02-05", "disc": "ん・パカ マーチ"}
+ ]},
+ {"id": 50, "title": "キューティーハニーF", "year": 1997, "songs": [
+  {"id": 5001, "title": "キューティーハニー", "artist": "SALIA", "use": "op", "date": "1997-05-05", "disc": "キューティーハニー"}
+ ]},
+ {"id": 51, "title": "ロスト・ユニバース", "year": 1998, "songs": [
+  {"id": 5101, "title": "Extrication", "artist": "林原めぐみ", "use": "ed", "date": "1998-11-21", "disc": "Extrication"}
+ ]},
+ {"id": 52, "title": "星方武侠アウトロースター", "year": 1998, "songs": [
+  {"id": 5201, "title": "ヒルノツキ", "artist": "新居昭乃", "use": "ed", "date": "1998-10-24", "disc": "ヒルノツキ"}
+ ]},
+ {"id": 53, "title": "アキハバラ電脳組", "year": 1998, "songs": [
+  {"id": 5301, "title": "太陽の花", "artist": "奥井亜紀", "use": "ed", "date": "1998-05-24", "disc": "太陽の花"}
+ ]},
+ {"id": 54, "title": "青の6号", "year": 1998, "songs": [
+  {"id": 5401, "title": "みなそこに眠れ", "artist": "THE THRILL", "use": "ed", "date": "1998-10-25", "disc": "みなそこに眠れ"}
+ ]},
+ {"id": 55, "title": "ブレンパワード", "year": 1998, "songs": [
+  {"id": 5501, "title": "IN MY DREAM", "artist": "真行寺恵里", "use": "op", "date": "1998-02-24", "disc": "IN MY DREAM"},
+  {"id": 5502, "title": "愛の輪郭", "artist": "KOKIA", "use": "ed", "date": "1998-02-24", "disc": "愛の輪郭"}
+ ]},
+ {"id": 56, "title": "ガサラキ", "year": 1998, "songs": [
+  {"id": 5601, "title": "LOVE SONG", "artist": "種ともこ", "use": "ed", "date": "1998-08-25", "disc": "LOVE SONG"}
+ ]},
+ {"id": 57, "title": "まもって守護月天!", "year": 1998, "songs": [
+  {"id": 5701, "title": "さぁ", "artist": "SURFACE", "use": "op", "date": "1998-07-10", "disc": "さぁ"}
+ ]},
+ {"id": 58, "title": "THE ビッグオー", "year": 1999, "songs": [
+  {"id": 5801, "title": "And Forever…", "artist": "Robbie Danzie & Ken Shima", "use": "ed", "date": "1999-10-25", "disc": "And Forever…"}
+ ]},
+ {"id": 59, "title": "ゾイド -ZOIDS-", "year": 1999, "songs": [
+  {"id": 5901, "title": "Wild Flowers", "artist": "RAMAR", "use": "op", "date": "1999-11-05", "disc": "Wild Flowers"}
+ ]},
+ {"id": 60, "title": "ブギーポップは笑わない Boogiepop Phantom", "year": 2000, "songs": [
+  {"id": 6001, "title": "夕立ち", "artist": "スガシカオ", "use": "op", "date": "2000-01-10", "disc": "夕立ち"},
+  {"id": 6002, "title": "未来世紀(秘)クラブ", "artist": "スガシカオ", "use": "ed", "date": "2000-01-10", "disc": "夕立ち"}
+ ]},
+ {"id": 61, "title": "ラブひな", "year": 2000, "songs": [
+  {"id": 6101, "title": "君さえいれば", "artist": "林原めぐみ", "use": "ed", "date": "2000-04-25", "disc": "君さえいれば"}
+ ]},
+ {"id": 62, "title": "ヴァンドレッド", "year": 2000, "songs": [
+  {"id": 6201, "title": "TRUST", "artist": "SALIA", "use": "op", "date": "2000-01-21", "disc": "TRUST"}
+ ]},
+ {"id": 63, "title": "地球少女アルジュナ", "year": 2001, "songs": [
+  {"id": 6301, "title": "マメシバ", "artist": "坂本真綾", "use": "ed", "date": "2001-10-25", "disc": "マメシバ"}
+ ]},
+ {"id": 64, "title": "まほろまてぃっく", "year": 2001, "songs": [
+  {"id": 6401, "title": "かえりみち", "artist": "Triangle", "use": "op", "date": "2001-07-21", "disc": "かえりみち"}
+ ]},
+ {"id": 65, "title": "ジャングルはいつもハレのちグゥ", "year": 2001, "songs": [
+  {"id": 6501, "title": "LOVE☆トロピカ〜ナ", "artist": "Sister MAYO", "use": "op", "date": "2001-07-05", "disc": "LOVE☆トロピカ〜ナ"}
+ ]},
+ {"id": 66, "title": "サイボーグ009 THE CYBORG SOLDIER", "year": 2001, "songs": [
+  {"id": 6601, "title": "What's the justice?", "artist": "globe", "use": "op", "date": "2001-07-05", "disc": "What's the justice?"},
+  {"id": 6602, "title": "genesis of next", "artist": "globe", "use": "ed", "date": "2001-07-05", "disc": "What's the justice?"}
+ ]},
+ {"id": 67, "title": "コメットさん☆", "year": 2001, "songs": [
+  {"id": 6701, "title": "君にスマイル", "artist": "前田亜季", "use": "op", "date": "2001-04-21", "disc": "君にスマイル"}
+ ]},
+ {"id": 68, "title": "猫の恩返し", "year": 2002, "songs": [
+  {"id": 6801, "title": "風になる", "artist": "つじあやの", "use": "ed", "date": "2002-11-10", "disc": "風になる"}
+ ]},
+ {"id": 69, "title": "あずまんが大王", "year": 2002, "songs": [
+  {"id": 6901, "title": "空耳ケーキ", "artist": "Oranges & Lemons", "use": "op", "date": "2002-04-10", "disc": "空耳ケーキ"},
+  {"id": 6902, "title": "Raspberry heaven", "artist": "Oranges & Lemons", "use": "ed", "date": "2002-04-10", "disc": "空耳ケーキ"}
+ ]},
+ {"id": 70, "title": "藍より青し", "year": 2002, "songs": [
+  {"id": 7001, "title": "永遠の花", "artist": "石田燿子", "use": "op", "date": "2002-05-10", "disc": "永遠の花"},
+  {"id": 7002, "title": "I'll be home", "artist": "the Indigo", "use": "ed", "date": "2002-05-10", "disc": "I'll be home"}
+ ]},
+ {"id": 71, "title": "おねがい☆ティーチャー", "year": 2002, "songs": [
+  {"id": 7101, "title": "Shooting Star", "artist": "KOTOKO", "use": "op", "date": "2002-01-21", "disc": "Shooting Star"},
+  {"id": 7102, "title": "空の森で", "artist": "川田まみ", "use": "ed", "date": "2002-01-21", "disc": "空の森で"}
+ ]},
+ {"id": 72, "title": "プリンセスチュチュ", "year": 2002, "songs": [
+  {"id": 7201, "title": "Morning Grace", "artist": "岡崎律子", "use": "op", "date": "2002-10-25", "disc": "Morning Grace"},
+  {"id": 7202, "title": "私の愛は小さいけれど", "artist": "岡崎律子", "use": "ed", "date": "2002-10-25", "disc": "Morning Grace"}
+ ]},
+ {"id": 73, "title": "キディ・グレイド", "year": 2002, "songs": [
+  {"id": 7301, "title": "未来のゆくえ", "artist": "柚木涼香", "use": "op", "date": "2002-04-10", "disc": "未来のゆくえ"}
+ ]},
+ {"id": 74, "title": "WOLF'S RAIN", "year": 2003, "songs": [
+  {"id": 7401, "title": "stray", "artist": "Steve Conte", "use": "op", "date": "2003-04-10", "disc": "stray"},
+  {"id": 7402, "title": "gravity", "artist": "坂本真綾", "use": "ed", "date": "2003-05-10", "disc": "gravity"},
+  {"id": 7403, "title": "heaven's not enough", "artist": "Steve Conte", "use": "in", "date": "2003-04-10", "disc": "stray"}
+ ]},
+ {"id": 75, "title": "おねがい☆ツインズ", "year": 2003, "songs": [
+  {"id": 7501, "title": "Second Flight", "artist": "KOTOKO、佐藤裕美", "use": "op", "date": "2003-05-10", "disc": "Second Flight"}
+ ]},
+ {"id": 76, "title": "D.N.ANGEL", "year": 2003, "songs": [
+  {"id": 7601, "title": "白夜〜True Light〜", "artist": "Shunichi Miyamoto", "use": "op", "date": "2003-04-10", "disc": "白夜〜True Light〜"},
+  {"id": 7602, "title": "はじまりの日", "artist": "Minawo", "use": "ed", "date": "2003-04-10", "disc": "はじまりの日"}
+ ]},
+ {"id": 77, "title": "D.C.〜ダ・カーポ〜", "year": 2003, "songs": [
+  {"id": 7701, "title": "サクラサクミライコイユメ", "artist": "yozuca*", "use": "op", "date": "2003-05-21", "disc": "サクラサクミライコイユメ"}
+ ]},
+ {"id": 78, "title": "ガングレイヴ", "year": 2003, "songs": [
+  {"id": 7801, "title": "茜色が燃えるとき", "artist": "Scoobie Do", "use": "ed", "date": "2003-05-25", "disc": "茜色が燃えるとき"}
+ ]},
+ {"id": 79, "title": "クロノクルセイド", "year": 2003, "songs": [
+  {"id": 7901, "title": "さよならソリティア", "artist": "千葉紗子", "use": "ed", "date": "2003-11-05", "disc": "さよならソリティア"}
+ ]},
+ {"id": 80, "title": "R.O.D -THE TV-", "year": 2003, "songs": [
+  {"id": 8001, "title": "確かなもの", "artist": "奥田美和子", "use": "ed", "date": "2003-07-24", "disc": "確かなもの"}
+ ]},
+ {"id": 81, "title": "ハウルの動く城", "year": 2004, "songs": [
+  {"id": 8101, "title": "世界の約束", "artist": "倍賞千恵子", "use": "ed", "date": "2004-01-10", "disc": "世界の約束"}
+ ]},
+ {"id": 82, "title": "MADLAX", "year": 2004, "songs": [
+  {"id": 8201, "title": "瞳の欠片", "artist": "FictionJunction YUUKA", "use": "op", "date": "2004-10-21", "disc": "瞳の欠片"},
+  {"id": 8202, "title": "inside your heart", "artist": "FictionJunction YUUKA", "use": "ed", "date": "2004-10-21", "disc": "inside your heart"}
+ ]},
+ {"id": 83, "title": "KURAU Phantom Memory", "year": 2004, "songs": [
+  {"id": 8301, "title": "懐かしい宇宙", "artist": "新居昭乃", "use": "op", "date": "2004-08-24", "disc": "懐かしい宇宙"}
+ ]},
+ {"id": 84, "title": "神無月の巫女", "year": 2004, "songs": [
+  {"id": 8401, "title": "agony", "artist": "KOTOKO", "use": "ed", "date": "2004-01-10", "disc": "agony"}
+ ]},
+ {"id": 85, "title": "月詠 -MOON PHASE-", "year": 2004, "songs": [
+  {"id": 8501, "title": "Neko Mimi Mode", "artist": "Dimitri From Paris", "use": "op", "date": "2004-11-10", "disc": "Neko Mimi Mode"},
+  {"id": 8502, "title": "悲しい予感", "artist": "marianne amplifier feat. yuka", "use": "ed", "date": "2004-10-10", "disc": "悲しい予感"}
+ ]},
+ {"id": 86, "title": "AIR", "year": 2005, "songs": [
+  {"id": 8601, "title": "Farewell song", "artist": "Lia", "use": "ed", "date": "2005-10-25", "disc": "Farewell song"}
+ ]},
+ {"id": 87, "title": "絶対少年", "year": 2005, "songs": [
+  {"id": 8701, "title": "光のシルエット", "artist": "CooRie", "use": "op", "date": "2005-04-24", "disc": "光のシルエット"}
+ ]},
+ {"id": 88, "title": "SHUFFLE!", "year": 2005, "songs": [
+  {"id": 8801, "title": "YOU", "artist": "YURIA", "use": "op", "date": "2005-01-05", "disc": "YOU"},
+  {"id": 8802, "title": "Mirage Lullaby", "artist": "YURIA", "use": "ed", "date": "2005-02-05", "disc": "Mirage Lullaby"}
+ ]},
+ {"id": 89, "title": "武装錬金", "year": 2006, "songs": [
+  {"id": 8901, "title": "真赤な誓い", "artist": "福山芳樹", "use": "op", "date": "2006-11-24", "disc": "真赤な誓い"}
+ ]},
+ {"id": 90, "title": "きらりん☆レボリューション", "year": 2006, "songs": [
+  {"id": 9001, "title": "恋☆カナ", "artist": "月島きらり starring 久住小春(モーニング娘。)", "use": "op", "date": "2006-07-25", "disc": "恋☆カナ"}
+ ]},
+ {"id": 91, "title": "怪 〜ayakashi〜", "year": 2006, "songs": [
+  {"id": 9101, "title": "春のかたみ", "artist": "元ちとせ", "use": "ed", "date": "2006-04-24", "disc": "春のかたみ"}
+ ]},
+ {"id": 92, "title": "ウィッチブレイド", "year": 2006, "songs": [
+  {"id": 9201, "title": "XTC", "artist": "PSYCHIC LOVER", "use": "op", "date": "2006-07-25", "disc": "XTC"}
+ ]},
+ {"id": 93, "title": "ぼくらの", "year": 2007, "songs": [
+  {"id": 9301, "title": "アンインストール", "artist": "石川智晶", "use": "op", "date": "2007-05-24", "disc": "アンインストール"},
+  {"id": 9302, "title": "Vermillion", "artist": "石川智晶", "use": "ed", "date": "2007-05-24", "disc": "Vermillion"}
+ ]},
+ {"id": 94, "title": "地球へ…", "year": 2007, "songs": [
+  {"id": 9401, "title": "愛しさへ", "artist": "高橋瞳", "use": "ed", "date": "2007-04-05", "disc": "愛しさへ"},
+  {"id": 9402, "title": "This Night", "artist": "CHEMISTRY", "use": "ed", "date": "2007-05-05", "disc": "This Night"}
+ ]},
+ {"id": 95, "title": "もやしもん", "year": 2007, "songs": [
+  {"id": 9501, "title": "curriculum", "artist": "佐藤江梨子", "use": "op", "date": "2007-07-25", "disc": "curriculum"},
+  {"id": 9502, "title": "Rocket", "artist": "POLYSICS", "use": "ed", "date": "2007-07-25", "disc": "Rocket"}
+ ]},
+ {"id": 96, "title": "バンブーブレード", "year": 2007, "songs": [
+  {"id": 9601, "title": "BAMBOO BEAT", "artist": "河辺千恵子", "use": "op", "date": "2007-02-21", "disc": "BAMBOO BEAT"},
+  {"id": 9602, "title": "STAR RISE", "artist": "川添珠姫(CV:広橋涼)、千葉紀梨乃(CV:豊口めぐみ)、桑原鞘子(CV:小島幸子)、宮崎都(CV:桑島法子)、東聡莉(CV:佐藤利奈)", "use": "ed", "date": "2007-01-21", "disc": "STAR RISE"}
+ ]},
+ {"id": 97, "title": "魍魎の匣", "year": 2008, "songs": [
+  {"id": 9701, "title": "LOST IN BLUE", "artist": "ナイトメア", "use": "op", "date": "2008-01-24", "disc": "LOST IN BLUE"},
+  {"id": 9702, "title": "NAKED LOVE", "artist": "ナイトメア", "use": "ed", "date": "2008-02-24", "disc": "NAKED LOVE"}
+ ]},
+ {"id": 98, "title": "図書館戦争", "year": 2008, "songs": [
+  {"id": 9801, "title": "あしたの空", "artist": "高橋瞳", "use": "op", "date": "2008-10-21", "disc": "あしたの空"},
+  {"id": 9802, "title": "changes", "artist": "Base Ball Bear", "use": "ed", "date": "2008-10-21", "disc": "changes"}
+ ]},
+ {"id": 99, "title": "二十面相の娘", "year": 2008, "songs": [
+  {"id": 9901, "title": "霞", "artist": "369", "use": "op", "date": "2008-10-24", "disc": "霞"},
+  {"id": 9902, "title": "Unnamed world", "artist": "新居昭乃", "use": "ed", "date": "2008-11-24", "disc": "Unnamed world"}
+ ]},
+ {"id": 100, "title": "RD 潜脳調査室", "year": 2008, "songs": [
+  {"id": 10001, "title": "Wanderland", "artist": "9mm Parabellum Bullet", "use": "op", "date": "2008-07-21", "disc": "Wanderland"},
+  {"id": 10002, "title": "片隅", "artist": "LAST ALLIANCE", "use": "ed", "date": "2008-08-21", "disc": "片隅"}
+ ]},
+ {"id": 101, "title": "鉄のラインバレル", "year": 2008, "songs": [
+  {"id": 10101, "title": "鬼帝の剣", "artist": "ALI PROJECT", "use": "op", "date": "2008-01-24", "disc": "鬼帝の剣"}
+ ]},
+ {"id": 102, "title": "屍姫 赫", "year": 2008, "songs": [
+  {"id": 10201, "title": "Beautiful fighter", "artist": "angela", "use": "op", "date": "2008-01-21", "disc": "Beautiful fighter"},
+  {"id": 10202, "title": "My story", "artist": "angela", "use": "ed", "date": "2008-02-21", "disc": "My story"}
+ ]},
+ {"id": 103, "title": "かんなぎ", "year": 2008, "songs": [
+  {"id": 10301, "title": "motto☆派手にね!", "artist": "戸松遥", "use": "op", "date": "2008-08-25", "disc": "motto☆派手にね!"}
+ ]},
+ {"id": 104, "title": "ストライクウィッチーズ", "year": 2008, "songs": [
+  {"id": 10401, "title": "STRIKE WITCHES 〜わたしにできること〜", "artist": "石田燿子", "use": "op", "date": "2008-04-10", "disc": "STRIKE WITCHES 〜わたしにできること〜"}
+ ]},
+ {"id": 105, "title": "ミチコとハッチン", "year": 2008, "songs": [
+  {"id": 10501, "title": "Paraíso", "artist": "SOIL&\"PIMP\"SESSIONS", "use": "op", "date": "2008-11-10", "disc": "Paraíso"}
+ ]},
+ {"id": 106, "title": "鋼殻のレギオス", "year": 2009, "songs": [
+  {"id": 10601, "title": "Brave your truth", "artist": "Daisy×Daisy", "use": "op", "date": "2009-04-21", "disc": "Brave your truth"},
+  {"id": 10602, "title": "愛のツェルニ", "artist": "Chrome Shelled", "use": "ed", "date": "2009-04-21", "disc": "愛のツェルニ"}
+ ]},
+ {"id": 107, "title": "戦場のヴァルキュリア", "year": 2009, "songs": [
+  {"id": 10701, "title": "明日へのキズナ", "artist": "HIMEKA", "use": "op", "date": "2009-07-21", "disc": "明日へのキズナ"}
+ ]},
+ {"id": 108, "title": "夏のあらし!", "year": 2009, "songs": [
+  {"id": 10801, "title": "あたしだけにかけて", "artist": "面影ラッキーホール", "use": "op", "date": "2009-10-25", "disc": "あたしだけにかけて"}
+ ]},
+ {"id": 109, "title": "そらのおとしもの", "year": 2009, "songs": [
+  {"id": 10901, "title": "Ring My Bell", "artist": "blue drops", "use": "op", "date": "2009-10-10", "disc": "Ring My Bell"}
+ ]},
+ {"id": 110, "title": "刀語", "year": 2010, "songs": [
+  {"id": 11001, "title": "冥夜花伝廊", "artist": "栗林みな実", "use": "op", "date": "2010-10-25", "disc": "冥夜花伝廊"},
+  {"id": 11002, "title": "刀と鞘", "artist": "昆夏美", "use": "op", "date": "2010-10-25", "disc": "刀と鞘"}
+ ]},
+ {"id": 111, "title": "会長はメイド様!", "year": 2010, "songs": [
+  {"id": 11101, "title": "My Secret", "artist": "水野佐彩", "use": "op", "date": "2010-04-25", "disc": "My Secret"}
+ ]},
+ {"id": 112, "title": "学園黙示録 HIGHSCHOOL OF THE DEAD", "year": 2010, "songs": [
+  {"id": 11201, "title": "君と太陽が死んだ日", "artist": "黒崎真音", "use": "ed", "date": "2010-04-25", "disc": "君と太陽が死んだ日"}
+ ]},
+ {"id": 113, "title": "バクマン。", "year": 2010, "songs": [
+  {"id": 11301, "title": "Blue Bird", "artist": "コブクロ", "use": "op", "date": "2010-05-21", "disc": "Blue Bird"},
+  {"id": 11302, "title": "BAKUROCK 〜未来の輪郭線〜", "artist": "YA-KYIM", "use": "ed", "date": "2010-05-21", "disc": "BAKUROCK 〜未来の輪郭線〜"},
+  {"id": 11303, "title": "現実という名の怪物と戦う者たち", "artist": "高橋優", "use": "ed", "date": "2010-05-21", "disc": "現実という名の怪物と戦う者たち"}
+ ]},
+ {"id": 114, "title": "神のみぞ知るセカイ", "year": 2010, "songs": [
+  {"id": 11401, "title": "God only knows 〜集積回路の夢旅人〜", "artist": "Oratorio The World God Only Knows", "use": "op", "date": "2010-10-21", "disc": "God only knows 〜集積回路の夢旅人〜"}
+ ]},
+ {"id": 115, "title": "夢喰いメリー", "year": 2011, "songs": [
+  {"id": 11501, "title": "Daydream Syndrome", "artist": "藤原鞠菜", "use": "op", "date": "2011-05-21", "disc": "Daydream Syndrome"},
+  {"id": 11502, "title": "ユメとキボーとアシタノアタシ", "artist": "佐藤聡美", "use": "ed", "date": "2011-04-21", "disc": "ユメとキボーとアシタノアタシ"}
+ ]},
+ {"id": 116, "title": "僕は友達が少ない", "year": 2011, "songs": [
+  {"id": 11601, "title": "私のキ・モ・チ", "artist": "井上麻里奈", "use": "ed", "date": "2011-08-25", "disc": "私のキ・モ・チ"}
+ ]},
+ {"id": 117, "title": "さくら荘のペットな彼女", "year": 2012, "songs": [
+  {"id": 11701, "title": "君が夢を連れてきた", "artist": "ペットな彼女たち", "use": "op", "date": "2012-04-21", "disc": "君が夢を連れてきた"},
+  {"id": 11702, "title": "Prime number〜君と出会える日〜", "artist": "大倉明日香", "use": "ed", "date": "2012-04-21", "disc": "Prime number〜君と出会える日〜"}
+ ]},
+ {"id": 118, "title": "たまこまーけっと", "year": 2013, "songs": [
+  {"id": 11801, "title": "ドラマチックマーケットライド", "artist": "北白川たまこ(洲崎綾)", "use": "op", "date": "2013-08-10", "disc": "ドラマチックマーケットライド"},
+  {"id": 11802, "title": "ねぐせ", "artist": "北白川たまこ(洲崎綾)", "use": "ed", "date": "2013-07-10", "disc": "ねぐせ"}
+ ]},
+ {"id": 119, "title": "はたらく魔王さま!", "year": 2013, "songs": [
+  {"id": 11901, "title": "ZERO!!", "artist": "栗林みな実", "use": "op", "date": "2013-08-21", "disc": "ZERO!!"},
+  {"id": 11902, "title": "月花", "artist": "nano.RIPE", "use": "ed", "date": "2013-08-21", "disc": "月花"},
+  {"id": 11903, "title": "ツマビクヒトリ", "artist": "nano.RIPE", "use": "ed", "date": "2013-07-21", "disc": "ツマビクヒトリ"}
+ ]},
+ {"id": 120, "title": "変態王子と笑わない猫。", "year": 2013, "songs": [
+  {"id": 12001, "title": "Baby Sweet Berry Love", "artist": "小倉唯", "use": "ed", "date": "2013-04-05", "disc": "Baby Sweet Berry Love"}
+ ]},
+ {"id": 121, "title": "革命機ヴァルヴレイヴ", "year": 2013, "songs": [
+  {"id": 12101, "title": "Preserved Roses", "artist": "T.M.Revolution×水樹奈々", "use": "op", "date": "2013-07-21", "disc": "Preserved Roses"},
+  {"id": 12102, "title": "革命デュアリズム", "artist": "水樹奈々×T.M.Revolution", "use": "op", "date": "2013-08-21", "disc": "革命デュアリズム"}
+ ]},
+ {"id": 122, "title": "ゴールデンタイム", "year": 2013, "songs": [
+  {"id": 12201, "title": "Golden Time", "artist": "堀江由衣", "use": "op", "date": "2013-02-10", "disc": "Golden Time"},
+  {"id": 12202, "title": "Sweet & Sweet CHERRY", "artist": "堀江由衣", "use": "ed", "date": "2013-01-10", "disc": "Sweet & Sweet CHERRY"}
+ ]},
+ {"id": 123, "title": "ログ・ホライズン", "year": 2013, "songs": [
+  {"id": 12301, "title": "database feat. TAKUMA(10-FEET)", "artist": "MAN WITH A MISSION", "use": "op", "date": "2013-08-10", "disc": "database feat. TAKUMA(10-FEET)"},
+  {"id": 12302, "title": "Your song*", "artist": "Yun*chi", "use": "ed", "date": "2013-08-10", "disc": "Your song*"}
+ ]},
+ {"id": 124, "title": "ばらかもん", "year": 2014, "songs": [
+  {"id": 12401, "title": "らしさ", "artist": "SUPER BEAVER", "use": "op", "date": "2014-07-24", "disc": "らしさ"}
+ ]},
+ {"id": 125, "title": "アオハライド", "year": 2014, "songs": [
+  {"id": 12501, "title": "世界は恋に落ちている", "artist": "CHiCO with HoneyWorks", "use": "op", "date": "2014-11-10", "disc": "世界は恋に落ちている"},
+  {"id": 12502, "title": "ブルー", "artist": "フジファブリック", "use": "ed", "date": "2014-10-10", "disc": "ブルー"}
+ ]},
+ {"id": 126, "title": "甘城ブリリアントパーク", "year": 2014, "songs": [
+  {"id": 12601, "title": "エクストラ・マジック・アワー", "artist": "AKINO with bless4", "use": "op", "date": "2014-10-21", "disc": "エクストラ・マジック・アワー"}
+ ]},
+ {"id": 127, "title": "結城友奈は勇者である", "year": 2014, "songs": [
+  {"id": 12701, "title": "ホシトハナ", "artist": "讃州中学勇者部", "use": "op", "date": "2014-11-05", "disc": "ホシトハナ"},
+  {"id": 12702, "title": "Aurora Days", "artist": "讃州中学勇者部", "use": "ed", "date": "2014-10-05", "disc": "Aurora Days"},
+  {"id": 12703, "title": "祈りの歌", "artist": "犬吠埼樹(黒沢ともよ)", "use": "in", "date": "2014-10-05", "disc": "祈りの歌"}
+ ]},
+ {"id": 128, "title": "グリザイアの果実", "year": 2014, "songs": [
+  {"id": 12801, "title": "楽園の翼", "artist": "黒崎真音", "use": "op", "date": "2014-11-24", "disc": "楽園の翼"}
+ ]},
+ {"id": 129, "title": "ユリ熊嵐", "year": 2015, "songs": [
+  {"id": 12901, "title": "あの森で待ってる", "artist": "ボンジュール鈴木", "use": "op", "date": "2015-04-21", "disc": "あの森で待ってる"}
+ ]},
+ {"id": 130, "title": "食戟のソーマ", "year": 2015, "songs": [
+  {"id": 13001, "title": "スパイス", "artist": "東京カランコロン", "use": "ed", "date": "2015-10-05", "disc": "スパイス"}
+ ]},
+ {"id": 131, "title": "俺物語!!", "year": 2015, "songs": [
+  {"id": 13101, "title": "未来形アンサー", "artist": "TRUSTRICK", "use": "op", "date": "2015-02-24", "disc": "未来形アンサー"},
+  {"id": 13102, "title": "幸せのありか", "artist": "LOCAL CONNECT", "use": "ed", "date": "2015-02-24", "disc": "幸せのありか"}
+ ]},
+ {"id": 132, "title": "終わりのセラフ", "year": 2015, "songs": [
+  {"id": 13201, "title": "X.U.", "artist": "SawanoHiroyuki[nZk]:Gemie", "use": "op", "date": "2015-04-21", "disc": "X.U."}
+ ]},
+ {"id": 133, "title": "灰と幻想のグリムガル", "year": 2016, "songs": [
+  {"id": 13301, "title": "Harvest", "artist": "(K)NoW_NAME", "use": "ed", "date": "2016-01-10", "disc": "Harvest"}
+ ]},
+ {"id": 134, "title": "91Days", "year": 2016, "songs": [
+  {"id": 13401, "title": "Signal", "artist": "TK from 凛として時雨", "use": "op", "date": "2016-10-05", "disc": "Signal"},
+  {"id": 13402, "title": "Rain or Shine", "artist": "ELISA", "use": "ed", "date": "2016-10-05", "disc": "Rain or Shine"}
+ ]},
+ {"id": 135, "title": "リトルウィッチアカデミア", "year": 2017, "songs": [
+  {"id": 13501, "title": "星を辿れば", "artist": "大原ゆい子", "use": "ed", "date": "2017-11-25", "disc": "星を辿れば"},
+  {"id": 13502, "title": "透明な翼", "artist": "大原ゆい子", "use": "ed", "date": "2017-10-25", "disc": "透明な翼"}
+ ]},
+ {"id": 136, "title": "Just Because!", "year": 2017, "songs": [
+  {"id": 13601, "title": "over and over", "artist": "やなぎなぎ", "use": "op", "date": "2017-11-05", "disc": "over and over"}
+ ]},
+ {"id": 137, "title": "やがて君になる", "year": 2018, "songs": [
+  {"id": 13701, "title": "君にふれて", "artist": "安月名莉子", "use": "op", "date": "2018-07-25", "disc": "君にふれて"},
+  {"id": 13702, "title": "hectopascal", "artist": "小糸侑(高田憂希)、七海燈子(寿美菜子)", "use": "ed", "date": "2018-08-25", "disc": "hectopascal"}
+ ]},
+ {"id": 138, "title": "はねバド!", "year": 2018, "songs": [
+  {"id": 13801, "title": "ふたりの羽根", "artist": "YURiKA", "use": "op", "date": "2018-04-10", "disc": "ふたりの羽根"},
+  {"id": 13802, "title": "ハイステッパー", "artist": "大原ゆい子", "use": "ed", "date": "2018-05-10", "disc": "ハイステッパー"}
+ ]},
+ {"id": 139, "title": "さらざんまい", "year": 2019, "songs": [
+  {"id": 13901, "title": "まっさら", "artist": "KANA-BOON", "use": "op", "date": "2019-07-24", "disc": "まっさら"}
+ ]},
+ {"id": 140, "title": "ケムリクサ", "year": 2019, "songs": [
+  {"id": 14001, "title": "INDETERMINATE UNIVERSE", "artist": "ケムリクサ(CV:小松未可子)", "use": "ed", "date": "2019-10-10", "disc": "INDETERMINATE UNIVERSE"}
+ ]},
+ {"id": 141, "title": "イエスタデイをうたって", "year": 2020, "songs": [
+  {"id": 14101, "title": "籠の中に鳥", "artist": "ユアネス", "use": "in", "date": "2020-07-24", "disc": "籠の中に鳥"}
+ ]},
+ {"id": 142, "title": "かくしごと", "year": 2020, "songs": [
+  {"id": 14201, "title": "ちいさな日々", "artist": "flumpool", "use": "op", "date": "2020-05-21", "disc": "ちいさな日々"},
+  {"id": 14202, "title": "君は天然色", "artist": "大滝詠一", "use": "ed", "date": "2020-04-21", "disc": "君は天然色"}
+ ]},
+ {"id": 143, "title": "推しが武道館いってくれたら死ぬ", "year": 2020, "songs": [
+  {"id": 14301, "title": "Clover wish", "artist": "ChamJam", "use": "op", "date": "2020-05-10", "disc": "Clover wish"},
+  {"id": 14302, "title": "♡桃色片想い♡", "artist": "えりぴよ(CV:ファイルーズあい)", "use": "ed", "date": "2020-04-10", "disc": "♡桃色片想い♡"}
+ ]},
+ {"id": 144, "title": "SSSS.DYNAZENON", "year": 2021, "songs": [
+  {"id": 14401, "title": "インパーフェクト", "artist": "オーイシマサヨシ", "use": "op", "date": "2021-11-25", "disc": "インパーフェクト"},
+  {"id": 14402, "title": "ストロボメモリー", "artist": "内田真礼", "use": "ed", "date": "2021-10-25", "disc": "ストロボメモリー"}
+ ]},
+ {"id": 145, "title": "オッドタクシー", "year": 2021, "songs": [
+  {"id": 14501, "title": "ODDTAXI", "artist": "スカートとPUNPEE", "use": "op", "date": "2021-10-24", "disc": "ODDTAXI"}
+ ]},
+ {"id": 146, "title": "Vivy -Fluorite Eye's Song-", "year": 2021, "songs": [
+  {"id": 14601, "title": "Sing My Pleasure", "artist": "ヴィヴィ(Vo.八木海莉)", "use": "op", "date": "2021-04-21", "disc": "Sing My Pleasure"},
+  {"id": 14602, "title": "Galaxy Anthem", "artist": "ディーヴァ(Vo.八木海莉)", "use": "in", "date": "2021-05-21", "disc": "Galaxy Anthem"}
+ ]},
+ {"id": 147, "title": "SK∞ エスケーエイト", "year": 2021, "songs": [
+  {"id": 14701, "title": "Paradise", "artist": "Rude-α", "use": "op", "date": "2021-10-24", "disc": "Paradise"},
+  {"id": 14702, "title": "インフィニティ", "artist": "優里", "use": "ed", "date": "2021-10-24", "disc": "インフィニティ"}
+ ]},
+ {"id": 148, "title": "ブルーピリオド", "year": 2021, "songs": [
+  {"id": 14801, "title": "Replica", "artist": "mol-74", "use": "ed", "date": "2021-07-10", "disc": "Replica"}
+ ]},
+ {"id": 149, "title": "パリピ孔明", "year": 2022, "songs": [
+  {"id": 14901, "title": "チキチキバンバン", "artist": "QUEENDOM", "use": "op", "date": "2022-04-24", "disc": "チキチキバンバン"},
+  {"id": 14902, "title": "気分上々↑↑", "artist": "EIKO starring 96猫", "use": "ed", "date": "2022-04-24", "disc": "気分上々↑↑"}
+ ]},
+ {"id": 150, "title": "明日ちゃんのセーラー服", "year": 2022, "songs": [
+  {"id": 15001, "title": "はじまりのセツナ", "artist": "蠟梅学園中等部1年3組", "use": "op", "date": "2022-04-21", "disc": "はじまりのセツナ"}
+ ]},
+ {"id": 151, "title": "天国大魔境", "year": 2023, "songs": [
+  {"id": 15101, "title": "innocent arrogance", "artist": "BiSH", "use": "op", "date": "2023-05-21", "disc": "innocent arrogance"}
+ ]},
+ {"id": 152, "title": "アンデッドアンラック", "year": 2023, "songs": [
+  {"id": 15201, "title": "01", "artist": "女王蜂", "use": "op", "date": "2023-02-24", "disc": "01"}
+ ]},
+ {"id": 153, "title": "小市民シリーズ", "year": 2024, "songs": [
+  {"id": 15301, "title": "スイートメモリー", "artist": "Eve", "use": "op", "date": "2024-07-24", "disc": "スイートメモリー"}
+ ]},
+ {"id": 154, "title": "アオのハコ", "year": 2024, "songs": [
+  {"id": 15401, "title": "Same Blue", "artist": "Official髭男dism", "use": "op", "date": "2024-01-21", "disc": "Same Blue"}
+ ]},
+ {"id": 155, "title": "星間鉄路ヴェガリオン", "year": 1986, "made_up": true, "songs": [
+  {"id": 15501, "title": "燃えろヴェガリオン", "artist": "久慈たけし、こまどり少年合唱団", "use": "op", "date": "1986-07-21", "disc": "燃えろヴェガリオン", "made_up": true},
+  {"id": 15502, "title": "銀のレールに花束を", "artist": "久慈たけし", "use": "ed", "date": "1986-08-21", "disc": "銀のレールに花束を", "made_up": true}
+ ]},
+ {"id": 156, "title": "ほたる坂三丁目", "year": 1991, "made_up": true, "songs": [
+  {"id": 15601, "title": "坂道とラムネ", "artist": "小鳥遊ゆう子", "use": "op", "date": "1991-04-21", "disc": "坂道とラムネ", "made_up": true},
+  {"id": 15602, "title": "夕やけ電話", "artist": "四月一日みのる", "use": "ed", "date": "1991-05-21", "disc": "夕やけ電話", "made_up": true}
+ ]},
+ {"id": 157, "title": "魔境伝説ザルガ", "year": 1996, "made_up": true, "songs": [
+  {"id": 15701, "title": "刹那の刃", "artist": "御厨聡", "use": "op", "date": "1996-10-10", "disc": "刹那の刃", "made_up": true},
+  {"id": 15702, "title": "眠れぬ森のアリア", "artist": "勅使河原冴子", "use": "ed", "date": "1996-11-10", "disc": "眠れぬ森のアリア", "made_up": true},
+  {"id": 15703, "title": "くちづけの行方", "artist": "勅使河原冴子", "use": "in", "date": "1996-11-10", "disc": "眠れぬ森のアリア", "made_up": true}
+ ]},
+ {"id": 158, "title": "機装少女アルタイル", "year": 1999, "made_up": true, "songs": [
+  {"id": 15801, "title": "Break the Silence", "artist": "氷室アリサ", "use": "op", "date": "1999-10-21", "disc": "Break the Silence", "made_up": true},
+  {"id": 15802, "title": "蒼い約束", "artist": "氷室アリサ", "use": "ed", "date": "1999-10-21", "disc": "Break the Silence", "made_up": true}
+ ]},
+ {"id": 159, "title": "まじかる☆れしぴ", "year": 2001, "made_up": true, "songs": [
+  {"id": 15901, "title": "とろける☆ミルフィーユ", "artist": "MELTY KISS", "use": "op", "date": "2001-05-24", "disc": "とろける☆ミルフィーユ", "made_up": true},
+  {"id": 15902, "title": "ひとさじの魔法", "artist": "栂野真理亜", "use": "ed", "date": "2001-04-24", "disc": "ひとさじの魔法", "made_up": true}
+ ]},
+ {"id": 160, "title": "時計塔のヴァイオラ", "year": 2003, "made_up": true, "songs": [
+  {"id": 16001, "title": "硝子の時計", "artist": "月影楽団", "use": "op", "date": "2003-07-21", "disc": "硝子の時計", "made_up": true},
+  {"id": 16002, "title": "午前零時のワルツ", "artist": "京極まどか", "use": "ed", "date": "2003-07-21", "disc": "午前零時のワルツ", "made_up": true},
+  {"id": 16003, "title": "最後の歯車", "artist": "月影楽団", "use": "in", "date": "2003-07-21", "disc": "硝子の時計", "made_up": true}
+ ]},
+ {"id": 161, "title": "空色ダイアリー", "year": 2005, "made_up": true, "songs": [
+  {"id": 16101, "title": "ソラノカケラ", "artist": "雪平ことり", "use": "op", "date": "2005-10-25", "disc": "ソラノカケラ", "made_up": true},
+  {"id": 16102, "title": "放課後メロディ", "artist": "倉橋凪(CV:一色まひろ)、遠野小夜(CV:蓬田さき)", "use": "ed", "date": "2005-11-25", "disc": "放課後メロディ", "made_up": true},
+  {"id": 16103, "title": "君までの距離", "artist": "雪平ことり", "use": "in", "date": "2005-10-25", "disc": "君までの距離", "made_up": true}
+ ]},
+ {"id": 162, "title": "鬼灯怪奇録", "year": 2007, "made_up": true, "songs": [
+  {"id": 16201, "title": "彼岸花の咲く夜に", "artist": "朧月夜", "use": "op", "date": "2007-07-21", "disc": "彼岸花の咲く夜に", "made_up": true},
+  {"id": 16202, "title": "月下の盃", "artist": "朧月夜", "use": "ed", "date": "2007-07-21", "disc": "月下の盃", "made_up": true}
+ ]},
+ {"id": 163, "title": "シンクロ・ノイズ", "year": 2009, "made_up": true, "songs": [
+  {"id": 16301, "title": "SYNCHRONIZE", "artist": "鴉羽レイ", "use": "op", "date": "2009-10-05", "disc": "SYNCHRONIZE", "made_up": true},
+  {"id": 16302, "title": "雨のプラネタリウム", "artist": "鴉羽レイ", "use": "ed", "date": "2009-10-05", "disc": "雨のプラネタリウム", "made_up": true},
+  {"id": 16303, "title": "Re:Start Line", "artist": "五百旗頭隼人(CV:薬袋亮)", "use": "in", "date": "2009-10-05", "disc": "Re:Start Line", "made_up": true}
+ ]},
+ {"id": 164, "title": "ようこそ!あやかし喫茶へ", "year": 2012, "made_up": true, "songs": [
+  {"id": 16401, "title": "おかえりなさいの魔法", "artist": "あやかし喫茶店員一同", "use": "op", "date": "2012-07-05", "disc": "おかえりなさいの魔法", "made_up": true},
+  {"id": 16402, "title": "ぬくもりカフェオレ", "artist": "鈴音(CV:纐纈あやね)", "use": "ed", "date": "2012-07-05", "disc": "ぬくもりカフェオレ", "made_up": true},
+  {"id": 16403, "title": "尻尾で返事して", "artist": "お玉(CV:早乙女りん)", "use": "in", "date": "2012-07-05", "disc": "尻尾で返事して", "made_up": true}
+ ]},
+ {"id": 165, "title": "群青のクレシェンド", "year": 2016, "made_up": true, "songs": [
+  {"id": 16501, "title": "青春クレッシェンド", "artist": "北浜高校吹奏楽部", "use": "op", "date": "2016-04-25", "disc": "青春クレッシェンド", "made_up": true},
+  {"id": 16502, "title": "最後の夏が鳴っている", "artist": "宇佐美ひなた", "use": "ed", "date": "2016-05-25", "disc": "最後の夏が鳴っている", "made_up": true}
+ ]},
+ {"id": 166, "title": "迷宮配信者リオ", "year": 2023, "made_up": true, "songs": [
+  {"id": 16601, "title": "ログインボーナス", "artist": "りおん(CV:小比類巻みゆ)", "use": "op", "date": "2023-10-21", "disc": "ログインボーナス", "made_up": true},
+  {"id": 16602, "title": "ダンジョンの底で会いましょう", "artist": "無口なラジオ", "use": "ed", "date": "2023-10-21", "disc": "ダンジョンの底で会いましょう", "made_up": true}
+ ]}
+],
+"library": [
+ {"title": "I'll Be There", "artist": "Jackson 5", "album": "Third Album", "year": 1970, "dur": 224, "path": "/Music/iTunes/Jackson 5/Third Album/01 I'll Be There.m4a"},
+ {"title": "硝子の時間", "artist": "月影樂團", "album": "鐘樓的薇歐拉 OST", "year": 2003, "dur": 214, "path": "/Music/收到的舊檔/月影樂團 - 硝子の時間.mp3", "made_up": true},
+ {"title": "まじかる☆れしぴ ED1 (full)", "artist": "栂野真理亜", "album": "", "year": 0, "dur": 221, "path": "/Music/舊硬碟/anime mp3/まじかる☆れしぴ/栂野真理亜 - まじかる☆れしぴ ED1 (full).mp3", "made_up": true},
+ {"title": "Wakare no Asa", "artist": "Kadokura Jin", "album": "Makyou Densetsu Zalga OST", "year": 1996, "dur": 313, "path": "/Music/舊硬碟/anime mp3/Makyou Densetsu Zalga OST/Kadokura Jin - Wakare no Asa.mp3", "made_up": true},
+ {"title": "オーケストラ", "artist": "BiSH", "album": "KiLLER BiSH", "year": 2016, "dur": 301, "path": "/Music/iTunes/BiSH/KiLLER BiSH/01 オーケストラ.m4a"},
+ {"title": "寶貝", "artist": "張懸", "album": "安溥 張懸 選輯", "year": 0, "dur": 233, "path": "/Music/收到的舊檔/張懸 - 寶貝.mp3"},
+ {"title": "Passepied", "artist": "Pascal Rogé", "album": "Debussy: Suite bergamasque", "year": 1979, "dur": 247, "path": "/Music/CD/Pascal Rogé/Debussy_ Suite bergamasque/03 - Passepied.flac"},
+ {"title": "星晴", "artist": "周杰倫", "album": "Jay", "year": 2000, "dur": 253, "path": "/Music/CD/周杰倫/Jay/04 - 星晴.flac"},
+ {"title": "レスフィーナ", "artist": "久石譲", "album": "アリオン オリジナル・サウンドトラック", "year": 1986, "dur": 244, "path": "/Music/BT/久石譲 - アリオン オリジナル・サウンドトラック [1986]/01. レスフィーナ.flac"},
+ {"title": "空の森で", "artist": "川田まみ", "album": "Shooting Star", "year": 2002, "dur": 283, "path": "/Music/CD/川田まみ/Shooting Star/02 - 空の森で.flac"},
+ {"title": "給我一首歌的時間", "artist": "周杰倫", "album": "魔杰座", "year": 2008, "dur": 263, "path": "/Music/CD/周杰倫/魔杰座/01 - 給我一首歌的時間.flac"},
+ {"title": "ワダツミの木", "artist": "元ちとせ", "album": "ハイヌミカゼ", "year": 2002, "dur": 318, "path": "/Music/CD/元ちとせ/ハイヌミカゼ/01 - ワダツミの木.flac"},
+ {"title": "Ashita no Keshiki", "artist": "Kalafina", "album": "Seventh Heaven", "year": 2009, "dur": 256, "path": "/Music/BT/Kalafina - Seventh Heaven [2009]/05. Ashita no Keshiki.flac"},
+ {"title": "Concerto No. 4 in F Minor \"L'inverno\": II. Largo", "artist": "I Musici", "album": "Vivaldi: The Four Seasons", "year": 1959, "dur": 249, "path": "/Music/CD/I Musici/Vivaldi_ The Four Seasons/02 - Concerto No. 4 in F Minor _L'inverno__ II. Largo.flac"},
+ {"title": "おみまいにいこう", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 298, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/06 - おみまいにいこう.flac"},
+ {"title": "Shiroi Heya", "artist": "Kadokura Jin", "album": "Vegalion BGM Collection", "year": 1987, "dur": 289, "path": "/Music/BT/[871224] Vegalion BGM Collection (320K)/04 Shiroi Heya.mp3", "made_up": true},
+ {"title": "風になる", "artist": "つじあやの", "album": "猫の恩返し/ギブリーズ episode2 サウンドトラック", "year": 2002, "dur": 292, "path": "/Music/CD/つじあやの/猫の恩返し_ギブリーズ episode2 サウンドトラック/01 - 風になる.flac"},
+ {"title": "龍捲風", "artist": "周杰倫", "album": "Jay", "year": 2000, "dur": 301, "path": "/Music/CD/周杰倫/Jay/01 - 龍捲風.flac"},
+ {"title": "Baby Sweet Berry Love", "artist": "小倉 唯", "album": "Baby Sweet Berry Love", "year": 2013, "dur": 219, "path": "/Music/CD/小倉 唯/Baby Sweet Berry Love/01 - Baby Sweet Berry Love.flac"},
+ {"title": "Trouble", "artist": "Coldplay", "album": "Parachutes", "year": 2000, "dur": 308, "path": "/Music/CD/Coldplay/Parachutes/01 - Trouble.flac"},
+ {"title": "Faint", "artist": "Linkin Park", "album": "Meteora", "year": 2003, "dur": 277, "path": "/Music/收到的舊檔/Linkin Park - Faint.mp3"},
+ {"title": "傷心のキキ", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 206, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/09 - 傷心のキキ.flac"},
+ {"title": "電車のネコ追いかけて", "artist": "野見祐二", "album": "耳をすませば サウンドトラック", "year": 1995, "dur": 231, "path": "/Music/CD/野見祐二/耳をすませば サウンドトラック/03 - 電車のネコ追いかけて.flac"},
+ {"title": "野道", "artist": "Key Sounds Label", "album": "AIR Original SoundTrack", "year": 2002, "dur": 252, "path": "/Music/CD/Key Sounds Label/AIR Original SoundTrack/02 - 野道.flac"},
+ {"title": "Yoru no Tobari", "artist": "Shiranui (CV: Kuginuki Ren)", "album": "Hoozuki Kaikiroku Character Song Vol.1", "year": 2007, "dur": 249, "path": "/Music/BT/Shiranui (CV_ Kuginuki Ren) - Hoozuki Kaikiroku Character Song Vol.1 [2007]/02. Yoru no Tobari.flac", "made_up": true},
+ {"title": "Nocturne No. 1 in B-Flat Minor, Op. 9 No. 1", "artist": "Maurizio Pollini", "album": "Chopin: Nocturnes", "year": 2005, "dur": 298, "path": "/Music/CD/Maurizio Pollini/Chopin_ Nocturnes/01 - Nocturne No. 1 in B-Flat Minor, Op. 9 No. 1.flac"},
+ {"title": "Itooshii Hito no Tame ni", "artist": "Satou Akemi", "album": "Fushigi Yuugi OST", "year": 1995, "dur": 288, "path": "/Music/舊硬碟/anime mp3/Fushigi Yuugi OST/Satou Akemi - Itooshii Hito no Tame ni.mp3"},
+ {"title": "Set Fire to the Rain", "artist": "Adele", "album": "21", "year": 2011, "dur": 237, "path": "/Music/iTunes/Adele/21/01 Set Fire to the Rain.m4a"},
+ {"title": "次回予告 第7話", "artist": "小雪(CV:二階堂みつき)", "album": "あやかし喫茶 メニューその2", "year": 2012, "dur": 244, "path": "/Music/BT/[120315] あやかし喫茶 メニューその2 (FLAC)/04 次回予告 第7話.flac", "made_up": true},
+ {"title": "カザミドリ", "artist": "坂本真綾", "album": "かぜよみ", "year": 2009, "dur": 318, "path": "/Music/CD/坂本真綾/かぜよみ/02 - カザミドリ.flac"},
+ {"title": "Small Days", "artist": "flumpool", "album": "Real", "year": 2020, "dur": 278, "path": "/Music/iTunes/flumpool/Real/01 Small Days.m4a"},
+ {"title": "とべない!", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 305, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/08 - とべない!.flac"},
+ {"title": "Epistle", "artist": "菅野よう子", "album": "菅野よう子 COLLECTION", "year": 0, "dur": 238, "path": "/Music/BT/[0517] 菅野よう子 COLLECTION (FLAC)/02 Epistle.flac"},
+ {"title": "三分間の幽霊", "artist": "無口なラジオ", "album": "三分間の幽霊", "year": 2022, "dur": 265, "path": "/Music/iTunes/無口なラジオ/三分間の幽霊/01 三分間の幽霊.m4a", "made_up": true},
+ {"title": "Ongaku", "artist": "Kalafina", "album": "Seventh Heaven", "year": 2009, "dur": 256, "path": "/Music/BT/Kalafina - Seventh Heaven [2009]/04. Ongaku.flac"},
+ {"title": "Stray", "artist": "Steve Conte", "album": "WOLF'S RAIN O.S.T.", "year": 2003, "dur": 298, "path": "/Music/CD/Steve Conte/WOLF'S RAIN O.S.T/01 - Stray.flac"},
+ {"title": "月花", "artist": "nano.RIPE", "album": "涙の落ちる速度", "year": 2013, "dur": 205, "path": "/Music/iTunes/nano.RIPE/涙の落ちる速度/01 月花.m4a"},
+ {"title": "若者のすべて", "artist": "フジファブリック", "album": "TEENAGER", "year": 2008, "dur": 288, "path": "/Music/收到的舊檔/フジファブリック - 若者のすべて.mp3"},
+ {"title": "Kimi to Taiyou ga Shinda Hi", "artist": "Kurosaki Maon", "album": "H.O.T.D.", "year": 2010, "dur": 304, "path": "/Music/BT/[100909] H.O.T.D (FLAC)/01 Kimi to Taiyou ga Shinda Hi.flac"},
+ {"title": "database feat.TAKUMA [Live at ZEPP]", "artist": "MAN WITH A MISSION", "album": "", "year": 2014, "dur": 270, "path": "/Music/收到的舊檔/MAN WITH A MISSION - database feat.TAKUMA [Live at ZEPP].mp3"},
+ {"title": "In My Dream", "artist": "真行寺恵里", "album": "ブレンパワード オリジナルサウンドトラック 1", "year": 1998, "dur": 220, "path": "/Music/CD/真行寺恵里/ブレンパワード オリジナルサウンドトラック 1/01 - In My Dream.flac"},
+ {"title": "Supersonic", "artist": "Oasis", "album": "Definitely Maybe", "year": 1994, "dur": 271, "path": "/Music/CD/Oasis/Definitely Maybe/02 - Supersonic.flac"},
+ {"title": "Tatakai no Jokyoku", "artist": "Kadokura Jin", "album": "Makyou Densetsu Zalga OST", "year": 1996, "dur": 311, "path": "/Music/舊硬碟/anime mp3/Makyou Densetsu Zalga OST/Kadokura Jin - Tatakai no Jokyoku.mp3", "made_up": true},
+ {"title": "らいおんハート", "artist": "SMAP", "album": "SMAP Vest", "year": 2001, "dur": 209, "path": "/Music/CD/SMAP/SMAP Vest/02 - らいおんハート.flac"},
+ {"title": "パタリロ!", "artist": "竹田えり", "album": "なつかしのアニメ主題歌 80's", "year": 2003, "dur": 312, "path": "/Music/CD/Various Artists/なつかしのアニメ主題歌 80's/01 - パタリロ!.flac"},
+ {"title": "GRAMPUS SWING", "artist": "THE THRILL", "album": "BLUE SUBMARINE NO.6 ORIGINAL SOUNDTRACK", "year": 1998, "dur": 228, "path": "/Music/BT/THE THRILL - BLUE SUBMARINE NO.6 ORIGINAL SOUNDTRACK [1998]/02. GRAMPUS SWING.mp3", "made_up": true},
+ {"title": "SUPER GENERATION", "artist": "水樹奈々", "album": "水樹奈々 シングル", "year": 0, "dur": 253, "path": "/Music/舊硬碟/anime mp3/水樹奈々 シングル/水樹奈々 - SUPER GENERATION.mp3"},
+ {"title": "Tabi", "artist": "Key Sounds Label", "album": "Little Busters! Original Soundtrack", "year": 2007, "dur": 282, "path": "/Music/BT/[071209] Little Busters! Original Soundtrack (FLAC)/02 Tabi.flac"},
+ {"title": "Shiny GATE", "artist": "中川翔子", "album": "中川翔子 精選", "year": 2008, "dur": 312, "path": "/Music/iTunes/中川翔子/中川翔子 精選/02 Shiny GATE.m4a"},
+ {"title": "Children of the Light", "artist": "Rosemary Butler", "album": "幻魔大戦 オリジナル・サウンドトラック", "year": 1983, "dur": 270, "path": "/Music/BT/[830820] 幻魔大戦 オリジナル・サウンドトラック (FLAC)/01 Children of the Light.flac"},
+ {"title": "Cold Cold Heart", "artist": "Norah Jones", "album": "Come Away with Me", "year": 2002, "dur": 260, "path": "/Music/CD/Norah Jones/Come Away with Me/03 - Cold Cold Heart.flac"},
+ {"title": "?N???X?}?C??", "artist": "?O?c???G", "album": "?R???b?g??????", "year": 2001, "dur": 292, "path": "/Music/舊硬碟/anime mp3/コメットさん☆/前田亜季 - 君にスマイル.mp3"},
+ {"title": "オーストラル島", "artist": "萩田光雄", "album": "巨神ゴーグ 音楽集", "year": 1984, "dur": 254, "path": "/Music/BT/萩田光雄 - 巨神ゴーグ 音楽集 [1984]/01. オーストラル島.flac", "made_up": true},
+ {"title": "パーティーに間に合わない", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 214, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/07 - パーティーに間に合わない.flac"},
+ {"title": "ゴンドアの思い出", "artist": "久石譲", "album": "天空の城ラピュタ サウンドトラック", "year": 1986, "dur": 249, "path": "/Music/CD/久石譲/天空の城ラピュタ サウンドトラック/04 - ゴンドアの思い出.flac"},
+ {"title": "Bathhouse Morning", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 292, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/09 Bathhouse Morning.flac"},
+ {"title": "Hyakki Yakou", "artist": "Shiranui (CV: Kuginuki Ren)", "album": "Hoozuki Kaikiroku Character Song Vol.1", "year": 2007, "dur": 275, "path": "/Music/BT/Shiranui (CV_ Kuginuki Ren) - Hoozuki Kaikiroku Character Song Vol.1 [2007]/04. Hyakki Yakou.flac", "made_up": true},
+ {"title": "Harvest", "artist": "(K)NoW_NAME", "album": "Harvest", "year": 2016, "dur": 315, "path": "/Music/iTunes/(K)NoW_NAME/Harvest/01 Harvest.m4a"},
+ {"title": "One Summer's Day", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 259, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/01 One Summer's Day.flac"},
+ {"title": "Attention", "artist": "NewJeans", "album": "NewJeans", "year": 2022, "dur": 269, "path": "/Music/iTunes/NewJeans/NewJeans/01 Attention.m4a"},
+ {"title": "STAY", "artist": "BLACKPINK", "album": "SQUARE UP", "year": 2018, "dur": 211, "path": "/Music/iTunes/BLACKPINK/SQUARE UP/02 STAY.m4a"},
+ {"title": "overture", "artist": "Kalafina", "album": "Seventh Heaven", "year": 2009, "dur": 260, "path": "/Music/BT/Kalafina - Seventh Heaven [2009]/01. overture.flac"},
+ {"title": "馬鹿ふたり", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 241, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/05. 馬鹿ふたり.mp3"},
+ {"title": "key of the twilight", "artist": "Kajiura Yuki", "album": ".hack//SIGN Original Sound & Song Track 1", "year": 2002, "dur": 285, "path": "/Music/BT/Kajiura Yuki - .hack__SIGN Original Sound & Song Track 1 [2002]/04. key of the twilight.mp3"},
+ {"title": "Genie", "artist": "Girls' Generation", "album": "Gee", "year": 2009, "dur": 220, "path": "/Music/iTunes/Girls' Generation/Gee/01 Genie.m4a"},
+ {"title": "黑色幽默", "artist": "周杰倫", "album": "Jay", "year": 2000, "dur": 291, "path": "/Music/CD/周杰倫/Jay/02 - 黑色幽默.flac"},
+ {"title": "飛ぼう!上昇気流をつかむのだ!", "artist": "野見祐二", "album": "耳をすませば サウンドトラック", "year": 1995, "dur": 208, "path": "/Music/CD/野見祐二/耳をすませば サウンドトラック/06 - 飛ぼう!上昇気流をつかむのだ!.flac"},
+ {"title": "Higanbana no Saku Yoru ni", "artist": "Oborozukiyo", "album": "Hoozuki Kaikiroku OP", "year": 2007, "dur": 254, "path": "/Music/BT/Oborozukiyo - Hoozuki Kaikiroku OP [2007]/01. Higanbana no Saku Yoru ni.flac", "made_up": true},
+ {"title": "ラブラブミンキーモモ", "artist": "小山茉美", "album": "ミンキーモモ メモリアル", "year": 1997, "dur": 222, "path": "/Music/CD/小山茉美/ミンキーモモ メモリアル/01 - ラブラブミンキーモモ.flac"},
+ {"title": "Kimi ga Hikari ni Kaete Iku", "artist": "Kalafina", "album": "Seventh Heaven", "year": 2009, "dur": 294, "path": "/Music/BT/Kalafina - Seventh Heaven [2009]/06. Kimi ga Hikari ni Kaete Iku.flac"},
+ {"title": "Kibun Jojo", "artist": "EIKO starring 96Neko", "album": "Kibun Jojo - Single", "year": 2022, "dur": 277, "path": "/Music/iTunes/EIKO starring 96Neko/Kibun Jojo - Single/01 Kibun Jojo.m4a"},
+ {"title": "みくみくにしてあげる♪", "artist": "初音ミク", "album": "初音ミク 精選", "year": 0, "dur": 236, "path": "/Music/收到的舊檔/初音ミク - みくみくにしてあげる♪.mp3"},
+ {"title": "Hoshi to Hana", "artist": "Sanshu Chugaku Yusha-bu", "album": "Yuki Yuna wa Yusha de Aru OP", "year": 2014, "dur": 264, "path": "/Music/BT/[140502] Yuki Yuna wa Yusha de Aru OP (FLAC)/01 Hoshi to Hana.flac"},
+ {"title": "Dance of Curse", "artist": "菅野よう子", "album": "菅野よう子 COLLECTION", "year": 0, "dur": 254, "path": "/Music/BT/[0517] 菅野よう子 COLLECTION (FLAC)/01 Dance of Curse.flac"},
+ {"title": "青い巨神", "artist": "萩田光雄", "album": "巨神ゴーグ 音楽集", "year": 1984, "dur": 262, "path": "/Music/BT/萩田光雄 - 巨神ゴーグ 音楽集 [1984]/02. 青い巨神.flac", "made_up": true},
+ {"title": "県大会、当日", "artist": "北浜高校吹奏楽部", "album": "群青のクレシェンド ベストアルバム", "year": 2016, "dur": 306, "path": "/Music/iTunes/北浜高校吹奏楽部/群青のクレシェンド ベストアルバム/05 県大会、当日.m4a", "made_up": true},
+ {"title": "still in the groove", "artist": "水樹奈々", "album": "水樹奈々 シングル", "year": 0, "dur": 213, "path": "/Music/舊硬碟/anime mp3/水樹奈々 シングル/水樹奈々 - still in the groove.mp3"},
+ {"title": "RING RING RING!", "artist": "Key Sounds Label", "album": "Little Busters! Original Soundtrack", "year": 2007, "dur": 309, "path": "/Music/BT/[071209] Little Busters! Original Soundtrack (FLAC)/01 RING RING RING!.flac"},
+ {"title": "Hashiru", "artist": "Sakamoto Maaya", "album": "DIVE", "year": 1998, "dur": 304, "path": "/Music/舊硬碟/anime mp3/DIVE/Sakamoto Maaya - Hashiru.mp3"},
+ {"title": "失意のパズー", "artist": "久石譲", "album": "天空の城ラピュタ サウンドトラック", "year": 1986, "dur": 282, "path": "/Music/CD/久石譲/天空の城ラピュタ サウンドトラック/05 - 失意のパズー.flac"},
+ {"title": "Sora no Mori de", "artist": "Kawada Mami", "album": "Onegai Teacher ED", "year": 2002, "dur": 296, "path": "/Music/舊硬碟/anime mp3/Onegai Teacher ED/Kawada Mami - Sora no Mori de.mp3"},
+ {"title": "パン屋の手伝い", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 215, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/04 - パン屋の手伝い.flac"},
+ {"title": "Gravity", "artist": "Maaya Sakamoto", "album": "Wolf's Rain OST", "year": 2003, "dur": 258, "path": "/Music/舊硬碟/anime mp3/Wolf's Rain OST/Maaya Sakamoto - Gravity.mp3"},
+ {"title": "空から降ってきた少女", "artist": "久石譲", "album": "天空の城ラピュタ サウンドトラック", "year": 1986, "dur": 259, "path": "/Music/CD/久石譲/天空の城ラピュタ サウンドトラック/01 - 空から降ってきた少女.flac"},
+ {"title": "ないものねだり", "artist": "KANA-BOON", "album": "僕がCDを出したら", "year": 2013, "dur": 222, "path": "/Music/iTunes/KANA-BOON/僕がCDを出したら/01 ないものねだり.m4a"},
+ {"title": "晴れた日に…", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 248, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/01 - 晴れた日に….flac"},
+ {"title": "Kanashii Yokan", "artist": "marianne Amplifier", "album": "Tsukuyomi Moon Phase ED", "year": 2004, "dur": 205, "path": "/Music/舊硬碟/anime mp3/Tsukuyomi Moon Phase ED/marianne Amplifier - Kanashii Yokan.mp3"},
+ {"title": "ロボット兵(復活〜救出)", "artist": "久石譲", "album": "天空の城ラピュタ サウンドトラック", "year": 1986, "dur": 245, "path": "/Music/CD/久石譲/天空の城ラピュタ サウンドトラック/06 - ロボット兵(復活〜救出).flac"},
+ {"title": "シングルベッド", "artist": "シャ乱Q", "album": "シャ乱Qベスト 四種の古墳", "year": 1998, "dur": 318, "path": "/Music/CD/シャ乱Q/シャ乱Qベスト 四種の古墳/01 - シングルベッド.flac"},
+ {"title": "無間", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 302, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/06. 無間.mp3"},
+ {"title": "Longview", "artist": "Green Day", "album": "Dookie", "year": 1994, "dur": 220, "path": "/Music/收到的舊檔/Green Day - Longview.mp3"},
+ {"title": "太陽の花", "artist": "奥井亜紀", "album": "奥井亜紀 ベスト・コレクション", "year": 1999, "dur": 234, "path": "/Music/CD/奥井亜紀/奥井亜紀 ベスト・コレクション/04 - 太陽の花.flac"},
+ {"title": "Caged Bird", "artist": "岩崎大介", "album": "D・N・ANGEL Original Soundtrack", "year": 2003, "dur": 217, "path": "/Music/舊硬碟/anime mp3/D・N・ANGEL Original Soundtrack/岩崎大介 - Caged Bird.mp3", "made_up": true},
+ {"title": "01", "artist": "女王蜂", "album": "十二次元+01", "year": 2023, "dur": 233, "path": "/Music/iTunes/女王蜂/十二次元+01/01 01.m4a"},
+ {"title": "もりへおいで", "artist": "やまがたすみこ", "album": "南の虹のルーシー", "year": 1982, "dur": 220, "path": "/Music/舊硬碟/anime mp3/南の虹のルーシー/やまがたすみこ - もりへおいで.mp3"},
+ {"title": "Sotsugyou Shashin wo Totta Hi", "artist": "Nukui Shizuka", "album": "Sorairo Diary Original Soundtrack", "year": 2005, "dur": 246, "path": "/Music/BT/[051007] Sorairo Diary Original Soundtrack (FLAC)/05 Sotsugyou Shashin wo Totta Hi.flac", "made_up": true},
+ {"title": "こわくない", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 238, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/05 - こわくない.flac"},
+ {"title": "Too Good Too Bad", "artist": "The Seatbelts", "album": "Cowboy Bebop", "year": 1998, "dur": 226, "path": "/Music/BT/[980113] Cowboy Bebop (320K)/02 Too Good Too Bad.mp3"},
+ {"title": "[2009] 鋼殻のレギオス OP - Brave your truth", "artist": "", "album": "", "year": 0, "dur": 232, "path": "/Music/舊硬碟/anime mp3/鋼殻のレギオス/[2009] 鋼殻のレギオス OP - Brave your truth.mp3"},
+ {"title": "Koi no Jumon wa Suki Tokimeki to Kiss", "artist": "Itou Sayaka", "album": "Sasuga no Sarutobi", "year": 1982, "dur": 312, "path": "/Music/舊硬碟/anime mp3/Sasuga no Sarutobi/Itou Sayaka - Koi no Jumon wa Suki Tokimeki to Kiss.mp3"},
+ {"title": "Raspberry Heaven (TV Size)", "artist": "Oranges and Lemons", "album": "", "year": 0, "dur": 91, "path": "/Music/舊硬碟/anime mp3/あずまんが大王/Oranges and Lemons - Raspberry Heaven (TV Size).mp3"},
+ {"title": "恋は戦争", "artist": "supercell", "album": "初音ミク", "year": 2009, "dur": 288, "path": "/Music/收到的舊檔/supercell - 恋は戦争.mp3"},
+ {"title": "てんとう虫", "artist": "Key Sounds Label", "album": "AIR Original SoundTrack", "year": 2002, "dur": 289, "path": "/Music/CD/Key Sounds Label/AIR Original SoundTrack/03 - てんとう虫.flac"},
+ {"title": "もう恋なんてしない", "artist": "槇原敬之", "album": "槇原敬之 精選", "year": 0, "dur": 271, "path": "/Music/收到的舊檔/槇原敬之 - もう恋なんてしない.mp3"},
+ {"title": "朝影", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 217, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/01 朝影.mp3"},
+ {"title": "Sakura Saku Mirai Koi Yume", "artist": "Yozuca", "album": "D.C. Da Capo Vocal Album", "year": 2003, "dur": 230, "path": "/Music/舊硬碟/anime mp3/D.C. Da Capo Vocal Album/Yozuca - Sakura Saku Mirai Koi Yume.mp3"},
+ {"title": "Shiver", "artist": "Coldplay", "album": "Parachutes", "year": 2000, "dur": 232, "path": "/Music/CD/Coldplay/Parachutes/02 - Shiver.flac"},
+ {"title": "Kodoku", "artist": "Sakamoto Maaya", "album": "DIVE", "year": 1998, "dur": 236, "path": "/Music/舊硬碟/anime mp3/DIVE/Sakamoto Maaya - Kodoku.mp3"},
+ {"title": "exit the room", "artist": "Key Sounds Label", "album": "Little Busters! Original Soundtrack", "year": 2007, "dur": 240, "path": "/Music/BT/[071209] Little Busters! Original Soundtrack (FLAC)/04 exit the room.flac"},
+ {"title": "I'll be home", "artist": "the Indigo feat. 田岡美樹", "album": "Blue", "year": 2002, "dur": 271, "path": "/Music/收到的舊檔/the Indigo feat. 田岡美樹 - I'll be home.mp3"},
+ {"title": "少女ヴァイオラ", "artist": "月影樂團", "album": "鐘樓的薇歐拉 OST", "year": 2003, "dur": 316, "path": "/Music/收到的舊檔/月影樂團 - 少女ヴァイオラ.mp3", "made_up": true},
+ {"title": "TVアニメ「バンブーブレード」オープニングテーマ", "artist": "河辺千恵子", "album": "", "year": 2007, "dur": 233, "path": "/Music/舊硬碟/anime mp3/バンブーブレード/河辺千恵子 - TVアニメ「バンブーブレード」オープニングテーマ.mp3"},
+ {"title": "光希のテーマ", "artist": "奥慶一", "album": "ママレード・ボーイ オリジナルサウンドトラック", "year": 1994, "dur": 300, "path": "/Music/舊硬碟/anime mp3/ママレード・ボーイ オリジナルサウンドトラック/奥慶一 - 光希のテーマ.mp3", "made_up": true},
+ {"title": "Wanderland", "artist": "9mm Parabellum Bullet", "album": "VAMPIRE", "year": 2008, "dur": 236, "path": "/Music/收到的舊檔/9mm Parabellum Bullet - Wanderland.mp3"},
+ {"title": "黄金の月", "artist": "スガ シカオ", "album": "Clover", "year": 1997, "dur": 300, "path": "/Music/CD/スガ シカオ/Clover/01 - 黄金の月.flac"},
+ {"title": "日直ラプソディ", "artist": "倉橋凪(CV:一色まひろ)", "album": "空色ダイアリー キャラクターソングアルバム", "year": 2005, "dur": 277, "path": "/Music/BT/[051022] 空色ダイアリー キャラクターソングアルバム (FLAC)/03 日直ラプソディ.flac", "made_up": true},
+ {"title": "Asu e no Kizuna", "artist": "HIMEKA", "album": "Senjou no Valkyria OP Single", "year": 2009, "dur": 307, "path": "/Music/BT/HIMEKA - Senjou no Valkyria OP Single [2009]/01. Asu e no Kizuna.mp3"},
+ {"title": "Nemurenu Mori no Aria", "artist": "Tesigawara Saeko", "album": "Makyou Densetsu Zalga OST", "year": 1996, "dur": 272, "path": "/Music/舊硬碟/anime mp3/Makyou Densetsu Zalga OST/Tesigawara Saeko - Nemurenu Mori no Aria.mp3", "made_up": true},
+ {"title": "suddenly 〜巡り合えて〜", "artist": "水樹奈々", "album": "水樹奈々 シングル", "year": 0, "dur": 284, "path": "/Music/舊硬碟/anime mp3/水樹奈々 シングル/水樹奈々 - suddenly 〜巡り合えて〜.mp3"},
+ {"title": "Tomorrow never knows", "artist": "Mr.Children", "album": "日本流行 精選", "year": 0, "dur": 275, "path": "/Music/收到的舊檔/Mr.Children - Tomorrow never knows.mp3"},
+ {"title": "THEME OF \"BLUE SUBMARINE NO.6\"", "artist": "THE THRILL", "album": "BLUE SUBMARINE NO.6 ORIGINAL SOUNDTRACK", "year": 1998, "dur": 253, "path": "/Music/BT/THE THRILL - BLUE SUBMARINE NO.6 ORIGINAL SOUNDTRACK [1998]/01. THEME OF _BLUE SUBMARINE NO.6_.mp3", "made_up": true},
+ {"title": "TONIGHT", "artist": "BIGBANG", "album": "BIGBANG Special Edition", "year": 2011, "dur": 275, "path": "/Music/iTunes/BIGBANG/BIGBANG Special Edition/01 TONIGHT.m4a"},
+ {"title": "ガンモ・トキッ!", "artist": "スージー松原", "album": "なつかしのアニメ主題歌 80's", "year": 2003, "dur": 298, "path": "/Music/舊硬碟/anime mp3/なつかしのアニメ主題歌 80's/スージー松原 - ガンモ・トキッ!.mp3"},
+ {"title": "Rakuen no Tsubasa", "artist": "Maon Kurosaki", "album": "Rakuen no Tsubasa", "year": 2014, "dur": 207, "path": "/Music/BT/Maon Kurosaki - Rakuen no Tsubasa [2014]/01. Rakuen no Tsubasa.mp3"},
+ {"title": "When I Come Around", "artist": "Green Day", "album": "Dookie", "year": 1994, "dur": 231, "path": "/Music/收到的舊檔/Green Day - When I Come Around.mp3"},
+ {"title": "止戰之殤", "artist": "周杰倫", "album": "七里香", "year": 2004, "dur": 270, "path": "/Music/CD/周杰倫/七里香/03 - 止戰之殤.flac"},
+ {"title": "over and over", "artist": "やなぎなぎ", "album": "over and over", "year": 2017, "dur": 226, "path": "/Music/iTunes/やなぎなぎ/over and over/01 over and over.m4a"},
+ {"title": "誰よりも遠くへ", "artist": "日下まろん", "album": "世界名作劇場 主題歌・挿入歌大全集 I", "year": 2000, "dur": 240, "path": "/Music/CD/Various Artists/世界名作劇場 主題歌・挿入歌大全集 I/01 - 誰よりも遠くへ.flac"},
+ {"title": "Baby Face", "artist": "Sakamoto Maaya", "album": "DIVE", "year": 1998, "dur": 286, "path": "/Music/舊硬碟/anime mp3/DIVE/Sakamoto Maaya - Baby Face.mp3"},
+ {"title": "Rain of Blossoms", "artist": "菅野よう子", "album": "WOLF'S RAIN O.S.T.", "year": 2003, "dur": 264, "path": "/Music/CD/菅野よう子/WOLF'S RAIN O.S.T/04 - Rain of Blossoms.flac"},
+ {"title": "フローネの夢", "artist": "潘恵子", "album": "世界名作劇場 主題歌・挿入歌大全集 I", "year": 2000, "dur": 315, "path": "/Music/CD/Various Artists/世界名作劇場 主題歌・挿入歌大全集 I/03 - フローネの夢.flac"},
+ {"title": "Koi Kana", "artist": "Tsukishima Kirari starring Kusumi Koharu", "album": "Koi Kana", "year": 2006, "dur": 273, "path": "/Music/舊硬碟/anime mp3/Koi Kana/Tsukishima Kirari starring Kusumi Koharu - Koi Kana.mp3"},
+ {"title": "Golden Time", "artist": "堀江由衣", "album": "Golden Time", "year": 2013, "dur": 287, "path": "/Music/CD/堀江由衣/Golden Time/01 - Golden Time.flac"},
+ {"title": "cynical world", "artist": "梶浦由記", "album": "FICTION", "year": 2003, "dur": 255, "path": "/Music/BT/[030808] FICTION (320K)/02 cynical world.mp3"},
+ {"title": "motto Hade ni ne!", "artist": "Tomatsu Haruka", "album": "Kannagi OP Single", "year": 2008, "dur": 315, "path": "/Music/BT/Tomatsu Haruka - Kannagi OP Single [2008]/01. motto Hade ni ne!.mp3"},
+ {"title": "Changes", "artist": "David Bowie", "album": "Hunky Dory", "year": 1971, "dur": 312, "path": "/Music/iTunes/David Bowie/Hunky Dory/01 Changes.m4a"},
+ {"title": "歯車仕掛けの街", "artist": "月影楽団", "album": "時計塔のヴァイオラ オリジナルサウンドトラック", "year": 2003, "dur": 255, "path": "/Music/BT/[031224] 時計塔のヴァイオラ オリジナルサウンドトラック (FLAC)/01 歯車仕掛けの街.flac", "made_up": true},
+ {"title": "Sayonara Solitaire", "artist": "Chiba Saeko", "album": "Chrono Crusade OST 1", "year": 2004, "dur": 239, "path": "/Music/舊硬碟/anime mp3/Chrono Crusade OST 1/Chiba Saeko - Sayonara Solitaire.mp3"},
+ {"title": "患部で止まってすぐ溶ける 〜 狂気の優曇華院", "artist": "IOSYS", "album": "東方アレンジ", "year": 2008, "dur": 254, "path": "/Music/舊硬碟/anime mp3/東方アレンジ/IOSYS - 患部で止まってすぐ溶ける 〜 狂気の優曇華院.mp3"},
+ {"title": "ストップ!!ひばりくん!", "artist": "雪野ゆき", "album": "なつかしのアニメ主題歌 80's", "year": 2003, "dur": 305, "path": "/Music/CD/Various Artists/なつかしのアニメ主題歌 80's/03 - ストップ!!ひばりくん!.flac"},
+ {"title": "Clover wish", "artist": "ChamJam[五十嵐れお(CV:本渡楓)、市井舞菜(CV:立花日菜)、松山空音(CV:長谷川育美)、伯方眞妃(CV:榎吉麻弥)、水守ゆめ莉(CV:石原夏織)、寺本優佳(CV:和多田美咲)、横田文(CV:伊藤麻菜美)]", "album": "Clover wish", "year": 2020, "dur": 276, "path": "/Music/iTunes/ChamJam[五十嵐れお(CV_本渡楓)、市井舞菜(CV_立花日菜)、松山空音/Clover wish/01 Clover wish.m4a"},
+ {"title": "未来の行方", "artist": "柚木涼香", "album": "KIDDY GRADE O.S.T.", "year": 2002, "dur": 314, "path": "/Music/舊硬碟/anime mp3/KIDDY GRADE O.S.T/柚木涼香 - 未来の行方.mp3"},
+ {"title": "Lost in Blue", "artist": "ナイトメア", "album": "majestical parade", "year": 2009, "dur": 227, "path": "/Music/收到的舊檔/ナイトメア - Lost in Blue.mp3"},
+ {"title": "騎士精神", "artist": "蔡依林", "album": "蔡依林 看我72變", "year": 2003, "dur": 274, "path": "/Music/收到的舊檔/蔡依林 - 騎士精神.mp3"},
+ {"title": "メロディー", "artist": "新居昭乃", "album": "新居昭乃 降るプラチナ", "year": 2001, "dur": 253, "path": "/Music/CD/新居昭乃/新居昭乃 降るプラチナ/03 - メロディー.flac"},
+ {"title": "潮鳴り", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 314, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/01. 潮鳴り.mp3"},
+ {"title": "A Road to Somewhere", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 206, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/02 A Road to Somewhere.flac"},
+ {"title": "水たまり", "artist": "Key Sounds Label", "album": "AIR Original SoundTrack", "year": 2002, "dur": 274, "path": "/Music/CD/Key Sounds Label/AIR Original SoundTrack/04 - 水たまり.flac"},
+ {"title": "Kakumei Dualism", "artist": "Mizuki Nana x T.M.Revolution", "album": "Kakumei Dualism", "year": 2013, "dur": 273, "path": "/Music/BT/[130416] Kakumei Dualism (320K)/01 Kakumei Dualism.mp3"},
+ {"title": "東風", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 257, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/04. 東風.mp3"},
+ {"title": "Sweet & Sweet CHERRY (off vocal ver.)", "artist": "堀江由衣", "album": "Golden Time", "year": 2013, "dur": 272, "path": "/Music/CD/堀江由衣/Golden Time/02 - Sweet & Sweet CHERRY (off vocal ver.).flac"},
+ {"title": "SHAKE", "artist": "SMAP", "album": "SMAP Vest", "year": 2001, "dur": 298, "path": "/Music/CD/SMAP/SMAP Vest/01 - SHAKE.flac"},
+ {"title": "坂道とらむね", "artist": "小鳥遊ゆう子", "album": "ほたる坂三丁目 音楽集", "year": 1991, "dur": 274, "path": "/Music/BT/[911212] ほたる坂三丁目 音楽集 (FLAC)/01 坂道とらむね.flac", "made_up": true},
+ {"title": "New Sensation", "artist": "水樹奈々", "album": "水樹奈々 シングル", "year": 0, "dur": 262, "path": "/Music/舊硬碟/anime mp3/水樹奈々 シングル/水樹奈々 - New Sensation.mp3"},
+ {"title": "降るプラチナ", "artist": "新居昭乃", "album": "新居昭乃 降るプラチナ", "year": 2001, "dur": 222, "path": "/Music/CD/新居昭乃/新居昭乃 降るプラチナ/01 - 降るプラチナ.flac"},
+ {"title": "夜想", "artist": "Key Sounds Label", "album": "AIR Original SoundTrack", "year": 2002, "dur": 252, "path": "/Music/CD/Key Sounds Label/AIR Original SoundTrack/07 - 夜想.flac"},
+ {"title": "Crush Gear Fight!!", "artist": "JAM Project", "album": "JAM Project BEST COLLECTION", "year": 0, "dur": 261, "path": "/Music/收到的舊檔/JAM Project - Crush Gear Fight!!.mp3"},
+ {"title": "裸足のフローネ", "artist": "潘恵子", "album": "世界名作劇場 主題歌・挿入歌大全集 I", "year": 2000, "dur": 296, "path": "/Music/CD/Various Artists/世界名作劇場 主題歌・挿入歌大全集 I/02 - 裸足のフローネ.flac"},
+ {"title": "Hashire Jolly", "artist": "Horie Mitsuko", "album": "", "year": 0, "dur": 305, "path": "/Music/舊硬碟/anime mp3/名犬ジョリィ/Horie Mitsuko - Hashire Jolly.mp3"},
+ {"title": "ローリンガール", "artist": "初音ミク", "album": "初音ミク 精選", "year": 0, "dur": 257, "path": "/Music/收到的舊檔/初音ミク - ローリンガール.mp3"},
+ {"title": "私の気持ち", "artist": "井上麻里奈", "album": "我的朋友很少 ED", "year": 2011, "dur": 274, "path": "/Music/舊硬碟/anime mp3/我的朋友很少 ED/井上麻里奈 - 私の気持ち.mp3"},
+ {"title": "明日の空", "artist": "高橋瞳", "album": "圖書館戰爭 片頭曲", "year": 2008, "dur": 272, "path": "/Music/舊硬碟/anime mp3/圖書館戰爭 片頭曲/高橋瞳 - 明日の空.mp3"},
+ {"title": "三年二班", "artist": "周杰倫", "album": "葉惠美", "year": 2003, "dur": 313, "path": "/Music/CD/周杰倫/葉惠美/03 - 三年二班.flac"},
+ {"title": "Birthday Song, Requiem", "artist": "Lia", "album": "Lia 精選", "year": 2005, "dur": 273, "path": "/Music/舊硬碟/anime mp3/Lia 精選/Lia - Birthday Song, Requiem.mp3"},
+ {"title": "inside your heart", "artist": "FictionJunction YUUKA", "album": "Destination", "year": 2005, "dur": 276, "path": "/Music/BT/[051212] Destination (320K)/02 inside your heart.mp3"},
+ {"title": "Getsuyou no Asa", "artist": "Sakamoto Maaya", "album": "DIVE", "year": 1998, "dur": 296, "path": "/Music/舊硬碟/anime mp3/DIVE/Sakamoto Maaya - Getsuyou no Asa.mp3"},
+ {"title": "Hanareta Te", "artist": "Kadokura Jin", "album": "Vegalion BGM Collection", "year": 1987, "dur": 290, "path": "/Music/BT/[871224] Vegalion BGM Collection (320K)/06 Hanareta Te.mp3", "made_up": true},
+ {"title": "하루하루", "artist": "BIGBANG", "album": "BIGBANG Special Edition", "year": 2011, "dur": 244, "path": "/Music/iTunes/BIGBANG/BIGBANG Special Edition/02 하루하루.m4a"},
+ {"title": "The Last Summer Is Ringing", "artist": "Hinata Usami", "album": "The Last Summer Is Ringing - Single", "year": 2016, "dur": 219, "path": "/Music/iTunes/Hinata Usami/The Last Summer Is Ringing - Single/01 The Last Summer Is Ringing.m4a", "made_up": true},
+ {"title": "木々の声と日々のざわめき", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 290, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/04 木々の声と日々のざわめき.mp3"},
+ {"title": "Ring My Bell", "artist": "blue drops (吉田仁美&イカロス)", "album": "Ring My Bell", "year": 2009, "dur": 238, "path": "/Music/BT/blue drops (吉田仁美&イカロス) - Ring My Bell [2009]/01. Ring My Bell.flac"},
+ {"title": "アンパンマン体操", "artist": "ドリーミング", "album": "兒童律動歌曲", "year": 0, "dur": 283, "path": "/Music/收到的舊檔/ドリーミング - アンパンマン体操.mp3"},
+ {"title": "蒼い約束", "artist": "氷室アリサ", "album": "CRYSTAL EDGE", "year": 2000, "dur": 250, "path": "/Music/收到的舊檔/氷室アリサ - 蒼い約束.mp3", "made_up": true},
+ {"title": "Eternal Station", "artist": "Kadokura Jin", "album": "Vegalion BGM Collection", "year": 1987, "dur": 286, "path": "/Music/BT/[871224] Vegalion BGM Collection (320K)/07 Eternal Station.mp3", "made_up": true},
+ {"title": "in the land of twilight, under the moon", "artist": "Kajiura Yuki", "album": ".hack//SIGN Original Sound & Song Track 1", "year": 2002, "dur": 212, "path": "/Music/BT/Kajiura Yuki - .hack__SIGN Original Sound & Song Track 1 [2002]/02. in the land of twilight, under the moon.mp3"},
+ {"title": "歡送の歌", "artist": "小椋佳", "album": "銀河英雄傳說 片尾曲", "year": 0, "dur": 221, "path": "/Music/收到的舊檔/小椋佳 - 歡送の歌.mp3"},
+ {"title": "ミラージュ", "artist": "YURiKA", "album": "KIRA☆KIRA", "year": 2019, "dur": 214, "path": "/Music/iTunes/YURiKA/KIRA☆KIRA/01 ミラージュ.m4a", "made_up": true},
+ {"title": "月下的酒杯", "artist": "朧月夜", "album": "鬼燈怪奇錄", "year": 2007, "dur": 248, "path": "/Music/收到的舊檔/朧月夜 - 月下的酒杯.mp3", "made_up": true},
+ {"title": "少女の檻", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 217, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/05 少女の檻.mp3"},
+ {"title": "Shooting Star", "artist": "KOTOKO", "album": "Shooting Star", "year": 2002, "dur": 260, "path": "/Music/CD/KOTOKO/Shooting Star/01 - Shooting Star.flac"},
+ {"title": "Senaka Goshi ni Sentimental", "artist": "Kumi Miyasato", "album": "MEGAZONE 23 Song Collection", "year": 0, "dur": 216, "path": "/Music/舊硬碟/anime mp3/MEGAZONE 23 Song Collection/Kumi Miyasato - Senaka Goshi ni Sentimental.mp3"},
+ {"title": "STORM", "artist": "JAM Project", "album": "JAM Project BEST COLLECTION", "year": 0, "dur": 266, "path": "/Music/收到的舊檔/JAM Project - STORM.mp3"},
+ {"title": "Houkai Suru Shiro", "artist": "Kadokura Jin", "album": "Makyou Densetsu Zalga OST", "year": 1996, "dur": 245, "path": "/Music/舊硬碟/anime mp3/Makyou Densetsu Zalga OST/Kadokura Jin - Houkai Suru Shiro.mp3", "made_up": true},
+ {"title": "CRYSTAL EDGE", "artist": "氷室アリサ", "album": "CRYSTAL EDGE", "year": 2000, "dur": 266, "path": "/Music/收到的舊檔/氷室アリサ - CRYSTAL EDGE.mp3", "made_up": true},
+ {"title": "Itsuka Sora ni Todoite", "artist": "Shiina Megumi", "album": "Gundam 0080 Sound Sketch 1", "year": 1989, "dur": 306, "path": "/Music/BT/Shiina Megumi - Gundam 0080 Sound Sketch 1 [1989]/01. Itsuka Sora ni Todoite.flac"},
+ {"title": "Bird in the Cage", "artist": "yourness", "album": "BE ALL LIE", "year": 2020, "dur": 229, "path": "/Music/iTunes/yourness/BE ALL LIE/01 Bird in the Cage.m4a"},
+ {"title": "ソラノカケラ (TVサイズ)", "artist": "雪平ことり", "album": "", "year": 2005, "dur": 89, "path": "/Music/舊硬碟/anime mp3/空色ダイアリー/雪平ことり - ソラノカケラ (TVサイズ).mp3", "made_up": true},
+ {"title": "スパイス", "artist": "東京カランコロン", "album": "スパイス", "year": 2015, "dur": 262, "path": "/Music/iTunes/東京カランコロン/スパイス/01 スパイス.m4a"},
+ {"title": "Eien no Hana", "artist": "Ishida Youko", "album": "Ai Yori Aoshi OP Single", "year": 2002, "dur": 255, "path": "/Music/舊硬碟/anime mp3/Ai Yori Aoshi OP Single/Ishida Youko - Eien no Hana.mp3"},
+ {"title": "Flying Dragon", "artist": "菅野よう子", "album": "菅野よう子 COLLECTION", "year": 0, "dur": 290, "path": "/Music/BT/[0517] 菅野よう子 COLLECTION (FLAC)/03 Flying Dragon.flac"},
+ {"title": "Preserved Roses", "artist": "T.M.Revolution x Nana Mizuki", "album": "Preserved Roses", "year": 2013, "dur": 265, "path": "/Music/iTunes/T.M.Revolution x Nana Mizuki/Preserved Roses/01 Preserved Roses.m4a"},
+ {"title": "ひまわり", "artist": "福山雅治", "album": "虹/ひまわり/それがすべてさ", "year": 2003, "dur": 241, "path": "/Music/iTunes/福山雅治/虹_ひまわり_それがすべてさ/01 ひまわり.m4a"},
+ {"title": "ねぐせ", "artist": "洲崎綾", "album": "ねぐせ", "year": 2013, "dur": 256, "path": "/Music/BT/[130404] ねぐせ (320K)/01 ねぐせ.mp3"},
+ {"title": "Same Blue", "artist": "OFFICIAL HIGE DANDISM", "album": "Same Blue - Single", "year": 2024, "dur": 281, "path": "/Music/iTunes/OFFICIAL HIGE DANDISM/Same Blue - Single/01 Same Blue.m4a"},
+ {"title": "フラッシュキーパー", "artist": "nano.RIPE", "album": "星の夜の脈の音の", "year": 2010, "dur": 289, "path": "/Music/iTunes/nano.RIPE/星の夜の脈の音の/01 フラッシュキーパー.m4a"},
+ {"title": "Natsukashii Umi", "artist": "Arai Akino", "album": "Kurau Phantom Memory OP", "year": 2004, "dur": 278, "path": "/Music/舊硬碟/anime mp3/Kurau Phantom Memory OP/Arai Akino - Natsukashii Umi.mp3"},
+ {"title": "旅立ち -西へ-", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 280, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/03 - 旅立ち -西へ-.flac"},
+ {"title": "Waltz for Zizi", "artist": "The Seatbelts", "album": "Cowboy Bebop", "year": 1998, "dur": 234, "path": "/Music/BT/[980113] Cowboy Bebop (320K)/01 Waltz for Zizi.mp3"},
+ {"title": "valley of mist", "artist": "Kajiura Yuki", "album": ".hack//SIGN Original Sound & Song Track 1", "year": 2002, "dur": 211, "path": "/Music/BT/Kajiura Yuki - .hack__SIGN Original Sound & Song Track 1 [2002]/03. valley of mist.mp3"},
+ {"title": "關於我愛你", "artist": "張懸", "album": "安溥 張懸 選輯", "year": 0, "dur": 316, "path": "/Music/收到的舊檔/張懸 - 關於我愛你.mp3"},
+ {"title": "seventh heaven", "artist": "Kalafina", "album": "Seventh Heaven", "year": 2009, "dur": 245, "path": "/Music/BT/Kalafina - Seventh Heaven [2009]/07. seventh heaven.flac"},
+ {"title": "ブラック★ロックシューター", "artist": "supercell", "album": "初音ミク", "year": 2009, "dur": 243, "path": "/Music/收到的舊檔/supercell - ブラック★ロックシューター.mp3"},
+ {"title": "ドリームシフト", "artist": "SILK", "album": "エルドランシリーズ 主題歌集", "year": 1999, "dur": 226, "path": "/Music/CD/Various Artists/エルドランシリーズ 主題歌集/01 - ドリームシフト.flac"},
+ {"title": "透明少年", "artist": "雨宮透子", "album": "星に手を伸ばすまで", "year": 2019, "dur": 261, "path": "/Music/iTunes/雨宮透子/星に手を伸ばすまで/01 透明少年.m4a", "made_up": true},
+ {"title": "振り子の記憶", "artist": "月影樂團", "album": "鐘樓的薇歐拉 OST", "year": 2003, "dur": 300, "path": "/Music/收到的舊檔/月影樂團 - 振り子の記憶.mp3", "made_up": true},
+ {"title": "awaking", "artist": "梶浦由記", "album": "FICTION", "year": 2003, "dur": 221, "path": "/Music/BT/[030808] FICTION (320K)/03 awaking.mp3"},
+ {"title": "チルノのパーフェクトさんすう教室", "artist": "IOSYS", "album": "東方アレンジ", "year": 2008, "dur": 223, "path": "/Music/舊硬碟/anime mp3/東方アレンジ/IOSYS - チルノのパーフェクトさんすう教室.mp3"},
+ {"title": "園遊會", "artist": "周杰倫", "album": "七里香", "year": 2004, "dur": 279, "path": "/Music/CD/周杰倫/七里香/02 - 園遊會.flac"},
+ {"title": "Come Together", "artist": "The Beatles", "album": "1", "year": 2000, "dur": 264, "path": "/Music/CD/The Beatles/1/03 - Come Together.flac"},
+ {"title": "マメシバ", "artist": "坂本真綾", "album": "シングルコレクション+ ハチポチ", "year": 1999, "dur": 272, "path": "/Music/CD/坂本真綾/シングルコレクション+ ハチポチ/01 - マメシバ.flac"},
+ {"title": "Neko to Inu", "artist": "Sakamoto Maaya", "album": "DIVE", "year": 1998, "dur": 227, "path": "/Music/舊硬碟/anime mp3/DIVE/Sakamoto Maaya - Neko to Inu.mp3"},
+ {"title": "ぬくもりカフェオレ", "artist": "鈴音(纐纈あやね)", "album": "ぬくもりカフェオレ", "year": 2012, "dur": 210, "path": "/Music/BT/鈴音(纐纈あやね) - ぬくもりカフェオレ [2012]/01. ぬくもりカフェオレ.flac", "made_up": true},
+ {"title": "可愛女人", "artist": "周杰倫", "album": "Jay", "year": 2000, "dur": 313, "path": "/Music/CD/周杰倫/Jay/03 - 可愛女人.flac"},
+ {"title": "Kimi sae Ireba", "artist": "Hayashibara Megumi", "album": "Love Hina OP&ED Single", "year": 2000, "dur": 242, "path": "/Music/舊硬碟/anime mp3/Love Hina OP&ED Single/Hayashibara Megumi - Kimi sae Ireba.mp3"},
+ {"title": "01 水野佐彩 - My Secret", "artist": "", "album": "", "year": 0, "dur": 235, "path": "/Music/舊硬碟/anime mp3/会長はメイド様!/01 水野佐彩 - My Secret.mp3"},
+ {"title": "五月の村", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 210, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/01 - 五月の村.flac"},
+ {"title": "猫又ワルツ", "artist": "お玉(CV:早乙女りん)", "album": "あやかし喫茶 メニューその2", "year": 2012, "dur": 219, "path": "/Music/BT/[120315] あやかし喫茶 メニューその2 (FLAC)/01 猫又ワルツ.flac", "made_up": true},
+ {"title": "ドラマトラック「閉店後のひみつ」", "artist": "小雪(CV:二階堂みつき)", "album": "あやかし喫茶 メニューその2", "year": 2012, "dur": 213, "path": "/Music/BT/[120315] あやかし喫茶 メニューその2 (FLAC)/03 ドラマトラック「閉店後のひみつ」.flac", "made_up": true},
+ {"title": "Hitomi no Kakera", "artist": "FictionJunction YUUKA", "album": "Destination", "year": 2005, "dur": 257, "path": "/Music/BT/[051212] Destination (320K)/01 Hitomi no Kakera.mp3"},
+ {"title": "空へ・・・", "artist": "笠原弘子", "album": "世界名作劇場 主題歌・挿入歌大全集 II", "year": 2000, "dur": 311, "path": "/Music/CD/Various Artists/世界名作劇場 主題歌・挿入歌大全集 II/03 - 空へ・・・.flac"},
+ {"title": "本能", "artist": "椎名林檎", "album": "椎名林檎 精選", "year": 1999, "dur": 311, "path": "/Music/收到的舊檔/椎名林檎 - 本能.mp3"},
+ {"title": "Live Forever", "artist": "Oasis", "album": "Definitely Maybe", "year": 1994, "dur": 262, "path": "/Music/CD/Oasis/Definitely Maybe/01 - Live Forever.flac"},
+ {"title": "虹になりたい", "artist": "やまがたすみこ", "album": "世界名作劇場 主題歌・挿入歌大全集 I", "year": 2000, "dur": 287, "path": "/Music/CD/Various Artists/世界名作劇場 主題歌・挿入歌大全集 I/04 - 虹になりたい.flac"},
+ {"title": "Menuet", "artist": "Pascal Rogé", "album": "Debussy: Suite bergamasque", "year": 1979, "dur": 223, "path": "/Music/CD/Pascal Rogé/Debussy_ Suite bergamasque/02 - Menuet.flac"},
+ {"title": "溫柔", "artist": "五月天", "album": "知足 最真傑作選", "year": 2005, "dur": 288, "path": "/Music/CD/五月天/知足 最真傑作選/01 - 溫柔.flac"},
+ {"title": "雪見だいふく日和", "artist": "小雪(CV:二階堂みつき)", "album": "あやかし喫茶 メニューその2", "year": 2012, "dur": 225, "path": "/Music/BT/[120315] あやかし喫茶 メニューその2 (FLAC)/02 雪見だいふく日和.flac", "made_up": true},
+ {"title": "魔理沙は大変なものを盗んでいきました", "artist": "IOSYS", "album": "東方アレンジ", "year": 2008, "dur": 245, "path": "/Music/舊硬碟/anime mp3/東方アレンジ/IOSYS - 魔理沙は大変なものを盗んでいきました.mp3"},
+ {"title": "ネコバス", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 213, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/09 - ネコバス.flac"},
+ {"title": "My Heart Iidasenai Your Heart Tashikametai", "artist": "Goddess Family Club", "album": "Aa! Megami-sama! Singles", "year": 1993, "dur": 262, "path": "/Music/舊硬碟/anime mp3/Aa! Megami-sama! Singles/Goddess Family Club - My Heart Iidasenai Your Heart Tashikametai.mp3"},
+ {"title": "空とぶ宅急便", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 316, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/03 - 空とぶ宅急便.flac"},
+ {"title": "願いが叶う場所", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 246, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/08. 願いが叶う場所.mp3"},
+ {"title": "Shooting Star (TV size)", "artist": "KOTOKO", "album": "おねがい☆ティーチャー サウンドトラック", "year": 2002, "dur": 92, "path": "/Music/BT/[020921] おねがい☆ティーチャー サウンドトラック (320K)/01 Shooting Star (TV size).mp3"},
+ {"title": "はじまりのセツナ", "artist": "蠟梅学園中等部1年3組", "album": "はじまりのセツナ", "year": 2022, "dur": 243, "path": "/Music/iTunes/蠟梅学園中等部1年3組/はじまりのセツナ/01 はじまりのセツナ.m4a"},
+ {"title": "晴れてハレルヤ", "artist": "奥井亜紀", "album": "奥井亜紀 ベスト・コレクション", "year": 1999, "dur": 313, "path": "/Music/CD/奥井亜紀/奥井亜紀 ベスト・コレクション/02 - 晴れてハレルヤ.flac"},
+ {"title": "ベテルギウス", "artist": "優里", "album": "壱", "year": 2022, "dur": 294, "path": "/Music/iTunes/優里/壱/01 ベテルギウス.m4a"},
+ {"title": "スラッグ渓谷の朝", "artist": "久石譲", "album": "天空の城ラピュタ サウンドトラック", "year": 1986, "dur": 227, "path": "/Music/CD/久石譲/天空の城ラピュタ サウンドトラック/02 - スラッグ渓谷の朝.flac"},
+ {"title": "Track 03", "artist": "", "album": "", "year": 0, "dur": 223, "path": "/Music/舊硬碟/anime mp3/雜/Track 03.mp3"},
+ {"title": "惑星のランデブー", "artist": "田村ゆかり", "album": "田村ゆかり 精選", "year": 0, "dur": 231, "path": "/Music/收到的舊檔/田村ゆかり - 惑星のランデブー.mp3"},
+ {"title": "大忙しのキキ", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 230, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/06 - 大忙しのキキ.flac"},
+ {"title": "CHIKI CHIKI BAN BAN", "artist": "QUEENDOM", "album": "CHIKI CHIKI BAN BAN - Single", "year": 2022, "dur": 219, "path": "/Music/iTunes/QUEENDOM/CHIKI CHIKI BAN BAN - Single/01 CHIKI CHIKI BAN BAN.m4a"},
+ {"title": "ブルーバード", "artist": "いきものがかり", "album": "My song Your song", "year": 2008, "dur": 291, "path": "/Music/CD/いきものがかり/My song Your song/01 - ブルーバード.flac"},
+ {"title": "雪の少女", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 249, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/02 雪の少女.mp3"},
+ {"title": "Kimi ga Yume wo Tsuretekita", "artist": "Pet na Kanojotachi", "album": "Sakurasou no Pet na Kanojo OP", "year": 2012, "dur": 247, "path": "/Music/BT/Pet na Kanojotachi - Sakurasou no Pet na Kanojo OP [2012]/01. Kimi ga Yume wo Tsuretekita.flac"},
+ {"title": "K歌之王", "artist": "陳奕迅", "album": "Fantasy 華語精選", "year": 0, "dur": 237, "path": "/Music/收到的舊檔/陳奕迅 - K歌之王.mp3"},
+ {"title": "YOU", "artist": "倖田來未", "album": "BEST〜first things〜", "year": 2005, "dur": 211, "path": "/Music/iTunes/倖田來未/BEST〜first things〜/01 YOU.m4a"},
+ {"title": "♡桃色片想い♡", "artist": "松浦亜弥", "album": "T・W・O", "year": 2002, "dur": 273, "path": "/Music/收到的舊檔/松浦亜弥 - ♡桃色片想い♡.mp3"},
+ {"title": "綺麗ア・ラ・モード", "artist": "中川翔子", "album": "中川翔子 精選", "year": 2008, "dur": 263, "path": "/Music/iTunes/中川翔子/中川翔子 精選/01 綺麗ア・ラ・モード.m4a"},
+ {"title": "Point of No Return", "artist": "CHEMISTRY", "album": "The Way We Are", "year": 2001, "dur": 305, "path": "/Music/CD/CHEMISTRY/The Way We Are/01 - Point of No Return.flac"},
+ {"title": "アイアンリーガー ~限りなき使命~", "artist": "TAKERU", "album": "サンライズ ロボットアニメ大全集", "year": 2003, "dur": 211, "path": "/Music/CD/Various Artists/サンライズ ロボットアニメ大全集/01 - アイアンリーガー ~限りなき使命~.flac"},
+ {"title": "霧の広場", "artist": "月影樂團", "album": "鐘樓的薇歐拉 OST", "year": 2003, "dur": 287, "path": "/Music/收到的舊檔/月影樂團 - 霧の広場.mp3", "made_up": true},
+ {"title": "LOVE☆トロピカーナ", "artist": "Sister MAYO", "album": "ハレグゥ!", "year": 2001, "dur": 212, "path": "/Music/舊硬碟/anime mp3/ハレグゥ!/Sister MAYO - LOVE☆トロピカーナ.mp3"},
+ {"title": "冬の花火", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 236, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/08 冬の花火.mp3"},
+ {"title": "我願意", "artist": "王菲", "album": "王菲 精選", "year": 0, "dur": 229, "path": "/Music/收到的舊檔/王菲 - 我願意.mp3"},
+ {"title": "回想録", "artist": "Key Sounds Label", "album": "AIR Original SoundTrack", "year": 2002, "dur": 240, "path": "/Music/CD/Key Sounds Label/AIR Original SoundTrack/08 - 回想録.flac"},
+ {"title": "特捜戦隊デカレンジャー", "artist": "サイキックラバー", "album": "スーパー戦隊 主題歌集", "year": 2005, "dur": 211, "path": "/Music/舊硬碟/anime mp3/スーパー戦隊 主題歌集/サイキックラバー - 特捜戦隊デカレンジャー.mp3"},
+ {"title": "アンインストール", "artist": "Ishikawa Chiaki", "album": "Bokurano OP", "year": 2007, "dur": 219, "path": "/Music/舊硬碟/anime mp3/Bokurano OP/Ishikawa Chiaki - アンインストール.mp3"},
+ {"title": "喜歡", "artist": "張懸", "album": "安溥 張懸 選輯", "year": 0, "dur": 256, "path": "/Music/收到的舊檔/張懸 - 喜歡.mp3"},
+ {"title": "冥夜花傳廊", "artist": "栗林みな実", "album": "刀語 OP", "year": 2010, "dur": 239, "path": "/Music/舊硬碟/anime mp3/刀語 OP/栗林みな実 - 冥夜花傳廊.mp3"},
+ {"title": "東風破", "artist": "周杰倫", "album": "葉惠美", "year": 2003, "dur": 277, "path": "/Music/CD/周杰倫/葉惠美/01 - 東風破.flac"},
+ {"title": "キューティーハニー", "artist": "倖田來未", "album": "LOVE & HONEY", "year": 2004, "dur": 234, "path": "/Music/iTunes/倖田來未/LOVE & HONEY/01 キューティーハニー.m4a"},
+ {"title": "Variation 1 a 1 Clav.", "artist": "Glenn Gould", "album": "Bach: Goldberg Variations", "year": 1981, "dur": 300, "path": "/Music/CD/Glenn Gould/Bach_ Goldberg Variations/01 - Variation 1 a 1 Clav.flac"},
+ {"title": "Teki Shuurai!", "artist": "Kadokura Jin", "album": "Vegalion BGM Collection", "year": 1987, "dur": 267, "path": "/Music/BT/[871224] Vegalion BGM Collection (320K)/03 Teki Shuurai!.mp3", "made_up": true},
+ {"title": "星に手を伸ばすまで", "artist": "雨宮透子", "album": "星に手を伸ばすまで", "year": 2019, "dur": 279, "path": "/Music/iTunes/雨宮透子/星に手を伸ばすまで/02 星に手を伸ばすまで.m4a", "made_up": true},
+ {"title": "愛の輪郭(フィールド)", "artist": "KOKIA", "album": "ブレンパワード オリジナルサウンドトラック 1", "year": 1998, "dur": 230, "path": "/Music/CD/KOKIA/ブレンパワード オリジナルサウンドトラック 1/02 - 愛の輪郭(フィールド).flac"},
+ {"title": "錄音_20090214", "artist": "", "album": "", "year": 0, "dur": 239, "path": "/Music/舊硬碟/anime mp3/雜/錄音_20090214.mp3"},
+ {"title": "My Gift to You", "artist": "CHEMISTRY", "album": "Second to None", "year": 2003, "dur": 212, "path": "/Music/CD/CHEMISTRY/Second to None/01 - My Gift to You.flac"},
+ {"title": "一路上有你", "artist": "張學友", "album": "吻別", "year": 1993, "dur": 226, "path": "/Music/收到的舊檔/張學友 - 一路上有你.mp3"},
+ {"title": "mission possible ~but difficult task~", "artist": "Key Sounds Label", "album": "Little Busters! Original Soundtrack", "year": 2007, "dur": 262, "path": "/Music/BT/[071209] Little Busters! Original Soundtrack (FLAC)/03 mission possible ~but difficult task~.flac"},
+ {"title": "打ち明けられない恋", "artist": "野見祐二", "album": "耳をすませば サウンドトラック", "year": 1995, "dur": 277, "path": "/Music/CD/野見祐二/耳をすませば サウンドトラック/04 - 打ち明けられない恋.flac"},
+ {"title": "やさしさに包まれたなら", "artist": "荒井由実", "album": "MISSLIM", "year": 1974, "dur": 279, "path": "/Music/CD/荒井由実/MISSLIM/01 - やさしさに包まれたなら.flac"},
+ {"title": "Daydream Syndrome (TV size)", "artist": "藤原鞠菜", "album": "", "year": 2011, "dur": 90, "path": "/Music/舊硬碟/anime mp3/夢喰いメリー/藤原鞠菜 - Daydream Syndrome (TV size).mp3"},
+ {"title": "The Dragon Boy", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 306, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/05 The Dragon Boy.flac"},
+ {"title": "The Empty Restaurant", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 213, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/03 The Empty Restaurant.flac"},
+ {"title": "Nocturne No. 20 in C-Sharp Minor, Op. posth.", "artist": "Maurizio Pollini", "album": "Chopin: Nocturnes", "year": 2005, "dur": 281, "path": "/Music/CD/Maurizio Pollini/Chopin_ Nocturnes/02 - Nocturne No. 20 in C-Sharp Minor, Op. posth.flac"},
+ {"title": "Procession of the Spirits", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 298, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/07 Procession of the Spirits.flac"},
+ {"title": "Ame Agari no Koutei", "artist": "Nukui Shizuka", "album": "Sorairo Diary Original Soundtrack", "year": 2005, "dur": 217, "path": "/Music/BT/[051007] Sorairo Diary Original Soundtrack (FLAC)/03 Ame Agari no Koutei.flac", "made_up": true},
+ {"title": "Wind Climbing ~風にあそばれて~", "artist": "奥井亜紀", "album": "奥井亜紀 ベスト・コレクション", "year": 1999, "dur": 312, "path": "/Music/CD/奥井亜紀/奥井亜紀 ベスト・コレクション/03 - Wind Climbing ~風にあそばれて~.flac"},
+ {"title": "My Soul, Your Beats! (Gldemo ver.)", "artist": "Lia", "album": "Lia 精選", "year": 2005, "dur": 237, "path": "/Music/舊硬碟/anime mp3/Lia 精選/Lia - My Soul, Your Beats! (Gldemo ver.).mp3"},
+ {"title": "デッキブラシでランデブー", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 309, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/10 - デッキブラシでランデブー.flac"},
+ {"title": "イヤホン半分こ", "artist": "雨宮透子", "album": "星に手を伸ばすまで", "year": 2019, "dur": 306, "path": "/Music/iTunes/雨宮透子/星に手を伸ばすまで/03 イヤホン半分こ.m4a", "made_up": true},
+ {"title": "Makka na Chikai", "artist": "Yoshiki Fukuyama", "album": "Busou Renkin OP Single", "year": 2006, "dur": 264, "path": "/Music/舊硬碟/anime mp3/Busou Renkin OP Single/Yoshiki Fukuyama - Makka na Chikai.mp3"},
+ {"title": "Extrication", "artist": "林原めぐみ", "album": "ふわり", "year": 1999, "dur": 232, "path": "/Music/CD/林原めぐみ/ふわり/01 - Extrication.flac"},
+ {"title": "High Stepper", "artist": "Yuiko Ohara", "album": "High Stepper - Single", "year": 2018, "dur": 303, "path": "/Music/iTunes/Yuiko Ohara/High Stepper - Single/01 High Stepper.m4a"},
+ {"title": "ボス部屋前", "artist": "薬師寺ハル", "album": "迷宮配信者リオ 劇伴集", "year": 2023, "dur": 217, "path": "/Music/iTunes/薬師寺ハル/迷宮配信者リオ 劇伴集/04 ボス部屋前.m4a", "made_up": true},
+ {"title": "アンパンマンのマーチ", "artist": "ドリーミング", "album": "それいけ!アンパンマン ベストヒット'10", "year": 2010, "dur": 290, "path": "/Music/iTunes/ドリーミング/それいけ!アンパンマン ベストヒット'10/01 アンパンマンのマーチ.m4a"},
+ {"title": "恋のB級アクション", "artist": "伊藤さやか", "album": "なつかしのアニメ主題歌 80's", "year": 2003, "dur": 226, "path": "/Music/CD/Various Artists/なつかしのアニメ主題歌 80's/02 - 恋のB級アクション.flac"},
+ {"title": "Wonder Wind", "artist": "ELISA", "album": "Wonder Wind", "year": 2010, "dur": 259, "path": "/Music/BT/ELISA - Wonder Wind [2010]/01. Wonder Wind.flac"},
+ {"title": "Kimi wo Mitsumete ~The Time I'm Seeing You~", "artist": "Moriguchi Hiroko", "album": "Gundam F91 OST", "year": 1991, "dur": 264, "path": "/Music/BT/Moriguchi Hiroko - Gundam F91 OST [1991]/01. Kimi wo Mitsumete ~The Time I'm Seeing You~.flac"},
+ {"title": "Concerto No. 1 in E Major \"La primavera\": I. Allegro", "artist": "I Musici", "album": "Vivaldi: The Four Seasons", "year": 1959, "dur": 252, "path": "/Music/CD/I Musici/Vivaldi_ The Four Seasons/01 - Concerto No. 1 in E Major _La primavera__ I. Allegro.flac"},
+ {"title": "彼女たちの見解", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 315, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/06 彼女たちの見解.mp3"},
+ {"title": "タタリ神", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 237, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/02 - タタリ神.flac"},
+ {"title": "トライダーG7のテーマ", "artist": "たいらいさお、コロムビアゆりかご会", "album": "スーパーロボット・クロニクル サンライズ編", "year": 2004, "dur": 286, "path": "/Music/CD/Various Artists/スーパーロボット・クロニクル サンライズ編/01 - トライダーG7のテーマ.flac"},
+ {"title": "Lamplight", "artist": "Key Sounds Label", "album": "Little Busters! Original Soundtrack", "year": 2007, "dur": 205, "path": "/Music/BT/[071209] Little Busters! Original Soundtrack (FLAC)/05 Lamplight.flac"},
+ {"title": "バナナの淚", "artist": "うしろゆびさされ組", "album": "小貓俱樂部精選", "year": 0, "dur": 249, "path": "/Music/收到的舊檔/うしろゆびさされ組 - バナナの淚.mp3"},
+ {"title": "Breaking the Habit", "artist": "Linkin Park", "album": "Meteora", "year": 2003, "dur": 206, "path": "/Music/收到的舊檔/Linkin Park - Breaking the Habit.mp3"},
+ {"title": "勇者特急マイトガイン OP - 嵐の勇者(ヒーロー)", "artist": "嵐ヒロ", "album": "", "year": 0, "dur": 292, "path": "/Music/舊硬碟/anime mp3/勇者特急マイトガイン/嵐ヒロ - 勇者特急マイトガイン OP - 嵐の勇者(ヒーロー).mp3"},
+ {"title": "LOVE SONG", "artist": "LUNA SEA", "album": "LUNA SEA SINGLES", "year": 2000, "dur": 259, "path": "/Music/收到的舊檔/LUNA SEA - LOVE SONG.mp3"},
+ {"title": "Gozen Reiji no Waltz", "artist": "Kyogoku Madoka", "album": "Tokeitou no Viola OST", "year": 2003, "dur": 249, "path": "/Music/舊硬碟/anime mp3/Tokeitou no Viola OST/Kyogoku Madoka - Gozen Reiji no Waltz.mp3", "made_up": true},
+ {"title": "わたしの愛はちいさいけれど", "artist": "岡崎律子", "album": "Morning Grace", "year": 2002, "dur": 316, "path": "/Music/CD/岡崎律子/Morning Grace/02 - わたしの愛はちいさいけれど.flac"},
+ {"title": "Konya wa Hurricane", "artist": "Kinuko Ohmori", "album": "Bubblegum Crisis Complete Vocal Collection Vol. 1", "year": 1996, "dur": 236, "path": "/Music/BT/Kinuko Ohmori - Bubblegum Crisis Complete Vocal Collection Vol. 1 [1996]/01. Konya wa Hurricane.flac"},
+ {"title": "Raspberry Heaven", "artist": "Oranges&Lemons", "album": "空耳ケーキ", "year": 2002, "dur": 285, "path": "/Music/舊硬碟/anime mp3/空耳ケーキ/Oranges&Lemons - Raspberry Heaven.mp3"},
+ {"title": "Love Me Do", "artist": "The Beatles", "album": "1", "year": 2000, "dur": 294, "path": "/Music/CD/The Beatles/1/01 - Love Me Do.flac"},
+ {"title": "Get No Satisfaction!", "artist": "坂本真綾", "album": "かぜよみ", "year": 2009, "dur": 246, "path": "/Music/CD/坂本真綾/かぜよみ/05 - Get No Satisfaction!.flac"},
+ {"title": "Nighttime Coming", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 239, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/04 Nighttime Coming.flac"},
+ {"title": "Le Temps des Cerises", "artist": "加藤登紀子", "album": "宮崎駿 電影歌曲集", "year": 1998, "dur": 262, "path": "/Music/收到的舊檔/加藤登紀子 - Le Temps des Cerises.mp3"},
+ {"title": "Strobe Memory", "artist": "Maaya Uchida", "album": "Strobe Memory - EP", "year": 2021, "dur": 210, "path": "/Music/iTunes/Maaya Uchida/Strobe Memory - EP/01 Strobe Memory.m4a"},
+ {"title": "Galaxy Anthem", "artist": "ディーヴァ (Vo.八木海莉)", "album": "Vivy -Fluorite Eye's Song- Vocal Collection 〜Sing for Your Smile〜", "year": 2021, "dur": 286, "path": "/Music/iTunes/ディーヴァ (Vo.八木海莉)/Vivy -Fluorite Eye's Song- Vocal Collect/02 Galaxy Anthem.m4a"},
+ {"title": "キャストコメント", "artist": "倉橋凪(CV:一色まひろ)", "album": "空色ダイアリー キャラクターソングアルバム", "year": 2005, "dur": 290, "path": "/Music/BT/[051022] 空色ダイアリー キャラクターソングアルバム (FLAC)/06 キャストコメント.flac", "made_up": true},
+ {"title": "Sunny Side Desk", "artist": "Nukui Shizuka", "album": "Sorairo Diary Original Soundtrack", "year": 2005, "dur": 296, "path": "/Music/BT/[051007] Sorairo Diary Original Soundtrack (FLAC)/02 Sunny Side Desk.flac", "made_up": true},
+ {"title": "Umbrella for Two", "artist": "Nukui Shizuka", "album": "Sorairo Diary Original Soundtrack", "year": 2005, "dur": 262, "path": "/Music/BT/[051007] Sorairo Diary Original Soundtrack (FLAC)/04 Umbrella for Two.flac", "made_up": true},
+ {"title": "スプートニク", "artist": "新居昭乃", "album": "新居昭乃 降るプラチナ", "year": 2001, "dur": 286, "path": "/Music/CD/新居昭乃/新居昭乃 降るプラチナ/02 - スプートニク.flac"},
+ {"title": "渚の「・・・・・」", "artist": "うしろゆびさされ組", "album": "うしろゆびさされ組 シングルコレクション", "year": 2002, "dur": 235, "path": "/Music/CD/うしろゆびさされ組/うしろゆびさされ組 シングルコレクション/03 - 渚の「・・・・・」.flac"},
+ {"title": "serenato", "artist": "Kalafina", "album": "Seventh Heaven", "year": 2009, "dur": 315, "path": "/Music/BT/Kalafina - Seventh Heaven [2009]/03. serenato.flac"},
+ {"title": "Idol Talk", "artist": "Sharon Apple", "album": "MACROSS PLUS ORIGINAL SOUNDTRACK II", "year": 1995, "dur": 211, "path": "/Music/BT/[951209] MACROSS PLUS ORIGINAL SOUNDTRACK II (FLAC)/02 Idol Talk.flac"},
+ {"title": "ドラマチックマーケットライド", "artist": "北白川たまこ(CV:洲崎綾)", "album": "ドラマチックマーケットライド", "year": 2013, "dur": 210, "path": "/Music/CD/北白川たまこ(CV_洲崎綾)/ドラマチックマーケットライド/01 - ドラマチックマーケットライド.flac"},
+ {"title": "綠光", "artist": "孫燕姿", "album": "孫燕姿 精選", "year": 0, "dur": 275, "path": "/Music/收到的舊檔/孫燕姿 - 綠光.mp3"},
+ {"title": "朝練のファンファーレ", "artist": "北浜高校吹奏楽部", "album": "群青のクレシェンド ベストアルバム", "year": 2016, "dur": 224, "path": "/Music/iTunes/北浜高校吹奏楽部/群青のクレシェンド ベストアルバム/03 朝練のファンファーレ.m4a", "made_up": true},
+ {"title": "君にふれて", "artist": "安月名莉子", "album": "君にふれて", "year": 2018, "dur": 239, "path": "/Music/iTunes/安月名莉子/君にふれて/01 君にふれて.m4a"},
+ {"title": "sit beside me", "artist": "Kajiura Yuki", "album": ".hack//SIGN Original Sound & Song Track 1", "year": 2002, "dur": 211, "path": "/Music/BT/Kajiura Yuki - .hack__SIGN Original Sound & Song Track 1 [2002]/06. sit beside me.mp3"},
+ {"title": "紅玫瑰", "artist": "陳奕迅", "album": "Fantasy 華語精選", "year": 0, "dur": 301, "path": "/Music/收到的舊檔/陳奕迅 - 紅玫瑰.mp3"},
+ {"title": "N Paka March", "artist": "Tokugaki Tomoko", "album": "Yume no Crayon Oukoku", "year": 1997, "dur": 249, "path": "/Music/舊硬碟/anime mp3/Yume no Crayon Oukoku/Tokugaki Tomoko - N Paka March.mp3"},
+ {"title": "騎鵝歷險記 (尼爾斯)", "artist": "加橋かつみ", "album": "懷舊卡通主題曲", "year": 0, "dur": 255, "path": "/Music/收到的舊檔/加橋かつみ - 騎鵝歷險記 (尼爾斯).mp3"},
+ {"title": "Kitei no Tsurugi", "artist": "Ali Project", "album": "Kitei no Tsurugi", "year": 2008, "dur": 257, "path": "/Music/BT/[080517] Kitei no Tsurugi (FLAC)/01 Kitei no Tsurugi.flac"},
+ {"title": "evergreen", "artist": "高橋瞳", "album": "sympathy", "year": 2006, "dur": 279, "path": "/Music/CD/高橋瞳/sympathy/01 - evergreen.flac"},
+ {"title": "FACES PLACES", "artist": "globe", "album": "FACES PLACES", "year": 1997, "dur": 274, "path": "/Music/CD/globe/FACES PLACES/01 - FACES PLACES.flac"},
+ {"title": "海の見える街", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 300, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/02 - 海の見える街.flac"},
+ {"title": "Sootballs", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 280, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/06 Sootballs.flac"},
+ {"title": "花の子ルンルン", "artist": "堀江美都子", "album": "堀江美都子 ベスト", "year": 1998, "dur": 241, "path": "/Music/CD/堀江美都子/堀江美都子 ベスト/01 - 花の子ルンルン.flac"},
+ {"title": "世界の約束", "artist": "倍賞千恵子", "album": "ハウルの動く城 サウンドトラック", "year": 2004, "dur": 229, "path": "/Music/CD/倍賞千恵子/ハウルの動く城 サウンドトラック/01 - 世界の約束.flac"},
+ {"title": "Princess Rose", "artist": "田村ゆかり", "album": "田村ゆかり 精選", "year": 0, "dur": 303, "path": "/Music/收到的舊檔/田村ゆかり - Princess Rose.mp3"},
+ {"title": "歌舞伎町の女王", "artist": "椎名林檎", "album": "椎名林檎 精選", "year": 1999, "dur": 282, "path": "/Music/收到的舊檔/椎名林檎 - 歌舞伎町の女王.mp3"},
+ {"title": "Kaerimichi", "artist": "Triangle", "album": "Mahoromatic OP Single", "year": 2001, "dur": 215, "path": "/Music/舊硬碟/anime mp3/Mahoromatic OP Single/Triangle - Kaerimichi.mp3"},
+ {"title": "北酒場", "artist": "細川たかし", "album": "演歌名曲選", "year": 1995, "dur": 266, "path": "/Music/收到的舊檔/細川たかし - 北酒場.mp3"},
+ {"title": "トラック01", "artist": "", "album": "", "year": 0, "dur": 295, "path": "/Music/舊硬碟/anime mp3/雜/トラック01.mp3"},
+ {"title": "R.O.Dのテーマ", "artist": "岩崎琢", "album": "R.O.D -THE TV- オリジナルサウンドトラック", "year": 2003, "dur": 267, "path": "/Music/BT/岩崎琢 - R.O.D -THE TV- オリジナルサウンドトラック [2003]/01. R.O.Dのテーマ.mp3", "made_up": true},
+ {"title": "INDETERMINATE UNIVERSE", "artist": "小松未可子", "album": "INDETERMINATE UNIVERSE", "year": 2019, "dur": 236, "path": "/Music/iTunes/小松未可子/INDETERMINATE UNIVERSE/01 INDETERMINATE UNIVERSE.m4a"},
+ {"title": "X.U", "artist": "SawanoHiroyuki[nZk]:Gemie", "album": "X.U. | scaPEGoat", "year": 2015, "dur": 251, "path": "/Music/iTunes/SawanoHiroyuki[nZk]_Gemie/X.U. _ scaPEGoat/01 X.U.m4a"},
+ {"title": "Sweet Memory", "artist": "Eve", "album": "Under Blue", "year": 2024, "dur": 295, "path": "/Music/iTunes/Eve/Under Blue/01 Sweet Memory.m4a"},
+ {"title": "Onibi no Komoriuta", "artist": "Shiranui (CV: Kuginuki Ren)", "album": "Hoozuki Kaikiroku Character Song Vol.1", "year": 2007, "dur": 205, "path": "/Music/BT/Shiranui (CV_ Kuginuki Ren) - Hoozuki Kaikiroku Character Song Vol.1 [2007]/01. Onibi no Komoriuta.flac", "made_up": true},
+ {"title": "ギター弾きになりたいな", "artist": "坂本真綾", "album": "かぜよみ", "year": 2009, "dur": 241, "path": "/Music/CD/坂本真綾/かぜよみ/04 - ギター弾きになりたいな.flac"},
+ {"title": "Endless Runaway", "artist": "氷室アリサ", "album": "CRYSTAL EDGE", "year": 2000, "dur": 275, "path": "/Music/收到的舊檔/氷室アリサ - Endless Runaway.mp3", "made_up": true},
+ {"title": "Tokimeki no Doukasen", "artist": "Konno Yukari", "album": "Fushigi Yuugi OST", "year": 1995, "dur": 237, "path": "/Music/舊硬碟/anime mp3/Fushigi Yuugi OST/Konno Yukari - Tokimeki no Doukasen.mp3"},
+ {"title": "Unnamed World", "artist": "新居昭乃", "album": "Unnamed World", "year": 2008, "dur": 288, "path": "/Music/CD/新居昭乃/Unnamed World/01 - Unnamed World.flac"},
+ {"title": "メイとすすわたり", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 278, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/03 - メイとすすわたり.flac"},
+ {"title": "Paradise", "artist": "Coldplay", "album": "Mylo Xyloto", "year": 2011, "dur": 233, "path": "/Music/iTunes/Coldplay/Mylo Xyloto/01 Paradise.m4a"},
+ {"title": "팔레트", "artist": "IU", "album": "Palette", "year": 2017, "dur": 271, "path": "/Music/iTunes/IU/Palette/01 팔레트.m4a"},
+ {"title": "And Forever...", "artist": "Robbie Danzie & Ken Shima", "album": "THE ビッグオー オリジナルサウンドスコア", "year": 1999, "dur": 261, "path": "/Music/CD/Robbie Danzie & Ken Shima/THE ビッグオー オリジナルサウンドスコア/01 - And Forever.flac"},
+ {"title": "We Will Rock You", "artist": "Queen", "album": "Greatest Hits", "year": 1981, "dur": 268, "path": "/Music/CD/Queen/Greatest Hits/01 - We Will Rock You.flac"},
+ {"title": "たぶん", "artist": "YOASOBI", "album": "THE BOOK", "year": 2021, "dur": 311, "path": "/Music/iTunes/YOASOBI/THE BOOK/01 たぶん.m4a"},
+ {"title": "Imperfect", "artist": "Masayoshi Oishi", "album": "Imperfect - Single", "year": 2021, "dur": 220, "path": "/Music/iTunes/Masayoshi Oishi/Imperfect - Single/01 Imperfect.m4a"},
+ {"title": "合唱 君をのせて", "artist": "久石譲", "album": "天空の城ラピュタ サウンドトラック", "year": 1986, "dur": 281, "path": "/Music/CD/久石譲/天空の城ラピュタ サウンドトラック/07 - 合唱 君をのせて.flac"},
+ {"title": "Farewell Song", "artist": "Lia", "album": "AIR Original SoundTrack", "year": 2002, "dur": 229, "path": "/Music/CD/Lia/AIR Original SoundTrack/01 - Farewell Song.flac"},
+ {"title": "Egaoni Aitai", "artist": "Hamada Rie", "album": "Marmalade Boy", "year": 1994, "dur": 261, "path": "/Music/舊硬碟/anime mp3/Marmalade Boy/Hamada Rie - Egaoni Aitai.mp3"},
+ {"title": "innocent world", "artist": "Mr.Children", "album": "日本流行 精選", "year": 0, "dur": 312, "path": "/Music/收到的舊檔/Mr.Children - innocent world.mp3"},
+ {"title": "Sleeping Wolves", "artist": "菅野よう子", "album": "WOLF'S RAIN O.S.T.", "year": 2003, "dur": 250, "path": "/Music/CD/菅野よう子/WOLF'S RAIN O.S.T/03 - Sleeping Wolves.flac"},
+ {"title": "Vegalion Launch", "artist": "Kadokura Jin", "album": "Vegalion BGM Collection", "year": 1987, "dur": 205, "path": "/Music/BT/[871224] Vegalion BGM Collection (320K)/05 Vegalion Launch.mp3", "made_up": true},
+ {"title": "Day of the River", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 211, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/10 Day of the River.flac"},
+ {"title": "Congratulations", "artist": "Cliff Richard", "album": "60's Golden Hits", "year": 1999, "dur": 268, "path": "/Music/收到的舊檔/Cliff Richard - Congratulations.mp3"},
+ {"title": "日々の遑", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 221, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/03. 日々の遑.mp3"},
+ {"title": "夕立ち", "artist": "スガ シカオ", "album": "Sweet", "year": 1999, "dur": 262, "path": "/Music/CD/スガ シカオ/Sweet/01 - 夕立ち.flac"},
+ {"title": "Ano Mori de Matteru", "artist": "Bonjour Suzuki", "album": "Ano Mori de Matteru - Single", "year": 2015, "dur": 273, "path": "/Music/iTunes/Bonjour Suzuki/Ano Mori de Matteru - Single/01 Ano Mori de Matteru.m4a"},
+ {"title": "青春crescendo", "artist": "北浜高校吹奏楽部", "album": "群青のクレシェンド ベストアルバム", "year": 2016, "dur": 304, "path": "/Music/iTunes/北浜高校吹奏楽部/群青のクレシェンド ベストアルバム/01 青春crescendo.m4a", "made_up": true},
+ {"title": "Kukku Robin Ondo", "artist": "Slapstick", "album": "", "year": 0, "dur": 281, "path": "/Music/舊硬碟/anime mp3/パタリロ!/Slapstick - Kukku Robin Ondo.mp3"},
+ {"title": "Extra Magic Hour", "artist": "AKINO with bless4", "album": "Amagi Brilliant Park OP Single", "year": 2014, "dur": 228, "path": "/Music/BT/[140704] Amagi Brilliant Park OP Single (FLAC)/01 Extra Magic Hour.flac"},
+ {"title": "擱淺", "artist": "周杰倫", "album": "七里香", "year": 2004, "dur": 229, "path": "/Music/CD/周杰倫/七里香/01 - 擱淺.flac"},
+ {"title": "君は天然色", "artist": "大滝詠一", "album": "A LONG VACATION 40th Anniversary Edition", "year": 2021, "dur": 315, "path": "/Music/CD/大滝詠一/A LONG VACATION 40th Anniversary Edition/01 - 君は天然色.flac"},
+ {"title": "Beautiful Fighter", "artist": "angela", "album": "Beautiful fighter", "year": 2008, "dur": 251, "path": "/Music/CD/angela/Beautiful fighter/01 - Beautiful Fighter.flac"},
+ {"title": "放課後メロディ", "artist": "倉橋凪&遠野小夜", "album": "空色ダイアリー キャラクターソングアルバム", "year": 2005, "dur": 313, "path": "/Music/BT/[051022] 空色ダイアリー キャラクターソングアルバム (FLAC)/01 放課後メロディ.flac", "made_up": true},
+ {"title": "Prologue ~Hoshi no Kanata~", "artist": "Kadokura Jin", "album": "Vegalion BGM Collection", "year": 1987, "dur": 220, "path": "/Music/BT/[871224] Vegalion BGM Collection (320K)/01 Prologue ~Hoshi no Kanata~.mp3", "made_up": true},
+ {"title": "Come Away with Me", "artist": "Norah Jones", "album": "Come Away with Me", "year": 2002, "dur": 289, "path": "/Music/CD/Norah Jones/Come Away with Me/02 - Come Away with Me.flac"},
+ {"title": "残光", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 306, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/07 残光.mp3"},
+ {"title": "God only knows -集積回路の夢旅人-", "artist": "Oratorio The World God Only Knows starring ELISA", "album": "God only knows", "year": 2010, "dur": 263, "path": "/Music/BT/[100315] God only knows (FLAC)/01 God only knows -集積回路の夢旅人-.flac"},
+ {"title": "ロングトーン", "artist": "北浜高校吹奏楽部", "album": "群青のクレシェンド ベストアルバム", "year": 2016, "dur": 310, "path": "/Music/iTunes/北浜高校吹奏楽部/群青のクレシェンド ベストアルバム/04 ロングトーン.m4a", "made_up": true},
+ {"title": "同時接続ゼロ人の夜", "artist": "薬師寺ハル", "album": "迷宮配信者リオ 劇伴集", "year": 2023, "dur": 217, "path": "/Music/iTunes/薬師寺ハル/迷宮配信者リオ 劇伴集/03 同時接続ゼロ人の夜.m4a", "made_up": true},
+ {"title": "Renaissance Jounetsu", "artist": "Kuniyasu Wataru", "album": "Mister Ajikko", "year": 0, "dur": 256, "path": "/Music/舊硬碟/anime mp3/Mister Ajikko/Kuniyasu Wataru - Renaissance Jounetsu.mp3"},
+ {"title": "僕たちが恋をする理由", "artist": "坂本真綾", "album": "かぜよみ", "year": 2009, "dur": 245, "path": "/Music/CD/坂本真綾/かぜよみ/01 - 僕たちが恋をする理由.flac"},
+ {"title": "Teardrop Code", "artist": "氷室アリサ", "album": "CRYSTAL EDGE", "year": 2000, "dur": 315, "path": "/Music/收到的舊檔/氷室アリサ - Teardrop Code.mp3", "made_up": true},
+ {"title": "The Egg and I", "artist": "The Seatbelts", "album": "Cowboy Bebop", "year": 1998, "dur": 308, "path": "/Music/BT/[980113] Cowboy Bebop (320K)/03 The Egg and I.mp3"},
+ {"title": "STAR RISE", "artist": "広橋涼、豊口めぐみ、小島幸子、桑島法子、佐藤利奈", "album": "STAR RISE", "year": 2007, "dur": 235, "path": "/Music/BT/[071010] STAR RISE (320K)/01 STAR RISE.mp3"},
+ {"title": "遠いあこがれ", "artist": "白鳥英美子", "album": "楽しいムーミン一家 オリジナル・サウンドトラック", "year": 1990, "dur": 286, "path": "/Music/CD/白鳥英美子/楽しいムーミン一家 オリジナル・サウンドトラック/02 - 遠いあこがれ.flac"},
+ {"title": "The Scientist", "artist": "Coldplay", "album": "A Rush of Blood to the Head", "year": 2002, "dur": 283, "path": "/Music/CD/Coldplay/A Rush of Blood to the Head/01 - The Scientist.flac"},
+ {"title": "おかえりなさいの魔法", "artist": "小雪(CV:二階堂みつき)、お玉(CV:早乙女りん)、鈴音(CV:纐纈あやね)", "album": "おかえりなさいの魔法", "year": 2012, "dur": 278, "path": "/Music/BT/[121111] おかえりなさいの魔法 (320K)/01 おかえりなさいの魔法.mp3", "made_up": true},
+ {"title": "夕暮れのタタラ場", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 217, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/08 - 夕暮れのタタラ場.flac"},
+ {"title": "Galactic Express Line", "artist": "Kadokura Jin", "album": "Vegalion BGM Collection", "year": 1987, "dur": 238, "path": "/Music/BT/[871224] Vegalion BGM Collection (320K)/02 Galactic Express Line.mp3", "made_up": true},
+ {"title": "身代りジジ", "artist": "久石譲", "album": "魔女の宅急便 サントラ音楽集", "year": 1989, "dur": 243, "path": "/Music/CD/久石譲/魔女の宅急便 サントラ音楽集/05 - 身代りジジ.flac"},
+ {"title": "Aurora Days", "artist": "讃州中学勇者部[結城友奈(CV:照井春佳)、東郷美森(CV:三森すずこ)、犬吠埼風(CV:内山夕実)、犬吠埼樹(CV:黒沢ともよ)]", "album": "ホシトハナ/Aurora Days", "year": 2014, "dur": 233, "path": "/Music/BT/讃州中学勇者部[結城友奈(CV_照井春佳)、東郷美森(CV_三森すずこ)、犬吠埼 - ホシトハナ_Aurora Days [2014]/01. Aurora Days.mp3"},
+ {"title": "真夜中のハイウェイ", "artist": "氷室アリサ", "album": "CRYSTAL EDGE", "year": 2000, "dur": 285, "path": "/Music/收到的舊檔/氷室アリサ - 真夜中のハイウェイ.mp3", "made_up": true},
+ {"title": "Your song", "artist": "Yun*chi", "album": "Your song*", "year": 2013, "dur": 228, "path": "/Music/BT/Yun_chi - Your song_ [2013]/01. Your song.flac"},
+ {"title": "Symphony No. 7 in A Major, Op. 92: II. Allegretto", "artist": "Carlos Kleiber; Wiener Philharmoniker", "album": "Beethoven: Symphonies Nos. 5 & 7", "year": 1995, "dur": 304, "path": "/Music/CD/Carlos Kleiber; Wiener Philharmoniker/Beethoven_ Symphonies Nos. 5 & 7/01 - Symphony No. 7 in A Major, Op. 92_ II. Allegretto.flac"},
+ {"title": "穢土", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 301, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/05 - 穢土.flac"},
+ {"title": "愉快なケンカ(〜追跡)", "artist": "久石譲", "album": "天空の城ラピュタ サウンドトラック", "year": 1986, "dur": 269, "path": "/Music/CD/久石譲/天空の城ラピュタ サウンドトラック/03 - 愉快なケンカ(〜追跡).flac"},
+ {"title": "以父之名", "artist": "周杰倫", "album": "葉惠美", "year": 2003, "dur": 238, "path": "/Music/CD/周杰倫/葉惠美/02 - 以父之名.flac"},
+ {"title": "光の橋をこえて", "artist": "小椋佳", "album": "銀河英雄伝説 VOCAL COLLECTION", "year": 1997, "dur": 317, "path": "/Music/CD/Various Artists/銀河英雄伝説 VOCAL COLLECTION/01 - 光の橋をこえて.flac"},
+ {"title": "光あれ", "artist": "坂本真綾", "album": "かぜよみ", "year": 2009, "dur": 234, "path": "/Music/CD/坂本真綾/かぜよみ/03 - 光あれ.flac"},
+ {"title": "花的細語 (小公主莎拉 片頭曲)", "artist": "下成佐登子", "album": "懷舊卡通主題曲", "year": 0, "dur": 313, "path": "/Music/收到的舊檔/下成佐登子 - 花的細語 (小公主莎拉 片頭曲).mp3"},
+ {"title": "Gin no Rail ni Hanataba wo", "artist": "Kuji Takeshi", "album": "Vegalion", "year": 0, "dur": 234, "path": "/Music/舊硬碟/anime mp3/Vegalion/Kuji Takeshi - Gin no Rail ni Hanataba wo.mp3", "made_up": true},
+ {"title": "Yubaba", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 297, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/08 Yubaba.flac"},
+ {"title": "FOREVER YOUNG", "artist": "BLACKPINK", "album": "SQUARE UP", "year": 2018, "dur": 221, "path": "/Music/iTunes/BLACKPINK/SQUARE UP/01 FOREVER YOUNG.m4a"},
+ {"title": "Let It Be", "artist": "The Beatles", "album": "1", "year": 2000, "dur": 245, "path": "/Music/CD/The Beatles/1/02 - Let It Be.flac"},
+ {"title": "fiction", "artist": "梶浦由記", "album": "FICTION", "year": 2003, "dur": 282, "path": "/Music/BT/[030808] FICTION (320K)/01 fiction.mp3"},
+ {"title": "Saa", "artist": "Surface", "album": "Mamotte Shugogetten!", "year": 1998, "dur": 288, "path": "/Music/舊硬碟/anime mp3/Mamotte Shugogetten!/Surface - Saa.mp3"},
+ {"title": "エルフの女王", "artist": "野見祐二", "album": "耳をすませば サウンドトラック", "year": 1995, "dur": 208, "path": "/Music/CD/野見祐二/耳をすませば サウンドトラック/05 - エルフの女王.flac"},
+ {"title": "Mata Kaze ga Tsuyoku Natta", "artist": "Kalafina", "album": "Seventh Heaven", "year": 2009, "dur": 266, "path": "/Music/BT/Kalafina - Seventh Heaven [2009]/02. Mata Kaze ga Tsuyoku Natta.flac"},
+ {"title": "地球屋にて", "artist": "野見祐二", "album": "耳をすませば サウンドトラック", "year": 1995, "dur": 222, "path": "/Music/CD/野見祐二/耳をすませば サウンドトラック/02 - 地球屋にて.flac"},
+ {"title": "どんなときも。", "artist": "槇原敬之", "album": "槇原敬之 精選", "year": 0, "dur": 256, "path": "/Music/收到的舊檔/槇原敬之 - どんなときも。.mp3"},
+ {"title": "町、時の流れ、人", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 255, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/02. 町、時の流れ、人.mp3"},
+ {"title": "STRIKE WITCHES ~Watashi ni Dekiru Koto~", "artist": "Ishida Yoko", "album": "Strike Witches OP Single", "year": 2008, "dur": 228, "path": "/Music/BT/[080125] Strike Witches OP Single (FLAC)/01 STRIKE WITCHES ~Watashi ni Dekiru Koto~.flac"},
+ {"title": "春風サイダー", "artist": "雪平ことり", "album": "空色ダイアリー キャラクターソングアルバム", "year": 2005, "dur": 308, "path": "/Music/BT/[051022] 空色ダイアリー キャラクターソングアルバム (FLAC)/02 春風サイダー.flac", "made_up": true},
+ {"title": "初音ミクの消失", "artist": "初音ミク", "album": "初音ミク 精選", "year": 0, "dur": 295, "path": "/Music/收到的舊檔/初音ミク - 初音ミクの消失.mp3"},
+ {"title": "世界は恋に落ちている", "artist": "CHiCO with HoneyWorks", "album": "世界はiに満ちている", "year": 2015, "dur": 296, "path": "/Music/iTunes/CHiCO with HoneyWorks/世界はiに満ちている/01 世界は恋に落ちている.m4a"},
+ {"title": "The Sixth Station", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 254, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/11 The Sixth Station.flac"},
+ {"title": "fake wings", "artist": "Kajiura Yuki", "album": ".hack//SIGN Original Sound & Song Track 1", "year": 2002, "dur": 273, "path": "/Music/BT/Kajiura Yuki - .hack__SIGN Original Sound & Song Track 1 [2002]/01. fake wings.mp3"},
+ {"title": "涙がキラリ☆", "artist": "スピッツ", "album": "ハチミツ", "year": 1995, "dur": 244, "path": "/Music/CD/スピッツ/ハチミツ/01 - 涙がキラリ☆.flac"},
+ {"title": "コダマ達", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 274, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/06 - コダマ達.flac"},
+ {"title": "Sea of the Stars", "artist": "LISA", "album": "銀河英雄伝説 VOCAL COLLECTION", "year": 1997, "dur": 266, "path": "/Music/CD/Various Artists/銀河英雄伝説 VOCAL COLLECTION/02 - Sea of the Stars.flac"},
+ {"title": "NEKO MIMI MODE", "artist": "Dimitri from Paris", "album": "Neko Mimi Mode", "year": 2004, "dur": 269, "path": "/Music/CD/Dimitri from Paris/Neko Mimi Mode/01 - NEKO MIMI MODE.flac"},
+ {"title": "小宇宙", "artist": "蘇打綠", "album": "小宇宙", "year": 2006, "dur": 311, "path": "/Music/iTunes/蘇打綠/小宇宙/01 小宇宙.m4a"},
+ {"title": "マーチ「北の浜辺」", "artist": "北浜高校吹奏楽部", "album": "群青のクレシェンド ベストアルバム", "year": 2016, "dur": 300, "path": "/Music/iTunes/北浜高校吹奏楽部/群青のクレシェンド ベストアルバム/02 マーチ「北の浜辺」.m4a", "made_up": true},
+ {"title": "Houkago no Kaidan", "artist": "Nukui Shizuka", "album": "Sorairo Diary Original Soundtrack", "year": 2005, "dur": 298, "path": "/Music/BT/[051007] Sorairo Diary Original Soundtrack (FLAC)/01 Houkago no Kaidan.flac", "made_up": true},
+ {"title": "소원을 말해봐", "artist": "Girls' Generation", "album": "Gee", "year": 2009, "dur": 247, "path": "/Music/iTunes/Girls' Generation/Gee/02 소원을 말해봐.m4a"},
+ {"title": "流れ星☆", "artist": "CooRie", "album": "流れ星☆", "year": 2003, "dur": 224, "path": "/Music/BT/CooRie - 流れ星☆ [2003]/01. 流れ星☆.mp3"},
+ {"title": "Bahasa Palus", "artist": "岩崎琢", "album": "刀語 歌曲集・其ノ壱", "year": 2010, "dur": 309, "path": "/Music/BT/[101111] 刀語 歌曲集・其ノ壱 (FLAC)/01 Bahasa Palus.flac"},
+ {"title": "SIGNAL", "artist": "TWICE", "album": "SIGNAL", "year": 2017, "dur": 308, "path": "/Music/iTunes/TWICE/SIGNAL/01 SIGNAL.m4a"},
+ {"title": "SYNCHRONIZE / 雨のプラネタリウム", "artist": "鴉羽レイ", "album": "Synchro Noise OP&ED", "year": 2009, "dur": 548, "path": "/Music/舊硬碟/anime mp3/Synchro Noise OP&ED/鴉羽レイ - SYNCHRONIZE _ 雨のプラネタリウム.mp3", "made_up": true},
+ {"title": "第三層の安全地帯", "artist": "薬師寺ハル", "album": "迷宮配信者リオ 劇伴集", "year": 2023, "dur": 253, "path": "/Music/iTunes/薬師寺ハル/迷宮配信者リオ 劇伴集/01 第三層の安全地帯.m4a", "made_up": true},
+ {"title": "Login Bonus", "artist": "RION (CV: Miyu Kohiruimaki)", "album": "Login Bonus - Single", "year": 2023, "dur": 264, "path": "/Music/iTunes/RION (CV_ Miyu Kohiruimaki)/Login Bonus - Single/01 Login Bonus.m4a", "made_up": true},
+ {"title": "Yume to Kibou to Ashita no Atashi", "artist": "Satou Satomi", "album": "Yumekui Merry ED Single", "year": 2011, "dur": 231, "path": "/Music/BT/[111224] Yumekui Merry ED Single (320K)/01 Yume to Kibou to Ashita no Atashi.mp3"},
+ {"title": "擁抱", "artist": "五月天", "album": "知足 最真傑作選", "year": 2005, "dur": 247, "path": "/Music/CD/五月天/知足 最真傑作選/02 - 擁抱.flac"},
+ {"title": "Setsuna no Yaiba", "artist": "Mikuriya Satoshi", "album": "Makyou Densetsu Zalga OST", "year": 1996, "dur": 243, "path": "/Music/舊硬碟/anime mp3/Makyou Densetsu Zalga OST/Mikuriya Satoshi - Setsuna no Yaiba.mp3", "made_up": true},
+ {"title": "silent life", "artist": "Kajiura Yuki", "album": ".hack//SIGN Original Sound & Song Track 1", "year": 2002, "dur": 225, "path": "/Music/BT/Kajiura Yuki - .hack__SIGN Original Sound & Song Track 1 [2002]/05. silent life.mp3"},
+ {"title": "一番星みつけた", "artist": "倉橋凪(CV:一色まひろ)", "album": "空色ダイアリー キャラクターソングアルバム", "year": 2005, "dur": 311, "path": "/Music/BT/[051022] 空色ダイアリー キャラクターソングアルバム (FLAC)/04 一番星みつけた.flac", "made_up": true},
+ {"title": "Reprise", "artist": "Joe Hisaishi", "album": "Spirited Away OST", "year": 2001, "dur": 211, "path": "/Music/BT/[010618] Spirited Away OST (FLAC)/12 Reprise.flac"},
+ {"title": "Morning Grace", "artist": "岡崎律子", "album": "Morning Grace", "year": 2002, "dur": 244, "path": "/Music/CD/岡崎律子/Morning Grace/01 - Morning Grace.flac"},
+ {"title": "雪野原", "artist": "Key Sounds Label", "album": "CLANNAD ORIGINAL SOUNDTRACK", "year": 2004, "dur": 295, "path": "/Music/BT/Key Sounds Label - CLANNAD ORIGINAL SOUNDTRACK [2004]/07. 雪野原.mp3"},
+ {"title": "容易受傷的女人", "artist": "王菲", "album": "王菲 精選", "year": 0, "dur": 297, "path": "/Music/收到的舊檔/王菲 - 容易受傷的女人.mp3"},
+ {"title": "よかったね", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 292, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/10 - よかったね.flac"},
+ {"title": "Pure Stone", "artist": "結城めぐみ", "album": "赤い光弾ジリオン 音楽集", "year": 1987, "dur": 248, "path": "/Music/BT/結城めぐみ - 赤い光弾ジリオン 音楽集 [1987]/01. Pure Stone.flac"},
+ {"title": "渋谷零時二分", "artist": "雨宮透子", "album": "星に手を伸ばすまで", "year": 2019, "dur": 265, "path": "/Music/iTunes/雨宮透子/星に手を伸ばすまで/04 渋谷零時二分.m4a", "made_up": true},
+ {"title": "オバケやしき!", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 309, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/02 - オバケやしき!.flac"},
+ {"title": "Kazeno Fantasia", "artist": "Katou Izumi", "album": "Record of Lodoss War OST 1", "year": 1990, "dur": 276, "path": "/Music/BT/[900327] Record of Lodoss War OST 1 (320K)/02 Kazeno Fantasia.mp3"},
+ {"title": "hectopascal", "artist": "小糸 侑(CV:高田憂希)・七海燈子(CV:寿 美菜子)", "album": "hectopascal", "year": 2018, "dur": 269, "path": "/Music/iTunes/小糸 侑(CV_高田憂希)・七海燈子(CV_寿 美菜子)/hectopascal/01 hectopascal.m4a"},
+ {"title": "‹óŽ¨ƒP[ƒL", "artist": "Oranges & Lemons", "album": "‚ ‚¸‚Ü‚ñ‚ª‘å‰¤", "year": 2002, "dur": 272, "path": "/Music/舊硬碟/anime mp3/あずまんが大王/Oranges & Lemons - 空耳ケーキ.mp3"},
+ {"title": "霧海", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 300, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/03 霧海.mp3"},
+ {"title": "丘の町", "artist": "野見祐二", "album": "耳をすませば サウンドトラック", "year": 1995, "dur": 310, "path": "/Music/CD/野見祐二/耳をすませば サウンドトラック/01 - 丘の町.flac"},
+ {"title": "シシ神の森", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 218, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/09 - シシ神の森.flac"},
+ {"title": "時には昔の話を", "artist": "加藤登紀子", "album": "紅の豚 サウンドトラック 飛ばねぇ豚は、ただのブタだ!", "year": 1992, "dur": 254, "path": "/Music/CD/加藤登紀子/紅の豚 サウンドトラック 飛ばねぇ豚は、ただのブタだ!/01 - 時には昔の話を.flac"},
+ {"title": "What’s the justice?", "artist": "globe", "album": "Lights", "year": 2002, "dur": 301, "path": "/Music/CD/globe/Lights/01 - What’s the justice_.flac"},
+ {"title": "ミニドラマ「文化祭前夜」", "artist": "倉橋凪(CV:一色まひろ)", "album": "空色ダイアリー キャラクターソングアルバム", "year": 2005, "dur": 258, "path": "/Music/BT/[051022] 空色ダイアリー キャラクターソングアルバム (FLAC)/05 ミニドラマ「文化祭前夜」.flac", "made_up": true},
+ {"title": "Movin' on without you", "artist": "宇多田ヒカル", "album": "First Love", "year": 1999, "dur": 294, "path": "/Music/CD/宇多田ヒカル/First Love/01 - Movin' on without you.flac"},
+ {"title": "塚森の大樹", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 233, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/08 - 塚森の大樹.flac"},
+ {"title": "現実という名の怪物と戦う者たち", "artist": "高橋優", "album": "リアルタイム・シンガーソングライター", "year": 2011, "dur": 276, "path": "/Music/iTunes/高橋優/リアルタイム・シンガーソングライター/01 現実という名の怪物と戦う者たち.m4a"},
+ {"title": "呪われた力", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 286, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/04 - 呪われた力.flac"},
+ {"title": "Magic of Love", "artist": "奥井亜紀", "album": "奥井亜紀 ベスト・コレクション", "year": 1999, "dur": 243, "path": "/Music/CD/奥井亜紀/奥井亜紀 ベスト・コレクション/01 - Magic of Love.flac"},
+ {"title": "Hime no Namida", "artist": "Kadokura Jin", "album": "Makyou Densetsu Zalga OST", "year": 1996, "dur": 282, "path": "/Music/舊硬碟/anime mp3/Makyou Densetsu Zalga OST/Kadokura Jin - Hime no Namida.mp3", "made_up": true},
+ {"title": "走れマキバオー", "artist": "F・MAP feat. ソルティー・シュガー", "album": "走れマキバオー", "year": 1996, "dur": 317, "path": "/Music/收到的舊檔/F・MAP feat. ソルティー・シュガー - 走れマキバオー.mp3"},
+ {"title": "In My Place", "artist": "Coldplay", "album": "A Rush of Blood to the Head", "year": 2002, "dur": 234, "path": "/Music/CD/Coldplay/A Rush of Blood to the Head/02 - In My Place.flac"},
+ {"title": "Paraiso", "artist": "SOIL & \"PIMP\" SESSIONS", "album": "PLANET PIMP", "year": 2008, "dur": 248, "path": "/Music/收到的舊檔/SOIL & _PIMP_ SESSIONS - Paraiso.mp3"},
+ {"title": "Carnival Babel", "artist": "高橋洋子", "album": "高橋洋子 li-la", "year": 1995, "dur": 284, "path": "/Music/BT/高橋洋子 - 高橋洋子 li-la [1995]/01. Carnival Babel.flac"},
+ {"title": "Kagome Kagome ~Shiranui ver.~", "artist": "Shiranui (CV: Kuginuki Ren)", "album": "Hoozuki Kaikiroku Character Song Vol.1", "year": 2007, "dur": 236, "path": "/Music/BT/Shiranui (CV_ Kuginuki Ren) - Hoozuki Kaikiroku Character Song Vol.1 [2007]/03. Kagome Kagome ~Shiranui ver.~.flac", "made_up": true},
+ {"title": "小さなオバケ", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 228, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/07 - 小さなオバケ.flac"},
+ {"title": "寂しくて眠れない", "artist": "宮里久美", "album": "メガゾーン23 音楽編", "year": 1985, "dur": 219, "path": "/Music/BT/[851212] メガゾーン23 音楽編 (FLAC)/01 寂しくて眠れない.flac"},
+ {"title": "Second Flight", "artist": "KOTOKO & 佐藤裕美", "album": "Second Flight", "year": 2003, "dur": 290, "path": "/Music/CD/KOTOKO & 佐藤裕美/Second Flight/01 - Second Flight.flac"},
+ {"title": "象さんのすきゃんてぃ", "artist": "うしろゆびさされ組", "album": "うしろゆびさされ組 シングルコレクション", "year": 2002, "dur": 311, "path": "/Music/CD/うしろゆびさされ組/うしろゆびさされ組 シングルコレクション/02 - 象さんのすきゃんてぃ.flac"},
+ {"title": "Sing My Pleasure", "artist": "八木海莉", "album": "Vivy -Fluorite Eye's Song- Vocal Collection 〜Sing for Your Smile〜", "year": 2021, "dur": 286, "path": "/Music/iTunes/八木海莉/Vivy -Fluorite Eye's Song- Vocal Collect/01 Sing My Pleasure.m4a"},
+ {"title": "アシタカとサン", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 230, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/11 - アシタカとサン.flac"},
+ {"title": "神の森", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 293, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/07 - 神の森.flac"},
+ {"title": "ほほえむあなたに逢いたい", "artist": "堀江美都子", "album": "世界名作劇場 主題歌・挿入歌大全集 II", "year": 2000, "dur": 244, "path": "/Music/CD/Various Artists/世界名作劇場 主題歌・挿入歌大全集 II/02 - ほほえむあなたに逢いたい.flac"},
+ {"title": "Prélude", "artist": "Pascal Rogé", "album": "Debussy: Suite bergamasque", "year": 1979, "dur": 274, "path": "/Music/CD/Pascal Rogé/Debussy_ Suite bergamasque/01 - Prélude.flac"},
+ {"title": "月童", "artist": "Key Sounds Label", "album": "AIR Original SoundTrack", "year": 2002, "dur": 210, "path": "/Music/CD/Key Sounds Label/AIR Original SoundTrack/05 - 月童.flac"},
+ {"title": "伽藍", "artist": "Key Sounds Label", "album": "AIR Original SoundTrack", "year": 2002, "dur": 229, "path": "/Music/CD/Key Sounds Label/AIR Original SoundTrack/06 - 伽藍.flac"},
+ {"title": "Byakuya ~True Light~", "artist": "Shunichi Miyamoto", "album": "D.N.Angel OP Single", "year": 2003, "dur": 303, "path": "/Music/舊硬碟/anime mp3/D.N.Angel OP Single/Shunichi Miyamoto - Byakuya ~True Light~.mp3"},
+ {"title": "Information High", "artist": "Sharon Apple", "album": "MACROSS PLUS ORIGINAL SOUNDTRACK II", "year": 1995, "dur": 212, "path": "/Music/BT/[951209] MACROSS PLUS ORIGINAL SOUNDTRACK II (FLAC)/01 Information High.flac"},
+ {"title": "アシタカせっ記", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 295, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/01 - アシタカせっ記.flac"},
+ {"title": "Variation 25 a 2 Clav.", "artist": "Glenn Gould", "album": "Bach: Goldberg Variations", "year": 1981, "dur": 214, "path": "/Music/CD/Glenn Gould/Bach_ Goldberg Variations/02 - Variation 25 a 2 Clav.flac"},
+ {"title": "しあわせカーニバル", "artist": "工藤夕貴", "album": "世界名作劇場 主題歌・挿入歌大全集 II", "year": 2000, "dur": 228, "path": "/Music/CD/Various Artists/世界名作劇場 主題歌・挿入歌大全集 II/01 - しあわせカーニバル.flac"},
+ {"title": "三丁目のブルース", "artist": "四月一日みのる", "album": "ほたる坂三丁目 音楽集", "year": 1991, "dur": 275, "path": "/Music/BT/[911212] ほたる坂三丁目 音楽集 (FLAC)/02 三丁目のブルース.flac", "made_up": true},
+ {"title": "夕暮れの風", "artist": "久石譲", "album": "となりのトトロ サウンドトラック集", "year": 1988, "dur": 293, "path": "/Music/CD/久石譲/となりのトトロ サウンドトラック集/04 - 夕暮れの風.flac"},
+ {"title": "夢の世界へ", "artist": "白鳥英美子", "album": "楽しいムーミン一家 オリジナル・サウンドトラック", "year": 1990, "dur": 316, "path": "/Music/CD/白鳥英美子/楽しいムーミン一家 オリジナル・サウンドトラック/01 - 夢の世界へ.flac"},
+ {"title": "agony", "artist": "KOTOKO", "album": "Re-sublimity", "year": 2004, "dur": 286, "path": "/Music/CD/KOTOKO/Re-sublimity/01 - agony.flac"},
+ {"title": "Mad Machine", "artist": "Kinuko Ohmori", "album": "Bubblegum Crisis Complete Vocal Collection Vol. 1", "year": 1996, "dur": 316, "path": "/Music/BT/Kinuko Ohmori - Bubblegum Crisis Complete Vocal Collection Vol. 1 [1996]/02. Mad Machine.flac"},
+ {"title": "燃えろヴェガリオン", "artist": "久慈たけし、こまどり少年合唱団", "album": "ロボットアニメ主題歌メモリアル", "year": 1994, "dur": 215, "path": "/Music/CD/Various Artists/ロボットアニメ主題歌メモリアル/01 - 燃えろヴェガリオン.flac", "made_up": true},
+ {"title": "Torokeru Millefeuille", "artist": "MELTY KISS", "album": "Magical Recipe OP Single", "year": 2001, "dur": 285, "path": "/Music/舊硬碟/anime mp3/Magical Recipe OP Single/MELTY KISS - Torokeru Millefeuille.mp3", "made_up": true},
+ {"title": "やさしさに包まれたなら", "artist": "松任谷由実", "album": "日本の恋と、ユーミンと。", "year": 2012, "dur": 265, "path": "/Music/iTunes/松任谷由実/日本の恋と、ユーミンと。/01 やさしさに包まれたなら.m4a"},
+ {"title": "とんがり帽子のメモル", "artist": "山野さと子", "album": "東映アニメ主題歌コレクション 3", "year": 1996, "dur": 318, "path": "/Music/CD/Various Artists/東映アニメ主題歌コレクション 3/01 - とんがり帽子のメモル.flac"},
+ {"title": "gravity", "artist": "坂本真綾", "album": "WOLF'S RAIN O.S.T.", "year": 2003, "dur": 253, "path": "/Music/CD/坂本真綾/WOLF'S RAIN O.S.T/02 - gravity.flac"},
+ {"title": "Yucca", "artist": "Sakamoto Maaya", "album": "DIVE", "year": 1998, "dur": 296, "path": "/Music/舊硬碟/anime mp3/DIVE/Sakamoto Maaya - Yucca.mp3"},
+ {"title": "スパチャありがとう!", "artist": "薬師寺ハル", "album": "迷宮配信者リオ 劇伴集", "year": 2023, "dur": 242, "path": "/Music/iTunes/薬師寺ハル/迷宮配信者リオ 劇伴集/02 スパチャありがとう!.m4a", "made_up": true},
+ {"title": "STARDUST BOYS", "artist": "影山ヒロノブ", "album": "影山ヒロノブ BEST ALBUM 3 〜誰がカバーやねんアニソンショー〜", "year": 2008, "dur": 254, "path": "/Music/CD/影山ヒロノブ/影山ヒロノブ BEST ALBUM 3 〜誰がカバーやねんアニソンショー〜/01 - STARDUST BOYS.flac"},
+ {"title": "黄泉の世界", "artist": "久石譲", "album": "もののけ姫 サウンドトラック", "year": 1997, "dur": 281, "path": "/Music/CD/久石譲/もののけ姫 サウンドトラック/10 - 黄泉の世界.flac"},
+ {"title": "Hoshi wo Tadoreba", "artist": "Yuiko Ohara", "album": "Hoshi wo Tadoreba", "year": 2017, "dur": 313, "path": "/Music/iTunes/Yuiko Ohara/Hoshi wo Tadoreba/01 Hoshi wo Tadoreba.m4a"},
+ {"title": "Adesso e Fortuna ~Honoo to Eien~", "artist": "Katou Izumi", "album": "Record of Lodoss War OST 1", "year": 1990, "dur": 265, "path": "/Music/BT/[900327] Record of Lodoss War OST 1 (320K)/01 Adesso e Fortuna ~Honoo to Eien~.mp3"},
+ {"title": "Yami no Kodou", "artist": "Kadokura Jin", "album": "Makyou Densetsu Zalga OST", "year": 1996, "dur": 301, "path": "/Music/舊硬碟/anime mp3/Makyou Densetsu Zalga OST/Kadokura Jin - Yami no Kodou.mp3", "made_up": true},
+ {"title": "HANABI", "artist": "Mr.Children", "album": "日本流行 精選", "year": 0, "dur": 276, "path": "/Music/收到的舊檔/Mr.Children - HANABI.mp3"},
+ {"title": "勇気りんりん", "artist": "ドリーミング", "album": "それいけ!アンパンマン ベストヒット'10", "year": 2010, "dur": 216, "path": "/Music/iTunes/ドリーミング/それいけ!アンパンマン ベストヒット'10/02 勇気りんりん.m4a"},
+ {"title": "うしろゆびさされ組", "artist": "うしろゆびさされ組", "album": "うしろゆびさされ組 シングルコレクション", "year": 2002, "dur": 259, "path": "/Music/CD/うしろゆびさされ組/うしろゆびさされ組 シングルコレクション/01 - うしろゆびさされ組.flac"},
+ {"title": "夢の跡", "artist": "Key Sounds Label", "album": "Kanon Original Sound Track", "year": 2002, "dur": 273, "path": "/Music/BT/[020327] Kanon Original Sound Track (320K)/09 夢の跡.mp3"},
+ {"title": "ODDTAXI", "artist": "スカートとPUNPEE", "album": "ODDTAXI", "year": 2021, "dur": 211, "path": "/Music/iTunes/スカートとPUNPEE/ODDTAXI/01 ODDTAXI.m4a"},
+ {"title": "ヒルノツキ", "artist": "新居昭乃", "album": "OUTLAW STAR SOUND TRACK 1", "year": 1998, "dur": 297, "path": "/Music/CD/新居昭乃/OUTLAW STAR SOUND TRACK 1/01 - ヒルノツキ.flac"},
+ {"title": "Don't Know Why", "artist": "Norah Jones", "album": "Come Away with Me", "year": 2002, "dur": 314, "path": "/Music/CD/Norah Jones/Come Away with Me/01 - Don't Know Why.flac"},
+ {"title": "はたらく魔王さま! OP", "artist": "栗林みな実", "album": "", "year": 2013, "dur": 296, "path": "/Music/舊硬碟/anime mp3/はたらく魔王さま!/栗林みな実 - はたらく魔王さま! OP.mp3"}
+],
+"want": [
+ {"song": 101, "say": "have", "why": "exact"},
+ {"song": 201, "say": "have", "why": "exact"},
+ {"song": 202, "say": "lack", "why": "same_artist"},
+ {"song": 301, "say": "held", "why": "zh_title"},
+ {"song": 401, "say": "have", "why": "exact"},
+ {"song": 402, "say": "have", "why": "exact"},
+ {"song": 501, "say": "held", "why": "romaji"},
+ {"song": 502, "say": "lack", "why": "same_artist"},
+ {"song": 601, "say": "have", "why": "exact"},
+ {"song": 602, "say": "held", "why": "kanji_kana"},
+ {"song": 701, "say": "have", "why": "punct"},
+ {"song": 801, "say": "have", "why": "width"},
+ {"song": 802, "say": "held", "why": "romaji_wapuro"},
+ {"song": 803, "say": "lack", "why": "same_artist"},
+ {"song": 901, "say": "held", "why": "romaji"},
+ {"song": 902, "say": "have", "why": "width"},
+ {"song": 1001, "say": "held", "why": "english"},
+ {"song": 1101, "say": "have", "why": "width"},
+ {"song": 1201, "say": "lack", "why": "ost"},
+ {"song": 1301, "say": "held", "why": "typo"},
+ {"song": 1401, "say": "have", "why": "exact"},
+ {"song": 1501, "say": "held", "why": "zh_title"},
+ {"song": 1502, "say": "maybe", "why": "same_name"},
+ {"song": 1601, "say": "held", "why": "romaji"},
+ {"song": 1602, "say": "held", "why": "kanji_kana"},
+ {"song": 1701, "say": "lack", "why": "none"},
+ {"song": 1801, "say": "have", "why": "exact"},
+ {"song": 1802, "say": "have", "why": "exact"},
+ {"song": 1803, "say": "held", "why": "trad_han"},
+ {"song": 1804, "say": "have", "why": "punct"},
+ {"song": 1901, "say": "lack", "why": "ost"},
+ {"song": 2001, "say": "held", "why": "translit"},
+ {"song": 2101, "say": "have", "why": "punct"},
+ {"song": 2102, "say": "held", "why": "kanji_kana"},
+ {"song": 2201, "say": "held", "why": "translit"},
+ {"song": 2301, "say": "held", "why": "romaji"},
+ {"song": 2302, "say": "lack", "why": "same_artist"},
+ {"song": 2401, "say": "held", "why": "romaji"},
+ {"song": 2501, "say": "have", "why": "exact"},
+ {"song": 2502, "say": "have", "why": "exact"},
+ {"song": 2503, "say": "held", "why": "kanji_kana"},
+ {"song": 2601, "say": "held", "why": "kanji_kana"},
+ {"song": 2602, "say": "held", "why": "trad_han"},
+ {"song": 2603, "say": "have", "why": "exact"},
+ {"song": 2604, "say": "lack", "why": "same_artist"},
+ {"song": 2701, "say": "lack", "why": "same_artist"},
+ {"song": 2801, "say": "have", "why": "exact"},
+ {"song": 2901, "say": "held", "why": "romaji"},
+ {"song": 3001, "say": "have", "why": "exact"},
+ {"song": 3002, "say": "have", "why": "exact"},
+ {"song": 3101, "say": "held", "why": "romaji"},
+ {"song": 3102, "say": "held", "why": "romaji_split"},
+ {"song": 3201, "say": "have", "why": "punct"},
+ {"song": 3301, "say": "held", "why": "romaji"},
+ {"song": 3401, "say": "have", "why": "exact"},
+ {"song": 3402, "say": "held", "why": "english"},
+ {"song": 3501, "say": "lack", "why": "same_artist"},
+ {"song": 3601, "say": "held", "why": "prefix"},
+ {"song": 3701, "say": "have", "why": "punct"},
+ {"song": 3801, "say": "held", "why": "romaji"},
+ {"song": 3802, "say": "maybe", "why": "same_name"},
+ {"song": 3901, "say": "have", "why": "case"},
+ {"song": 3902, "say": "have", "why": "exact"},
+ {"song": 3903, "say": "have", "why": "punct"},
+ {"song": 4001, "say": "held", "why": "artist_romaji"},
+ {"song": 4002, "say": "held", "why": "artist_romaji"},
+ {"song": 4101, "say": "have", "why": "exact"},
+ {"song": 4201, "say": "held", "why": "romaji_split"},
+ {"song": 4202, "say": "lack", "why": "ost"},
+ {"song": 4301, "say": "held", "why": "subtitle_drop"},
+ {"song": 4401, "say": "held", "why": "romaji"},
+ {"song": 4402, "say": "held", "why": "romaji"},
+ {"song": 4501, "say": "have", "why": "punct"},
+ {"song": 4601, "say": "lack", "why": "none"},
+ {"song": 4701, "say": "maybe", "why": "same_name"},
+ {"song": 4801, "say": "have", "why": "feat"},
+ {"song": 4802, "say": "lack", "why": "same_artist"},
+ {"song": 4901, "say": "held", "why": "romaji"},
+ {"song": 5001, "say": "maybe", "why": "cover"},
+ {"song": 5101, "say": "have", "why": "exact"},
+ {"song": 5201, "say": "have", "why": "exact"},
+ {"song": 5301, "say": "have", "why": "exact"},
+ {"song": 5401, "say": "lack", "why": "ost"},
+ {"song": 5501, "say": "have", "why": "case"},
+ {"song": 5502, "say": "have", "why": "reading_note"},
+ {"song": 5601, "say": "maybe", "why": "same_name"},
+ {"song": 5701, "say": "held", "why": "romaji"},
+ {"song": 5801, "say": "have", "why": "punct"},
+ {"song": 5901, "say": "lack", "why": "none"},
+ {"song": 6001, "say": "have", "why": "exact"},
+ {"song": 6002, "say": "lack", "why": "same_artist"},
+ {"song": 6101, "say": "held", "why": "romaji"},
+ {"song": 6201, "say": "lack", "why": "none"},
+ {"song": 6301, "say": "have", "why": "exact"},
+ {"song": 6401, "say": "held", "why": "romaji"},
+ {"song": 6501, "say": "have", "why": "punct"},
+ {"song": 6601, "say": "have", "why": "width"},
+ {"song": 6602, "say": "lack", "why": "same_artist"},
+ {"song": 6701, "say": "held", "why": "mojibake"},
+ {"song": 6801, "say": "have", "why": "exact"},
+ {"song": 6901, "say": "held", "why": "mojibake"},
+ {"song": 6902, "say": "have", "why": "case"},
+ {"song": 7001, "say": "held", "why": "romaji"},
+ {"song": 7002, "say": "have", "why": "feat"},
+ {"song": 7101, "say": "have", "why": "exact"},
+ {"song": 7102, "say": "have", "why": "exact"},
+ {"song": 7201, "say": "have", "why": "exact"},
+ {"song": 7202, "say": "held", "why": "kanji_kana"},
+ {"song": 7301, "say": "held", "why": "kanji_kana"},
+ {"song": 7401, "say": "have", "why": "case"},
+ {"song": 7402, "say": "have", "why": "exact"},
+ {"song": 7403, "say": "lack", "why": "ost"},
+ {"song": 7501, "say": "have", "why": "exact"},
+ {"song": 7601, "say": "held", "why": "romaji"},
+ {"song": 7602, "say": "lack", "why": "same_work"},
+ {"song": 7701, "say": "held", "why": "romaji"},
+ {"song": 7801, "say": "lack", "why": "none"},
+ {"song": 7901, "say": "held", "why": "romaji"},
+ {"song": 8001, "say": "lack", "why": "ost"},
+ {"song": 8101, "say": "have", "why": "exact"},
+ {"song": 8201, "say": "held", "why": "romaji"},
+ {"song": 8202, "say": "have", "why": "exact"},
+ {"song": 8301, "say": "held", "why": "romaji"},
+ {"song": 8401, "say": "have", "why": "exact"},
+ {"song": 8501, "say": "have", "why": "case"},
+ {"song": 8502, "say": "held", "why": "romaji"},
+ {"song": 8601, "say": "have", "why": "case"},
+ {"song": 8701, "say": "lack", "why": "same_artist"},
+ {"song": 8801, "say": "maybe", "why": "same_name"},
+ {"song": 8802, "say": "lack", "why": "none"},
+ {"song": 8901, "say": "held", "why": "romaji_split"},
+ {"song": 9001, "say": "held", "why": "romaji"},
+ {"song": 9101, "say": "lack", "why": "same_artist"},
+ {"song": 9201, "say": "lack", "why": "same_artist"},
+ {"song": 9301, "say": "held", "why": "artist_romaji"},
+ {"song": 9302, "say": "lack", "why": "same_artist"},
+ {"song": 9401, "say": "lack", "why": "same_artist"},
+ {"song": 9402, "say": "lack", "why": "same_artist"},
+ {"song": 9501, "say": "lack", "why": "none"},
+ {"song": 9502, "say": "lack", "why": "none"},
+ {"song": 9601, "say": "held", "why": "usage_only"},
+ {"song": 9602, "say": "have", "why": "cv"},
+ {"song": 9701, "say": "have", "why": "case"},
+ {"song": 9702, "say": "lack", "why": "same_artist"},
+ {"song": 9801, "say": "held", "why": "kanji_kana"},
+ {"song": 9802, "say": "maybe", "why": "same_name"},
+ {"song": 9901, "say": "lack", "why": "none"},
+ {"song": 9902, "say": "have", "why": "case"},
+ {"song": 10001, "say": "have", "why": "exact"},
+ {"song": 10002, "say": "lack", "why": "none"},
+ {"song": 10101, "say": "held", "why": "romaji"},
+ {"song": 10201, "say": "have", "why": "case"},
+ {"song": 10202, "say": "lack", "why": "same_artist"},
+ {"song": 10301, "say": "held", "why": "romaji"},
+ {"song": 10401, "say": "held", "why": "romaji"},
+ {"song": 10501, "say": "have", "why": "accent"},
+ {"song": 10601, "say": "held", "why": "stem"},
+ {"song": 10602, "say": "lack", "why": "none"},
+ {"song": 10701, "say": "held", "why": "romaji"},
+ {"song": 10801, "say": "lack", "why": "none"},
+ {"song": 10901, "say": "have", "why": "feat"},
+ {"song": 11001, "say": "held", "why": "trad_han"},
+ {"song": 11002, "say": "lack", "why": "ost"},
+ {"song": 11101, "say": "held", "why": "stem"},
+ {"song": 11201, "say": "held", "why": "romaji"},
+ {"song": 11301, "say": "maybe", "why": "same_name"},
+ {"song": 11302, "say": "lack", "why": "none"},
+ {"song": 11303, "say": "have", "why": "exact"},
+ {"song": 11401, "say": "have", "why": "feat"},
+ {"song": 11501, "say": "have", "why": "tvsize"},
+ {"song": 11502, "say": "held", "why": "romaji"},
+ {"song": 11601, "say": "held", "why": "kanji_kana"},
+ {"song": 11701, "say": "held", "why": "romaji"},
+ {"song": 11702, "say": "lack", "why": "none"},
+ {"song": 11801, "say": "have", "why": "cv"},
+ {"song": 11802, "say": "have", "why": "cv"},
+ {"song": 11901, "say": "held", "why": "usage_only"},
+ {"song": 11902, "say": "have", "why": "exact"},
+ {"song": 11903, "say": "lack", "why": "same_artist"},
+ {"song": 12001, "say": "have", "why": "exact"},
+ {"song": 12101, "say": "have", "why": "exact"},
+ {"song": 12102, "say": "held", "why": "romaji"},
+ {"song": 12201, "say": "have", "why": "exact"},
+ {"song": 12202, "say": "maybe", "why": "offvocal"},
+ {"song": 12301, "say": "held", "why": "alt_version"},
+ {"song": 12302, "say": "have", "why": "punct"},
+ {"song": 12401, "say": "lack", "why": "none"},
+ {"song": 12501, "say": "have", "why": "exact"},
+ {"song": 12502, "say": "lack", "why": "same_artist"},
+ {"song": 12601, "say": "held", "why": "romaji_en"},
+ {"song": 12701, "say": "held", "why": "romaji_split"},
+ {"song": 12702, "say": "have", "why": "cv"},
+ {"song": 12703, "say": "lack", "why": "same_work"},
+ {"song": 12801, "say": "held", "why": "romaji"},
+ {"song": 12901, "say": "held", "why": "romaji"},
+ {"song": 13001, "say": "have", "why": "exact"},
+ {"song": 13101, "say": "lack", "why": "none"},
+ {"song": 13102, "say": "lack", "why": "none"},
+ {"song": 13201, "say": "have", "why": "punct"},
+ {"song": 13301, "say": "have", "why": "exact"},
+ {"song": 13401, "say": "maybe", "why": "same_name"},
+ {"song": 13402, "say": "lack", "why": "same_artist"},
+ {"song": 13501, "say": "held", "why": "romaji"},
+ {"song": 13502, "say": "lack", "why": "same_artist"},
+ {"song": 13601, "say": "have", "why": "exact"},
+ {"song": 13701, "say": "have", "why": "exact"},
+ {"song": 13702, "say": "have", "why": "cv"},
+ {"song": 13801, "say": "lack", "why": "same_artist"},
+ {"song": 13802, "say": "held", "why": "translit"},
+ {"song": 13901, "say": "lack", "why": "same_artist"},
+ {"song": 14001, "say": "have", "why": "cv"},
+ {"song": 14101, "say": "held", "why": "english"},
+ {"song": 14201, "say": "held", "why": "english"},
+ {"song": 14202, "say": "have", "why": "exact"},
+ {"song": 14301, "say": "have", "why": "cv"},
+ {"song": 14302, "say": "maybe", "why": "cover"},
+ {"song": 14401, "say": "held", "why": "translit"},
+ {"song": 14402, "say": "held", "why": "english"},
+ {"song": 14501, "say": "have", "why": "exact"},
+ {"song": 14601, "say": "have", "why": "cv"},
+ {"song": 14602, "say": "have", "why": "cv"},
+ {"song": 14701, "say": "maybe", "why": "same_name"},
+ {"song": 14702, "say": "lack", "why": "same_artist"},
+ {"song": 14801, "say": "lack", "why": "none"},
+ {"song": 14901, "say": "held", "why": "romaji"},
+ {"song": 14902, "say": "held", "why": "english"},
+ {"song": 15001, "say": "have", "why": "exact"},
+ {"song": 15101, "say": "lack", "why": "same_artist"},
+ {"song": 15201, "say": "have", "why": "exact"},
+ {"song": 15301, "say": "held", "why": "english"},
+ {"song": 15401, "say": "have", "why": "exact"},
+ {"song": 15501, "say": "have", "why": "exact"},
+ {"song": 15502, "say": "held", "why": "romaji"},
+ {"song": 15601, "say": "held", "why": "kanji_kana"},
+ {"song": 15602, "say": "lack", "why": "same_work"},
+ {"song": 15701, "say": "held", "why": "romaji"},
+ {"song": 15702, "say": "held", "why": "romaji_kunrei"},
+ {"song": 15703, "say": "lack", "why": "same_artist"},
+ {"song": 15801, "say": "lack", "why": "same_artist"},
+ {"song": 15802, "say": "have", "why": "exact"},
+ {"song": 15901, "say": "held", "why": "romaji"},
+ {"song": 15902, "say": "held", "why": "usage_only"},
+ {"song": 16001, "say": "held", "why": "typo"},
+ {"song": 16002, "say": "held", "why": "romaji"},
+ {"song": 16003, "say": "lack", "why": "ost"},
+ {"song": 16101, "say": "have", "why": "tvsize"},
+ {"song": 16102, "say": "have", "why": "cv"},
+ {"song": 16103, "say": "lack", "why": "same_artist"},
+ {"song": 16201, "say": "held", "why": "romaji"},
+ {"song": 16202, "say": "held", "why": "zh_title"},
+ {"song": 16301, "say": "held", "why": "medley"},
+ {"song": 16302, "say": "held", "why": "medley"},
+ {"song": 16303, "say": "lack", "why": "none"},
+ {"song": 16401, "say": "have", "why": "cv"},
+ {"song": 16402, "say": "have", "why": "cv"},
+ {"song": 16403, "say": "lack", "why": "same_work"},
+ {"song": 16501, "say": "held", "why": "translit"},
+ {"song": 16502, "say": "held", "why": "english"},
+ {"song": 16601, "say": "held", "why": "romaji"},
+ {"song": 16602, "say": "lack", "why": "same_artist"}
+]
+}

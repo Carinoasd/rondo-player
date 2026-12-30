@@ -1,0 +1,149 @@
+# Rondo 的 Mac 版（只有 Apple 晶片）。先放在這裡不會執行；2027-01-01 之後改名放進
+# .github/workflows/mac-build.yml。手動觸發要等這個檔案在預設分支上才會出現按鈕。
+#
+# 估計（沒有在 Mac 上量過）：測試與 clippy 12～20 分鐘、正式版編譯 6～10 分鐘、打包與試開 3 分鐘。
+# Mac 的 runner 每分鐘 0.062 美元（GitHub 2026-12 的價目表，是 Linux 的十倍）：
+# 第一次約 20～35 分鐘、1.2～2.2 美元；有快取之後約 15 分鐘、0.9 美元；不勾測試約 10 分鐘、0.6 美元。從每月的額度扣。
+name: Mac 版
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 在 Mac 上也跑一次測試與 clippy（多約 15 分鐘）
+        type: boolean
+        default: false
+
+concurrency:
+  group: mac-build
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # 和 app/tauri.macos.conf.json 的 minimumSystemVersion 一樣，快取才能共用
+  MACOSX_DEPLOYMENT_TARGET: '15.0'
+
+jobs:
+  build:
+    runs-on: macos-15 # Apple 晶片；內附的 mpv 要 15 以上
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          cache-on-failure: true
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: app/vendor/download
+          key: mpv-mac-0.42.0
+      - name: 準備 mpv
+        run: |
+          set -euo pipefail
+          ./app/get-mpv-mac.sh
+          af=$(app/vendor/mac/mpv/mpv --no-config --af=help)
+          for f in afir amovie crossfeed alimiter aformat pan loudnorm; do
+            grep -qw "$f" <<< "$af" || { echo "::error::mpv 沒有 $f"; exit 1; }
+          done
+          grep -qw sofalizer <<< "$af" || echo '::warning::這個 mpv 沒有 sofalizer，不能加入 SOFA 檔'
+          oac=$(app/vendor/mac/mpv/mpv --no-config --oac=help)
+          for c in libmp3lame flac pcm_s24le; do grep -qw "$c" <<< "$oac" || { echo "::error::mpv 沒有 $c"; exit 1; }; done
+          need=$(otool -l app/vendor/mac/mpv/mpv | awk '$1 == "minos" { print $2 }')
+          echo "::notice::內附的 mpv 要 macOS $need 以上"
+
+      - name: 測試（含真 mpv 無聲播放）
+        if: inputs.test
+        env:
+          RONDO_REQUIRE: 1 # 少了工具就是失敗，不能悄悄略過
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: |
+          set -euo pipefail
+          # 只用來做測試的歌，不會包進去；一般的 ffmpeg 沒有 libvorbis
+          brew install ffmpeg-full
+          export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"
+          ffmpeg -hide_banner -encoders | grep libvorbis || { echo '::error::ffmpeg 沒有 libvorbis'; exit 1; }
+          # 測試要用到的另外兩個本機位址，Mac 平常只有 127.0.0.1
+          sudo ifconfig lo0 alias 127.0.0.2 up
+          sudo ifconfig lo0 alias 127.9.9.9 up
+          ulimit -n 8192
+          export RONDO_MPV="$PWD/app/vendor/mac/mpv/mpv"
+          cargo test --locked --no-fail-fast -p rondo-core
+      - name: clippy（含視窗外殼，Linux 上檢查不到）
+        if: ${{ !cancelled() && inputs.test }}
+        run: |
+          rustup component add clippy
+          cargo clippy --locked -p rondo-core -p rondo --all-targets -- -D warnings
+
+      - name: 授權條文
+        run: |
+          python3 app/get-licenses.py app/vendor/mac/licenses aarch64-apple-darwin
+          cp -R app/licenses/opencc app/vendor/mac/licenses/
+      # 簽章由裡往外：get-mpv-mac.sh 已經簽好程式庫與 mpv，Tauri 再簽主程式與整個 .app。
+      # 是「-」這種只證明沒壞掉的簽章，沒有 Apple 帳號
+      - name: 編譯與打包
+        working-directory: app
+        run: |
+          set -euo pipefail
+          echo '{}' > "$RUNNER_TEMP/update.json" # 第一版沒有自動更新
+          export RONDO_UPDATE_CONFIG="$RUNNER_TEMP/update.json"
+          npx --yes @tauri-apps/cli@2.13.1 build
+      - name: 檢查簽章與內容
+        run: |
+          set -euo pipefail
+          app=target/release/bundle/macos/Rondo.app
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv "$app" 2>&1 | grep 'Signature=adhoc'
+          [ "$(lipo -archs "$app/Contents/MacOS/rondo")" = arm64 ]
+          # 沒有 UUID 的程式，系統記不住「區域網路」的允許
+          dwarfdump --uuid "$app/Contents/MacOS/rondo" | grep UUID
+          plutil -lint "$app/Contents/Info.plist"
+          for k in NSLocalNetworkUsageDescription NSNetworkVolumesUsageDescription NSAppTransportSecurity; do
+            plutil -extract "$k" xml1 -o /dev/null "$app/Contents/Info.plist"
+          done
+          test -s "$app/Contents/Resources/licenses/mpv/GPL-3.0.txt"
+          test -s "$app/Contents/Resources/licenses/THIRD-PARTY.txt"
+          du -sh "$app"
+
+      - name: 解開 dmg 開開看
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/dmg" "$RUNNER_TEMP/try"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" target/release/bundle/dmg/*.dmg
+          ditto "$RUNNER_TEMP/dmg/Rondo.app" "$RUNNER_TEMP/try/Rondo.app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict "$RUNNER_TEMP/try/Rondo.app"
+          exe="$RUNNER_TEMP/try/Rondo.app/Contents/MacOS/rondo"
+          data="$RUNNER_TEMP/資料"
+          # 只留系統的 PATH，確定用的是 .app 裡面的 mpv
+          export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+          "$exe" --data "$data" --no-window --null-audio --offline --port 8791 &
+          pid=$!
+          trap 'kill -9 $pid 2>/dev/null || true; cat "$data/rondo.log" || true' EXIT
+          code=
+          for i in $(seq 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8791/ || true)
+            [ "$code" = 200 ] && break
+            kill -0 $pid
+            sleep 0.5
+          done
+          [ "$code" = 200 ]
+          for i in $(seq 20); do pgrep -f 'Rondo.app/Contents/MacOS/mpv/mpv' && break; sleep 0.5; done
+          pgrep -f 'Rondo.app/Contents/MacOS/mpv/mpv'
+          "$exe" --data "$data" --quit
+          for i in $(seq 40); do kill -0 $pid 2>/dev/null || break; sleep 0.5; done
+          if kill -0 $pid 2>/dev/null; then echo '::error::20 秒內沒有結束'; exit 1; fi
+          wait $pid
+          sleep 1
+          if pgrep -f 'Rondo.app/Contents/MacOS/mpv/mpv'; then echo '::error::mpv 沒有跟著結束'; exit 1; fi
+
+      # 下載下來是 zip，裡面是 dmg
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Rondo-Mac
+          path: target/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

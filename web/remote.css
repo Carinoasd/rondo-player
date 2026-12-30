@@ -1,0 +1,35 @@
+/* 手機遙控：搜尋在上，播放列與分頁在下，拇指構得到。可以按的地方至少 44 px。 */
+.remote { --side: 16px; --head: 74px; --foot: 250px; --tabs: calc(58px + env(safe-area-inset-bottom)); }
+.remote, .remote body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+.remote #main { padding: calc(74px + env(safe-area-inset-top)) var(--side) calc(var(--tabs) + 184px); }
+.remote #top { display: flex; gap: 8px; height: auto; padding: calc(10px + env(safe-area-inset-top)) 12px 0; }
+.remote .tail { display: contents; } .remote .find { background: var(--panel); height: 46px; flex: 1; } .remote #top .set { width: 46px; height: 46px; flex: none; border-radius: 99px; background: var(--panel); color: var(--soft); display: grid; place-items: center; } .remote .find #search { flex: 1; width: auto !important; padding: 0 0 0 10px; font-size: 16px; min-height: 44px; }
+.remote #nav { position: fixed; inset: auto 0 0; z-index: 5; height: var(--tabs); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 2px; border-radius: 0; background: #0d0e11; backdrop-filter: none; overflow: visible; }
+.remote .chip { min-height: 44px; } .remote .virtual > .rows { -webkit-user-select: none; user-select: none; }
+.remote #nav .extra, .remote .brief { display: none; }
+.remote #nav a { flex: 1; display: grid; place-items: center; padding: 0; min-height: 44px; }
+.remote #bar { bottom: calc(var(--tabs) + 8px); width: calc(100% - 16px); height: 148px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 56px auto; align-content: start; gap: 6px 10px; padding: 10px 12px 8px; background: #16171b; backdrop-filter: none; }
+.remote #bar .ctl { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; }
+.remote .ctl .btns { order: 1; justify-content: space-between; } .remote .ctl button { width: 46px; height: 46px; } .remote .ctl .pp { width: 50px; height: 50px; margin: -2px 0; }
+.remote .seek { grid-area: auto; gap: 10px; height: 24px; padding: 0; } .remote .track { --knob: 28px; height: 34px; margin: -5px 0; } .remote .track input { inset-block: -5px; height: 44px; }
+.remote .track:not(.has) input::-webkit-slider-runnable-track { height: 4px; } .remote .track:not(.has) input::-webkit-slider-thumb { height: 16px; margin-top: -6px; background: radial-gradient(circle, var(--text) 8px, transparent 8.5px); border-radius: 0; }
+.remote .track.has input::-webkit-slider-thumb { background-size: 2px 34px; }
+.remote .now .heart, .remote .right button { width: 44px; height: 44px; display: grid; place-items: center; } .remote .sig { display: none !important; } .remote .right { gap: 0; }
+.remote .loud { display: none; grid-column: 1 / -1; grid-template-columns: 20px 1fr; gap: 14px; align-items: center; color: var(--soft); height: 40px; } .remote .loud input { height: 40px; } .remote .loud input::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
+.remote body.playing #nav, .remote body.playing #top { display: none; }
+.remote body.playing #bar { bottom: calc(8px + env(safe-area-inset-bottom)); height: 192px; } .remote body.playing .loud { display: grid; }
+.remote #now .top { top: calc(10px + env(safe-area-inset-top)); left: 8px; right: 8px; } .remote #now .top button { width: 46px; height: 46px; } .remote #now .fs { display: none !important; }
+.remote #now .stage, .remote #now.silent .stage { padding: calc(64px + env(safe-area-inset-top)) 22px calc(214px + env(safe-area-inset-bottom)); }
+@media (max-height: 860px) { .remote #now .lead .staff { display: none; } }
+.remote #now .lead > .cover { max-height: calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 110px; } .remote #now .lead > .nocover { width: min(100%, calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
+.remote #queue { inset: calc(8px + env(safe-area-inset-top)) 8px calc(var(--tabs) + 164px); width: auto; } .remote body.playing #queue { bottom: calc(208px + env(safe-area-inset-bottom)); } .remote #queue header button { min-width: 44px; height: 44px; display: grid; place-items: center; }
+.remote .qi { min-height: 56px; } .remote .qi .x { opacity: 1; height: 44px; display: grid; place-items: center; } .remote .tuned { grid-template-columns: 20px minmax(0, 1fr) 44px; padding: 2px 2px 2px 14px; } .remote .tuned button { height: 44px; display: grid; place-items: center; }
+.remote .row, .remote .row.cov { grid-template-columns: 44px minmax(0, 1fr) 44px 44px; gap: 6px; } .remote .row .num { height: 48px; } .remote .row .more { display: grid; opacity: 1; height: 48px; } .remote .row .heart { height: 48px; } .remote .row .time, .remote .row .comp { display: none; }
+.remote .row:not(.cov) .num span { display: inline; } .remote .row .num svg, .remote .card .go { display: none; }
+.remote .tabs button, .remote .choose, .remote .tools input { min-height: 44px; } .remote .all, .remote .bio button { min-height: 44px; min-width: 44px; } .remote .cap { align-items: center; margin-top: 30px; } .remote .cap h2 { margin: 0; } .remote .cap + div { margin-top: 8px; } .remote .btn { min-height: 46px; } .remote .btn.dots { width: 46px; padding: 0; }
+.remote .tools input { font-size: 16px; }
+.remote #pop { max-height: 70dvh; } .remote #pop button { padding: 12px 16px; min-height: 46px; }
+.remote #far button { min-height: 44px; min-width: 44px; } .remote #far .x { display: grid; place-items: center; } .remote :is(#toast, #far) { bottom: calc(var(--tabs) + 166px); } .remote body.playing :is(#toast, #far) { bottom: calc(212px + env(safe-area-inset-bottom)); }
+.remote body.pair { display: grid; place-items: center; }
+.pair form { display: grid; justify-items: center; gap: 16px; width: min(300px, 86vw); } .pair img { width: 64px; } .pair h1 { font-size: 34px; margin-bottom: 14px; }
+.pair input { width: 100%; text-align: center; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; padding: 12px; } .pair .btn { width: 100%; } .pair p { margin: 0; min-height: 1.5em; color: var(--hot); }

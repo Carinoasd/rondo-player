@@ -1,0 +1,10 @@
+.venv/
+.data/
+data/
+__pycache__/
+.pytest_cache/
+target/
+app/gen/
+app/vendor/
+release/
+*.key

@@ -1,0 +1,754 @@
+# 電台與每日推薦要認得的歌名，由 radio.rs 的測試逐首檢查。憑印象列的真實歌名與常見寫法，加上少數自編的。
+# - 是正常的歌，+ 是伴奏，* 是廣播劇、語音、廣播節目；← 後面是同一張專輯裡的原曲。
+
+## 調整規則時用的
+- ラジオ
+- ドラマ
+- ボイス
+- Without You
+- Karaoke
+- Instant Crush
+- アンインストール
+- 無伴奏チェロ組曲
+- 無伴奏チェロ組曲 第3番 ハ長調 BWV1009: ブーレ
+- ボイスメモ
+- Radio Ga Ga
+- トランジスタ・ラジオ
+- ラジオのように
+- ラジオ体操の歌
+- ラジオ・ガ・ガ
+- 夜空のラジオ
+- 午前二時のラジオ
+- ラジオが鳴る部屋
+- 鉱石ラジオ
+- 青春ラジオ
+- ラジオ・ジャンク
+- ラジオ -Short ver.-
+- ラジオ [2019 Remaster]
+- ラジオ〜夜の声〜
+- ポップ・ミューヂック (ラジオ・エディット)
+- 星のうた (ラジオ・エディット・ヴァージョン)
+- 星のうた (ラジオver.)
+- 星のうた (ラジオサイズ)
+- Dig For The Glory (TBSラジオ『ニュース探求ラジオDig』オープニングテーマ)
+- 星のうた (ニッポン放送「星の庭ラジオ」エンディングテーマ)
+- 星のうた (Webラジオ「星の庭放送局」主題歌)
+- 星のうた (Radio Edit)
+- On My Radio
+- Radio Nowhere
+- ドラマチック
+- ドラマティックに恋して
+- ドラマティックス
+- 恋はドラマのように
+- 青春ドラマ
+- 恋愛ドラマみたいな恋がしたい
+- 月9ドラマ
+- ドラマは突然に
+- ドラマ -TV Size-
+- ドラマ (feat. 鏡音リン)
+- ドラマ 〜Piano Ver.〜
+- I LOVE... (TBS系火曜ドラマ「恋はつづくよどこまでも」主題歌)
+- 愛 (TBS系ドラマ「スマイル」第2話挿入歌)
+- Around the World (TBS系ドラマ「Around40」主題歌)
+- 恋 (TBS系 火曜ドラマ「逃げるは恥だが役に立つ」主題歌)
+- 花 [ドラマ『星の庭』イメージソング]
+- 花 〜ドラマ『星の庭』挿入歌〜
+- 花 (ドラマ「星の庭」より)
+- 花 (ドラマCD「星の庭」主題歌)
+- 花 (ドラマ・バージョン)
+- 花 (ドラマver.)
+- 花 (ドラマサイズ)
+- 花 (TVドラマ「星の庭」オープニング・テーマ)
+- 花 (ドラマ24「きのう何食べた?」エンディング)
+- 花 (TBS系ドラマ「星の庭」)
+- 花 (TVドラマ・サウンドトラックより)
+- ドラマ「星の庭」メインテーマ
+- NHK大河ドラマ「篤姫」メインテーマ
+- ミニドラマ「夏休みの宿題」エンディング
+- Drama Queen
+- ラブボイス
+- スイートボイス
+- ボイスを聴かせて
+- ボイスメモの君
+- ボイスチェンジャー
+- ファーストボイス
+- ボイス -Acoustic-
+- ボイス (Album Version)
+- 花 (ボイスver.)
+- Voice of the Heart
+- Without U
+- With/Without
+- Living Without You
+- Can't Live Without You
+- World Without End
+- Without Your Love
+- Without A Trace
+- Songs Without Words, Op. 30: No. 6 in F-Sharp Minor "Venetian Boat Song"
+- Nowhere (Without You)
+- I'd Die (Without You)
+- 冬 (Without You)
+- 冬 -without you-
+- 冬 (without a trace)
+- 冬 〜Without Your Love〜
+- Lost Without U
+- Living in a World Without Me
+- Girl (Without the Pearl Earring)
+- カラオケ
+- カラオケ戦士マイク
+- 一人カラオケ
+- 夜明けのカラオケ
+- みんなでカラオケ
+- カラオケ・レゲエ
+- Karaoke Night
+- Karaoke -Album Mix-
+- Sunday Karaoke
+- 花 (映画「カラオケ行こ!」挿入歌)
+- カラオケバトル
+- カラオケ (TV size)
+- INSTANT LOVE
+- Instant Love
+- インスタント・ラブ
+- インスタントカメラ
+- アンインストール -Piano Arrange-
+- 再インストール
+- Instability
+- Love Instinct
+- 本能 (Instinct)
+- 本能 -INSTINCT-
+- 本能 〜Instinct〜
+- 花 (Instant Mix)
+- Instrument
+- An Instrument of Peace
+- Instar
+- インスタ
+- インストラクター
+- インストゥルメント
+- 無伴奏ヴァイオリン・ソナタ 第1番 ト短調 BWV1001: アダージョ
+- 無伴奏フルートのためのパルティータ イ短調 BWV1013
+- 無伴奏混声合唱のための「風紋」
+- 大地讃頌 (無伴奏)
+- 無伴奏チェロのための組曲 (コダーイ)
+- 美しき水車小屋の娘 (ギター伴奏版)
+- 4つの最後の歌 (ピアノ伴奏による)
+- ヴォカリーズ 作品34-14
+- Violin Sonata No. 9 "Kreutzer": I. Adagio sostenuto
+- 弦楽四重奏曲 第14番 ニ短調「死と乙女」
+- Goldberg Variations, BWV 988: Aria
+- ピアノ協奏曲 第2番 ハ短調 作品18: 第1楽章
+- 沒有伴奏的歌
+- Vocal Trap
+- 花 (Vocal Ver.)
+- 花 (ヴォーカル入り)
+- 花 (Vocal: 初音ミク)
+- 花 (with Vocal)
+- 花 (Duet Vocal)
+- 花 (Vocal Remix)
+- 花 (ボーカル: 初音ミク)
+- 花 (ボーカルバージョン)
+- ボーカロイド
+- OFF
+- 花 (Take Off)
+- Turn Off the Light
+- オフ・ザ・ウォール
+- ノー・ボーカル・ノー・ライフ
+- 歌のない歌
+- 歌なしの夜
+- ガイド
+- マイナスの魔法使い
+- MR. LONELY
+- 花 (Mr. Moonlight)
+- Mr. Backtrack
+- 花 (2019 Remaster)
+- 花 [Live]
+- 花 (Alive)
+- 花 (BGM)
+- 花 (Short ver.)
+- Overture
+- メインテーマ
+- Hey! Say!
+- 花 (オケver.)
+- 花 (オーケストラ・バージョン)
++ 花 (Instrumental)
++ 花 [Instrumental]
++ 花 -Instrumental-
++ 花 ～Instrumental～
++ 花 〜Instrumental〜
++ 花 ~Instrumental~
++ 花 <Instrumental>
++ 花＜Instrumental＞
++ 花【Instrumental】
++ 花（Instrumental）
++ 花 (INSTRUMENTAL)
++ 花 (instrumental ver.)
++ 花 (Original Instrumental)
++ 花 (TV size Instrumental)
++ 花 (Instrumental Mix)
++ 花 - Instrumental Version
++ 花 Instrumental ver.
++ 花 (Inst)
++ 花 [Inst]
++ 花 [inst.]
++ 花 -inst-
++ 花 -Inst.-
++ 花 ~inst~
++ 花【inst】
++ 花 (inst ver.)
++ 花 (inst.ver)
++ 花 Inst ver.
++ 花inst.
++ 花(Inst)
++ 花 (Ｉｎｓｔ．)
++ 花 (インスト)
++ 花 [インスト]
++ 花 -インスト-
++ 花 (インスト版)
++ 花 (インスト・ヴァージョン)
++ 花 (インストゥルメンタル)
++ 花 (インストゥルメンタル・ヴァージョン)
++ 花 (インストルメンタル)
++ 花 (ｲﾝｽﾄ)
++ 花 (Off Vocal)
++ 花 (OFF VOCAL)
++ 花 (off vocal ver.)
++ 花 (off vocal version)
++ 花 (Off-Vocal)
++ 花 (OffVocal)
++ 花 -off vocal-
++ 花 -off vocal ver.-
++ 花 ～off vocal～
++ 花 ~off vocal ver.~
++ 花 [off vocal]
++ 花 <off vocal>
++ 花【off vocal】
++ 花（off vocal）
++ 花 off vocal ver.
++ 花 (オフボーカル)
++ 花 (オフ・ボーカル)
++ 花 (オフ ボーカル)
++ 花 (オフヴォーカル)
++ 花 (オフボーカルver.)
++ 花 (ｵﾌﾎﾞｰｶﾙ)
++ 花 -オフボーカル-
++ 花 (ボーカルオフ)
++ 花 (ボーカルレス)
++ 花 (ヴォーカルレス)
++ 花 (ボーカルなし)
++ 花 (ヴォーカル抜き)
++ 花 (歌無し)
++ 花 (vocalless)
++ 花 (Vocal-less ver.)
++ 花 (no vocals)
++ 花 (Non Vocal)
++ 花 (Non-Vocal Ver.)
++ 花 (without vocal)
++ 花 (Without Vocals)
++ 花 -without vocal-
++ 花 without vocal
++ 花 (w/o vocal)
++ 花 (w/o 中島愛)
++ 花 (without 天海春香)
++ 花 -without 春香-
++ 花 (Without Umi) ← 花
++ 花 (カラオケ)
++ 花 [カラオケ]
++ 花 <カラオケ>
++ 花【カラオケ】
++ 花（カラオケ）
++ 花 〔カラオケ〕
++ 花 〈カラオケ〉
++ 花《カラオケ》
++ 花 -カラオケ-
++ 花 ～カラオケ～
++ 花 カラオケ
++ 花 (ｶﾗｵｹ)
++ 花 (カラオケver.)
++ 花 (カラオケ・バージョン)
++ 花 (オリジナルカラオケ)
++ 花 (オリジナル・カラオケ)
++ 花 オリジナル・カラオケ
++ 花オリジナルカラオケ
++ 花 (メロ入りカラオケ)
++ 花 (2コーラス用カラオケ)
++ 花 (Karaoke)
++ 花 [Karaoke]
++ 花 -karaoke-
++ 花 (Original Karaoke)
++ 花 (karaoke ver.)
++ 花 karaoke
++ 花 karaoke ver.
++ 花 (伴奏)
++ 花 [伴奏]
++ 花（純音樂伴奏）
++ 花 (原版伴奏)
++ 花 (伴奏音樂)
++ 花 (卡拉OK)
++ 花 (Backing Track)
++ 花 (Backing Track Version)
++ 花 (Minus One)
++ 花 (minus-one)
++ 花 (マイナスワン)
++ 花 (Guide Melody)
++ 花 (ガイドメロ入り)
++ Love Story (Instrumental)
++ Love Story (Inst.)
++ Love Story (Karaoke Version)
++ Love Story - Karaoke Version
++ Love Story (Instrumental with Chorus)
++ アンインストール (off vocal)
++ Karaoke Queen (Karaoke Version)
++ 無伴奏 (カラオケ)
++ ドラマ (Instrumental)
++ ボイス (off vocal)
++ Without You (Karaoke)
++ 花 (off vocal) [2019 Remaster]
++ 花 (Short ver.) [Off Vocal]
++ 花 (feat. 甲) (Instrumental)
++ [Inst] 花
++ (カラオケ) 花
++ 花 [w/o vocal]
++ 花 (Off Vocal Mix)
++ 花 ("Off Vocal")
++ 花 (Off Vocal Version - Remastered)
+* ドラマ「はじまりの朝」
+* ドラマ『はじまりの朝』
+* ドラマ 第1話 はじまりの朝
+* ドラマ第1話「はじまりの朝」
+* ドラマ:はじまりの朝
+* ドラマ1「はじまりの朝」
+* ドラマ 前編
+* ドラマ (前編)
+* ドラマ ～はじまりの朝～
+* ドラマNo.1
+* ドラマ Vol.2
+* ドラマⅡ
+* ドラマCD
+* ドラマCD 第1話
+* ドラマ編
+* はじまりの朝 (ドラマパート)
+* はじまりの朝 (ミニドラマ)
+* はじまりの朝 -ドラマ-
+* はじまりの朝 [ドラマ]
+* はじまりの朝 ミニドラマ
+* (ドラマ) はじまりの朝
+* ミニドラマ
+* ミニドラマ1
+* ミニドラマ はじまりの朝
+* ﾄﾞﾗﾏ「はじまりの朝」
+* オリジナルミニドラマ「はじまりの朝」
+* 描き下ろしドラマ「はじまりの朝」
+* キャラクタードラマ「はじまりの朝」
+* ハロウィンドラマ「はじまりの朝」
+* 音声ドラマ「はじまりの朝」
+* サウンドドラマ「はじまりの朝」
+* スペシャルドラマ「はじまりの朝」
+* ドラマ「オープニング」
+* ドラマ「恋のテーマ」
+* ボイスドラマ
+* ボイスドラマ はじまりの朝
+* ボイスドラマ 第2話
+* はじまりの朝 (ボイスドラマ)
+* ヴォイスドラマ「はじまりの朝」
+* キャラクターボイス
+* キャラクターボイス集
+* システムボイス
+* 春香の目覚ましボイス
+* おはようボイス1
+* 着信ボイス「電話だよ」
+* 撮り下ろしボイス
+* バレンタインボイス
+* ボイス「おはよう」
+* ボイス 1
+* ボイス01
+* 【ボイス】電話だよ
+* 電話だよ (ボイス)
+* ボイスメッセージ 春香
+* 春香 ボイスメッセージ
+* ボイスCD
+* ボイストラック1
+* Webラジオ
+* Webラジオ「星の庭放送局」第1回
+* WEBラジオ 第1回
+* ウェブラジオ「星の庭放送局」
+* ﾗｼﾞｵ「星の庭放送局」第1回
+* ラジオ「星の庭放送局」
+* ラジオ 第1回
+* ラジオ #1
+* ラジオCD Vol.1
+* ラジオドラマ『星の庭』
+* 星の庭放送局 ラジオ第2回
+* 第3回 星の庭ラジオ
+* 星の庭放送局 (ラジオ)
+* ミニラジオ「星の庭放送局」
+* ラジオトーク
+* ラジオコーナー「お便り」
+- 人類補完計画 (Human Instrumentality Project)
+- Instrumentality
+- 花 (TBS系ドラマ)
+- 花 (NHK連続テレビ小説)
+- 花 (Techno Vocal Mix)
+- Boku no Vocaloid
+- Casino Vocal
+- Vocal Offering
+- 花 (With You)
+- 花 (ラジオから)
++ 花 (Instr.)
++ 花 (Instru)
++ 花 (Instrumetal)
++ 花 (Off Vo.)
++ 花 (w/o vo)
++ カラオケ「花」
++ 花 (フル・カラオケ)
++ 花カラオケver.
++ 花off vocal
++ 花 (カラオケ
+* はじまりの朝 (ドラマ1)
+* はじまりの朝 (ドラマ 前編)
+* はじまりの朝 (ボイス2)
+* はじまりの朝 (ラジオ第3回)
+- ｶｾﾞﾗｼﾞｵII
+- ｱｵｲﾗｼﾞｵ
+- 青いラジオ（remix）
+- 午後のラジオ（Live）
+- 花 (Instructions)
+- 花 (Instruction Manual)
+- アヴェ・マリア (オルガン伴奏)
+- 【初音ミク】ラジオ
+- (Live) ドラマ
+- 【GUMI】Karaoke Queen
+- [MV] ドラマツルギー
+- 【巡音ルカ】カラオケに行こう
+- <Bonus Track> ラジオのように
++ 【カラオケ】【初音ミク】花
++ <Bonus Track> 花 (カラオケ)
+* 【ドラマ】はじまりの朝
+* <Bonus Track> ミニドラマ「はじまりの朝」
++ 花カラオケ ← 花
++ 花伴奏 ← 花
++ Love Story Karaoke ← Love Story
++ Love Story (Without Umi) ← Love Story (TV size)
++ 大地讃頌 (ピアノ伴奏) ← 大地讃頌
+- 大地讃頌 (無伴奏) ← 大地讃頌
++ 花 (純音樂) ← 花
++ 花（纯音乐） ← 花
+- 花 (純音樂)
+- 純音樂之夜 ← 花
+- Without You ← Without You (Acoustic Ver.)
+- Karaoke Queen ← Karaoke Queen (TV size)
+- 夜のカラオケ ← 夜のカラオケ (Live)
+* バレンタインドラマ
+* 告白ボイス
+* 星の庭ラジオ
+
+- 卡拉OK
+- 午夜卡拉OK
+- インスト
+- 「カラオケ」
+- Timeless Vocal Mix
+- Non vo' già che vi suonino
++ 恋 (Instumental)
++ 恋 (Insturmental)
++ 恋 (オフボイス)
++ 恋 (ボイスオフ)
++ 恋「カラオケ」
++ 恋『カラオケ』
++ 小幸運 (卡拉OK)
++ カラオケ 恋 ← 恋
++ カラオケ: 恋 ← 恋
++ カラオケ - 恋 ← 恋
++ Karaoke - 恋 ← 恋
+
+## 只拿來驗的：寫在改程式之前，沒有照它調整
+- ラジオデイズ
+- ラジオ・スターの悲劇
+- ラジオ体操第一
+- ラジオ体操第二
+- 真夜中のラジオ
+- ラジオから流れる歌
+- 恋するラジオ
+- おやすみラジオ
+- ラジオガール
+- ラジオの前で
+- FMラジオ
+- 壊れかけのラジオ
+- ラジオネーム
+- ラジオ塔のある街
+- ラジオ (TV size)
+- ラジオ feat. 初音ミク
+- ラジオ・エチオピア
+- ワン・モア・タイム (ラジオ・エディット)
+- サンドストーム (ラジオ・エディット)
+- 愛のうた (ラジオ・ミックス)
+- ビリーヴ [ラジオ・ヴァージョン]
+- Startlight Melodies (TBSラジオ『ニュース探求ラジオDig』オープニングテーマ)
+- 夜明けのうた (文化放送ラジオドラマ「星の庭」主題歌)
+- Radio Ga Ga
+- Video Killed the Radio Star
+- Radio Happy
+- Radioactive
+- RADIO MAGIC
+- ドラマツルギー
+- ドラマチックマーケットライド
+- ドラマティック・レイン
+- ドラマのような恋がしたい
+- トレンディドラマ
+- メロドラマ
+- ドラマクイーン
+- 昼ドラマみたいに
+- ドラマの主人公
+- ドラマ (Album ver.)
+- Lemon (TBS金曜ドラマ『アンナチュラル』主題歌)
+- First Love (TBS系ドラマ「魔女の条件」主題歌)
+- さよならエレジー (ドラマ「トドメの接吻」主題歌)
+- 奏 (ドラマ・ヴァージョン)
+- 糸 [ドラマ「聖者の行進」挿入歌]
+- 未来へ ～ドラマ「星の庭」エンディングテーマ～
+- 風のゆくえ (NHK連続ドラマ「約束の街」より)
+- ドラマ「白い巨塔」のテーマ
+- 恋におちて-Fall in love- (TBSドラマ「金曜日の妻たちへIII」主題歌)
+- 愛のテーマ (連続テレビドラマ「星の庭」)
+- Drama
+- Melodrama
+- Dramatic
+- ボイスメモ
+- ボイスメモ No. 5
+- サイレント・ボイス
+- ハートボイス
+- エンジェルボイス
+- 天使のボイス
+- ボイスレコーダー
+- ウィスパーボイス
+- ボイス (TVアニメ「星の庭」EDテーマ)
+- 君のボイスを聴かせて
+- ボイストレーニング
+- Voice
+- VOICES
+- LET ME HEAR YOUR VOICE
+- Without You
+- Without Me
+- With Or Without You
+- How Am I Supposed to Live Without You
+- A World Without Love
+- Rebel Without a Pause
+- Nothing (Without You)
+- Lost (Without Your Love)
+- Can't Live (Without You)
+- (Can't Live) Without Your Love and Affection
+- Lieder ohne Worte (Songs Without Words), Op. 19b: No. 1 in E Major
+- A Day Without Rain
+- the sea is never without a wave
+- Life Without U
+- Without a Word
+- Without You (feat. Sandro Cavazza)
+- Without You -Acoustic Ver.-
+- Without You (Radio Edit)
+- 夜明け (Without Us)
+- Without The Beatles
+- Karaoke
+- Karaoke Queen
+- Karaoke Soul
+- Karaoke (feat. Lykke Li)
+- Karaoke Bar Romance
+- Midnight Karaoke
+- カラオケ行こ!
+- カラオケボックス
+- ひとりカラオケ
+- カラオケに行こう
+- 深夜のカラオケ
+- カラオケの女王
+- カラオケ☆ナイト
+- 紅 (映画『カラオケ行こ!』より)
+- カラオケ大会
+- アンインストール
+- アンインストール (TV size)
+- インストール
+- Instant Crush (feat. Julian Casablancas)
+- Instant Karma! (We All Shine On)
+- Instant Street
+- Animal Instinct
+- Survival (Instinct)
+- (Instinct)
+- Basic Instinct (Main Theme)
+- Killer Instinct
+- INSTINCT
+- Institutionalized
+- インスタントラブ
+- インストアライブの夜
+- INSTALL
+- Instead
+- Instruments of Destruction
+- Instigator
+- 恋 (Instagram ver.)
+- 無伴奏チェロ組曲 第1番 ト長調 BWV1007: 前奏曲
+- 無伴奏チェロ組曲 第6番 ニ長調 BWV1012: ガヴォット
+- 無伴奏ヴァイオリン・パルティータ 第2番 ニ短調 BWV1004: シャコンヌ
+- シャコンヌ (無伴奏ヴァイオリン・パルティータ第2番より)
+- チェロ・ソナタ 作品8 (無伴奏)
+- 無伴奏
+- 冬の旅 (オーケストラ伴奏版)
+- 魔王 (管弦楽伴奏)
+- Vocalise, Op. 34, No. 14
+- ヴォカリーズ
+- 交響曲 第9番 ニ短調 作品125 「合唱」: 第4楽章
+- Symphony No. 9 in D Minor, Op. 125 "Choral": IV. Finale. Presto
+- Concerto for Two Violins in D Minor, BWV 1043: II. Largo ma non tanto
+- 組曲「惑星」作品32: 木星 - 快楽をもたらす者
+- 展覧会の絵: プロムナード
+- Boléro
+- 四季 - 春 第1楽章
+- Vocal
+- 夜空 (Vocal Version)
+- 夜空 (ボーカル入り)
+- 夜空 (Female Vocal)
+- 夜空 (ヴォーカル・ヴァージョン)
+- Orchestra: Weight of the World (Emi Evans & J'Nique Nicole Vocals)
+- Kick off the Dream!
+- Off the Wall
+- Shake It Off
+- Take Off
+- オフショア
+- Off (Vocal Mix)
+- 歌のない世界で
+- 歌なしでは生きられない
+- ガイドブック
+- マイナスイオン
+- 恋 -piano-
+- 恋 (TV Size)
+- 恋 〜Orchestra ver.〜
+- Back on Track
+- Minus
++ 残酷な天使のテーゼ (オリジナル・カラオケ)
++ 紅蓮華 -Instrumental-
++ Get along (<OFF VOCAL VERSION>)
++ トライアングラー (w/o maaya) ← トライアングラー
++ 色彩 (w/o 坂本真綾)
++ ハレ晴レユカイ (off vocal)
++ 創聖のアクエリオン [instrumental]
++ God knows... (Instrumental Version)
++ only my railgun <instrumental>
++ 恋愛サーキュレーション (Off Vocal Ver.)
++ 薔薇は美しく散る（カラオケ）
++ レット・イット・ゴー (インストゥルメンタル)
++ ムーンライト伝説 (ｶﾗｵｹ)
++ プラチナ ～Instrumental～
++ Butter-Fly 〜カラオケ〜
++ 夜に駆ける【Inst】
++ シュガーソングとビターステップ (Inst.)
++ コネクト [Off Vocal]
++ Snow halation (Off Vocal)
++ Snow halation (Without 高坂穂乃果)
++ 負けないで (オフボーカル)
++ 世界に一つだけの花 (オフ・ボーカル)
++ チェリー (オフヴォーカル・ヴァージョン)
++ ロビンソン (ボーカルレス)
++ 紅蓮の弓矢 (Ｉｎｓｔｒｕｍｅｎｔａｌ)
++ 紅蓮の弓矢（ＯＦＦ　ＶＯＣＡＬ）
++ 千本桜 (offvocal ver)
++ メルト -offvocal-
++ 前前前世 (inst)
++ 前前前世 inst
++ 前前前世 Inst.
++ 前前前世 Instrumental
++ 前前前世 off vocal
++ 前前前世 カラオケ
++ 前前前世 - Instrumental
++ 前前前世 / Instrumental
++ 前前前世 (No Vocal)
++ 前前前世 (Vocal Off)
++ 前前前世 (vocal cut)
++ 前前前世 (歌なし)
++ 前前前世 (インスト)
++ 前前前世 (インストver.)
++ 前前前世 (Karaoke Version)
++ 前前前世 [KARAOKE]
++ 月亮代表我的心 (伴奏)
++ 小幸運 (純伴奏)
++ 小幸運（伴奏版）
++ 告白氣球 (卡拉OK版)
++ 告白氣球 (Instrumental)
++ 稻香 (伴唱)
++ Billie Jean (Backing Track)
++ Shape of You (Karaoke Version)
++ Halo (Instrumental)
++ Dynamite (Inst.)
++ Autumn Leaves (Minus One)
++ ありがとう (メロディー入りカラオケ)
++ ありがとう (女性用カラオケ)
++ ありがとう <オリジナルカラオケ>
++ ありがとう〈オリジナル・カラオケ〉
++ ありがとう〔カラオケ〕
++ ありがとう (TV size) (off vocal)
++ ありがとう (TV size / Instrumental)
++ ありがとう (off vocal) [Bonus Track]
++ ありがとう _off vocal_
++ ありがとう (off_vocal)
++ ありがとう -カラオケ-
++ ありがとう (ガイドメロディ入り)
++ すばらしき新世界 (ロングカラオケバージョン)
++ さぁ、こごう。(with senya)[Instrumental]
++ アンインストール (Instrumental)
++ アンインストール [Inst]
++ Without You (Instrumental)
++ Karaoke (Instrumental)
++ ドラマツルギー (off vocal)
++ ラジオ (カラオケ)
++ Instant Crush (Karaoke Version)
++ 【カラオケ】恋
++ 【off vocal】恋
+* ミニドラマ「放課後の約束」
+* ミニドラマ『はじめてのおつかい』
+* ドラマ 第3話 旅立ち
+* ドラマ「夏休みの過ごし方」
+* オリジナルドラマ「星降る夜に」
+* ドラマ1
+* ドラマ①
+* ドラマ #2
+* ドラマ その3
+* ドラマパート1
+* ドラマパート「ふたりの朝」
+* ドラマトラック1
+* ドラマCD「星の庭」第1話
+* ボイスドラマ「雨の日」
+* ﾎﾞｲｽﾄﾞﾗﾏ「雨の日」
+* オーディオドラマ「夜汽車」
+* ラジオドラマ「夜汽車」
+* ショートドラマ「雪の朝」
+* 録り下ろしドラマ「文化祭前夜」
+* 特典ドラマ「お泊まり会」
+* おまけドラマ
+* 出会い (ドラマ)
+* 出会い【ドラマ】
+* 【ドラマ】出会い
+* ドラマ:出会い
+* ドラマ 出会い
+* 出会い (ボイスドラマ)
+* 目覚ましボイス
+* 目覚ましボイス (高坂穂乃果)
+* おはようボイス
+* おやすみボイス ～冬～
+* システムボイス集
+* 高坂穂乃果 目覚ましボイス
+* ボイスメッセージ
+* 天海春香からのボイスメッセージ
+* ボイスコメント
+* ボイスコレクション
+* ボイス集
+* 特典ボイス「おかえり」
+* ボイス1
+* ボイス 02
+* 【ボイス】おはよう
+* おはよう (ボイス)
+* アラームボイス1
+* シチュエーションボイス「看病」
+* Webラジオ「星の庭放送局」第12回
+* WEBラジオ 出張版
+* ＷＥＢラジオ「星の庭」
+* ラジオCD「星の庭放送局」
+* ラジオ「星の庭放送局」第3回
+* 星の庭ラジオ 第5回
+* 星の庭ラジオ #12
+* インターネットラジオ「星の庭」総集編
+* ネットラジオ 特別編
+* 出張ラジオ「星の庭」
+* ラジオ出張版
+* ラジオ番組「星の庭」
+* 星の庭 (Webラジオ)
