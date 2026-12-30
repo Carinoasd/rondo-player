@@ -48,7 +48,7 @@ npx --yes @tauri-apps/cli@2.13.1 build --config installer.json
 ## 回報問題
 歡迎開 issue，中文、日文、英文都可以。程式裡的「設定 → 系統 → 問題報告」可以存一份不含歌名與路徑的紀錄，貼上來之前請自己再看一遍。
 
-目前不收外面的 pull request。
+也歡迎送 pull request，要不要合併由作者決定。送來的修改同樣以 GPL-3.0 授權。
 
 ## 授權
 Copyright (C) 2026 Carinoasd
