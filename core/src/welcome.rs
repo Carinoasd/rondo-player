@@ -15,12 +15,22 @@ use std::sync::Arc;
 use tokio::sync::Semaphore;
 
 const SEEN: &str = "welcome";
+/// 見面禮看過、收起來了。
+const GIFT: &str = "gift";
 
 /// 只放在電腦端；手機的功能在 `server::shared`。
 pub fn routes() -> Router<Ctx> {
     let one = Arc::new(Semaphore::new(1));
     Router::new()
         .route("/api/welcome", get(view).post(done))
+        .route("/api/gift", get(gift).post(kept))
+        .route("/api/alarm", get(crate::alarm::view).post(crate::alarm::set))
+        .route("/api/seasons", get(crate::season::view))
+        .route("/api/likes/lost", get(lost))
+        .route("/api/chain", get(crate::chain::answer))
+        .route("/api/quiz", post(crate::quiz::new))
+        .route("/api/quiz/play", post(crate::quiz::play))
+        .route("/api/stickers", post(crate::sticker::make))
         .route("/api/folder/pick", post(move |State(app): State<Ctx>, body: Bytes| pick(app, one.clone(), body)))
 }
 
@@ -42,6 +52,34 @@ async fn done(State(app): State<Ctx>, body: Bytes) -> Reply {
         return Err(bad("done"));
     }
     app.db.write(|db| up_set(db, SEEN, &json!(true))).await.map_err(internal)?;
+    ok(json!({"ok": true}))
+}
+
+/// 首頁的見面禮：第一次掃描完才有，收起來之後不再出現。還在掃描時數字會一直變，先不給。
+async fn gift(State(app): State<Ctx>) -> Reply {
+    if app.scanning() {
+        return ok(Value::Null);
+    }
+    let me = app.clone();
+    ok(app.query(move |db| {
+        if up_get(db, GIFT).is_some() {
+            return Ok(Value::Null);
+        }
+        let works = crate::works::list(db, &me.works(db)?.iter().collect::<Vec<_>>())?;
+        crate::browse::gift(db, &works)
+    }).await.map_err(internal)?)
+}
+
+async fn lost(State(app): State<Ctx>) -> Reply {
+    ok(app.query(crate::browse::lost).await.map_err(internal)?)
+}
+
+async fn kept(State(app): State<Ctx>, body: Bytes) -> Reply {
+    let b: Value = serde_json::from_slice(&body).map_err(bad)?;
+    if b["done"] != true {
+        return Err(bad("done"));
+    }
+    app.db.write(|db| up_set(db, GIFT, &json!(true))).await.map_err(internal)?;
     ok(json!({"ok": true}))
 }
 

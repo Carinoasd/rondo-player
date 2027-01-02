@@ -98,7 +98,7 @@ fn run<const N: usize>(filters: &[Filter], head: &Head, mut dec: Arith, out: &mu
     let half: [usize; N] = std::array::from_fn(|c| if head.half[c] { head.filters[head.filter_map[c][0].1].len() } else { 0 });
     let (mut next_f, mut next_t) = ([0; N], [0; N]);
 
-    for (at, bytes) in out.chunks_exact_mut(N).enumerate() {
+    for (at, bytes) in out.as_chunks_mut::<N>().0.iter_mut().enumerate() {
         let mut sum = [[0u64; 2]; N];
         for c in 0..N {
             if let Some(&(start, i)) = head.filter_map[c].get(next_f[c]) {

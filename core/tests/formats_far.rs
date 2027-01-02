@@ -279,7 +279,7 @@ async fn musepack_starts_and_ends_where_it_should() {
     let (_, got) = get(&f.url, "").await;
     let (rate, bits, ch, pcm) = open_wav(&got);
     assert_eq!((f.sent.source, rate, bits, ch, pcm.len() / 6, f.size), ("Musepack", 44100, 24, 2, 44223, Some(got.len() as u64)));
-    let heard: Vec<f64> = pcm.chunks_exact(6).map(|b| f64::from(i32::from_le_bytes([0, b[0], b[1], b[2]]) >> 16)).collect();
+    let heard: Vec<f64> = pcm.as_chunks::<6>().0.iter().map(|b| f64::from(i32::from_le_bytes([0, b[0], b[1], b[2]]) >> 16)).collect();
     let far = |late: usize| (2000..42000).map(|i| (heard[i + late] - 12000.0 * (i as f64 * 0.031).sin()).abs()).sum::<f64>() / 40000.0;
     let best = (0..1000).min_by(|a, b| far(*a).total_cmp(&far(*b))).unwrap();
     assert_eq!(best, 0, "差 {best} 個取樣，平均差 {}", far(best));
@@ -362,7 +362,7 @@ async fn cue_songs_join_without_a_gap() {
         } else {
             // 兩份解碼器的捨入不同；差一個取樣的話會差到幾百萬
             let n = |b: &[u8]| i32::from_le_bytes([0, b[0], b[1], b[2]]) >> 8;
-            let far = all.chunks_exact(3).zip(want.chunks_exact(3)).map(|(a, b)| (n(a) - n(b)).unsigned_abs()).max().unwrap();
+            let far = all.as_chunks::<3>().0.iter().zip(want.as_chunks::<3>().0.iter()).map(|(a, b)| (n(a) - n(b)).unsigned_abs()).max().unwrap();
             assert!(far < 64, "{stem} 最多差 {far}");
         }
     }

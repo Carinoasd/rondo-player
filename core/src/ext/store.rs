@@ -217,6 +217,11 @@ impl Store {
         f(&lock(&self.db)).map_err(err)
     }
 
+    /// 這個人唱的、沒找到的歌詞排進去再查一次；歌詞的鍵是「歌名|演出者|長度」。
+    pub(crate) fn retry_lyrics(&self, person: &str) -> Result<()> {
+        self.with(|db| db.prepare_cached("UPDATE x_item SET due=1 WHERE kind='lyrics' AND state='none' AND by IS NOT 'user' AND instr(key,'|'||?||'|')>0")?.execute([person]).map(drop))
+    }
+
     pub fn get(&self, kind: &str, key: &str) -> Option<Item> {
         get(&lock(&self.db), kind, key).ok().flatten()
     }

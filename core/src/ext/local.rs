@@ -135,6 +135,8 @@ pub struct Song {
     pub named: bool,
     /// 演唱者與角色的鍵
     pub names: Vec<String>,
+    /// 他們已經查到的其他寫法，例如羅馬字
+    pub also: Vec<String>,
 }
 
 pub(crate) fn song_key(title: &str, artist: &str, dur: f64) -> String {
@@ -227,11 +229,15 @@ pub fn song(db: &Connection, id: i64) -> Result<Option<Song>> {
             let (path, key): (String, String) = (r.get(4)?, r.get(6)?);
             let album = if written(&tags, "album") || has(db, "album", &key, "title") || has(db, "track", &path, "album") { r.get(2)? } else { String::new() };
             let named = written(&tags, "title") || has(db, "track", &path, "title");
-            Ok(Song { key: String::new(), title: r.get(0)?, artist: r.get::<_, Option<String>>(1)?.unwrap_or_default(), album, dur: r.get(3)?, path, named, names: Vec::new() })
+            Ok(Song { key: String::new(), title: r.get(0)?, artist: r.get::<_, Option<String>>(1)?.unwrap_or_default(), album, dur: r.get(3)?, path, named, names: Vec::new(), also: Vec::new() })
         })
         .optional().map_err(err)?;
     let Some(mut s) = head else { return Ok(None) };
     s.names = texts(db, "SELECT p.key FROM credits c JOIN people p ON p.id IN (c.person_id,c.char_id) WHERE c.track_id=? AND c.role='artist'", id).map_err(err)?;
+    for data in texts(db, "SELECT data FROM x_item WHERE kind='person' AND state='ok' AND key IN (SELECT p.key FROM credits c JOIN people p ON p.id IN (c.person_id,c.char_id) WHERE c.track_id=? AND c.role='artist')", id).map_err(err)? {
+        let v: serde_json::Value = serde_json::from_str(&data).unwrap_or_default();
+        s.also.extend([&v["name"], &v["sort"]].into_iter().chain(super::judge::list(&v, "aliases")).filter_map(serde_json::Value::as_str).map(names::key).filter(|k| k.chars().count() >= 2));
+    }
     s.key = song_key(&s.title, &s.artist, s.dur);
     Ok(Some(s))
 }

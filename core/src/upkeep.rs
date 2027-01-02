@@ -613,7 +613,7 @@ pub fn rekey(db: &Connection) -> Result<()> {
 // ---------- API ----------
 
 /// 會改資料庫或讀整個檔案的，放到別的執行緒。
-async fn away<T: Send + 'static>(app: &Ctx, f: impl FnOnce(&Arc<App>) -> Result<T> + Send + 'static) -> Result<T> {
+pub(crate) async fn away<T: Send + 'static>(app: &Ctx, f: impl FnOnce(&Arc<App>) -> Result<T> + Send + 'static) -> Result<T> {
     let app = app.clone();
     tokio::task::spawn_blocking(move || f(&app)).await.map_err(|e| e.to_string())?
 }
@@ -755,7 +755,9 @@ pub(crate) async fn editions_of(State(app): State<Ctx>, Seg(id): Seg<String>) ->
     found(app.query(move |db| {
         let v = editions::view(db, id)?;
         let joined = tidy::joined(db, id)?;
-        Ok(v.map(|mut v| { v["joined"] = json!(joined); v }))
+        // 每一片自己的品番與封面；只有一片的不帶
+        let each = crate::library::each_disc(db, id)?;
+        Ok(v.map(|mut v| { v["joined"] = json!(joined); if let Some(l) = each { v["each"] = l } v }))
     }).await.map_err(internal)?)
 }
 

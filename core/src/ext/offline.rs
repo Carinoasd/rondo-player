@@ -291,13 +291,18 @@ impl Offline {
     }
 
     /// 片頭曲、片尾曲與插入歌的資料。
-    fn book(&self) -> PathBuf {
+    pub(crate) fn book(&self) -> PathBuf {
         self.path.with_file_name("songs.db")
     }
 
     /// 有幾首、哪一份匯出做的。
     pub(crate) fn songs(&self) -> Option<(i64, String)> {
         songs::about(&self.book())
+    }
+
+    /// 拿著的時候不會換檔。
+    pub(crate) fn reading(&self) -> std::sync::MutexGuard<'_, ()> {
+        lock(&self.book)
     }
 
     /// 有沒有歌名原本的寫法。
@@ -369,7 +374,7 @@ impl Offline {
         }
         let have = lock(&self.db).as_ref().and_then(|db| db.query_row("SELECT v FROM meta WHERE k='sum'", [], |r| r.get::<_, String>(0)).ok());
         // 0.9 下載過的只有角色，同一份也要再下載一次才做得出歌曲
-        let (cast, book) = (have.as_ref() == Some(&sum), self.songs().is_some_and(|x| x.1 == sum) && songs::named(&self.book()));
+        let (cast, book) = (have.as_ref() == Some(&sum), self.songs().is_some_and(|x| x.1 == sum) && songs::named(&self.book()) && matches!(songs::aired(&self.book()), Ok(Some(_))));
         if cast && book {
             return Ok(()); // 已經是最新的
         }

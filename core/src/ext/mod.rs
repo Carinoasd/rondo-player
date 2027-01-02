@@ -676,6 +676,8 @@ impl Ext {
         }
         if again {
             self.lanes[WIKI].call();
+            // 多知道幾種寫法，以前沒找到的歌詞可能找得到
+            self.store.retry_lyrics(key).map_err(Fail::Bad)?;
         }
         self.done("person", key);
         Ok(())

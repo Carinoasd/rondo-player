@@ -1,5 +1,5 @@
 // 線上更新：新版通知與設定。只有電腦上的介面有。
-import { $, h, get, post, tick, dialog, toast } from './ui.js'
+import { $, h, get, post, tick, dialog, toast, notice } from './ui.js'
 import { pickOne } from './items.js'
 
 let now = {}, told = '', paint = () => {}
@@ -13,11 +13,11 @@ export function onUpdate(s) {
   const b = $('update'), key = s.phase + s.version
   const text = word(s)
   b.hidden = !text; b.textContent = text || ''; b.disabled = s.phase === 'downloading' || s.phase === 'installing'
-  if (s.phase === 'found' && key !== told && !s.error) toast(T`有新版本 ${s.version}`)
+  if (s.phase === 'found' && key !== told && !s.error) notice(T`有新版本 ${s.version}`)
   told = key
-  if (s.error && s.phase === 'found') toast(T`更新失敗：${T.said(s.error)}`)
+  if (s.error && s.phase === 'found') notice(T`更新失敗：${T.said(s.error)}`)
   if (s.last) {
-    toast(s.last.ok ? T`已更新到 ${s.last.to}` : s.last.back ? T`${s.last.to} 無法啟動，已換回 ${s.last.from}` : T`更新失敗：${T.said(s.last.error)}`)
+    notice(s.last.ok ? T`已更新到 ${s.last.to}` : s.last.back ? T`${s.last.to} 無法啟動，已換回 ${s.last.from}` : T`更新失敗：${T.said(s.last.error)}`)
     send({ do: 'seen' })
   }
   paint()

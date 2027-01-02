@@ -1,6 +1,6 @@
 // 第一次使用的引導，以及第一次掃描途中把已經能播的歌放上畫面。
 import { h, ibtn, act, get, post, main, toast, failure, popOpen, REMOTE } from './ui.js'
-import { empty, hello } from './items.js'
+import { empty, hello, face } from './items.js'
 import { restore } from './edit.js'
 
 /** 用視窗的對話框選資料夾，`backup` 是選備份檔；取消是 null。 */
@@ -59,6 +59,16 @@ export async function welcome() {
   }
   show(0)
   return [box]
+}
+
+/** 第一次掃描完的見面禮：說整理出多少東西，收起來之後不再出現。`gone` 是把它從畫面拿掉。 */
+export function gift(g, gone) {
+  const n = x => x.toLocaleString(T.lang), who = g.voice || g.singer, found = [g.anime > 0 && T`${n(g.anime)} 部動畫`, g.game > 0 && T`${n(g.game)} 款遊戲`].filter(Boolean)
+  return h('section', { class: 'gift' }, who && h('a', { href: '#/person/' + who.id, title: who.name, 'aria-label': who.name }, face(who)), h('div', {},
+    h('h2', {}, T`你有 ${n(g.songs)} 首歌、${n(g.albums)} 張專輯`), h('p', {}, T`全部聽一遍要 ${n(Math.max(1, g.hours))} 小時。`, found.length > 0 && [' ', T`認出 ${found.join(T`、`)}。`]),
+    g.voice && h('p', {}, T`唱最多角色歌的聲優`, '　', h('a', { href: '#/person/' + who.id, lang: 'ja' }, who.name), h('small', {}, '　', T`${n(who.parts)} 個角色、${n(who.n)} 首`)),
+    g.singer && h('p', {}, T`歌最多的演出者`, '　', h('a', { href: '#/person/' + who.id, lang: 'ja' }, who.name), h('small', {}, '　', T`${n(who.n)} 首`))),
+  ibtn('x', T`收起來`, async () => { if (await post('/api/gift', { done: true })) gone() }))
 }
 
 // ---------- 掃描途中 ----------

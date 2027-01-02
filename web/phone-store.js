@@ -181,11 +181,12 @@ export async function weigh(ids, q) {
 }
 const autos = () => [...songs.values()].filter(s => s.auto)
 /** 讓自動下載的內容和 `ids` 一致：前面的優先，放到 `room` 為止；不在裡面的清掉。
+ *  `first` 先拿，最多四分之一，`ids` 都放得下時才補剩的。
  *  從電腦的音樂庫消失的（例如外接硬碟沒接）不清，`busyIds` 是正在用的。 */
-export async function follow(ids, room, quality, busyIds = []) {
+export async function follow(ids, room, quality, busyIds = [], first = []) {
   max = room; await check()
-  ids = [...new Set(ids)].filter(i => i > 0)
-  const all = new Set(ids), want = []; let total = 0
+  first = first.filter(i => i > 0); ids = [...first, ...new Set(ids), ...first].filter(i => i > 0)
+  const all = new Set(ids), taken = new Set(), want = []; let total = 0
   plan: for (let i = 0; i < ids.length && total < room; i += 400) {
     const part = ids.slice(i, i + 400), miss = part.filter(x => !byId.has(x)), rows = new Map(); let keys = {}
     if (miss.length) {
@@ -193,12 +194,14 @@ export async function follow(ids, room, quality, busyIds = []) {
       for (const t of await r.json()) rows.set(t.id, t)
       keys = await keysOf(miss)
     }
-    for (const id of part) {
+    for (const [k, id] of part.entries()) {
+      if (taken.has(id)) continue
       const s = song(id), track = s?.track || rows.get(id), key = s?.key || keys[id]
       if (!track || !key || (s && !s.auto) || s?.no) continue
       const n = (s?.size || guess(track, quality)) + (s?.text || 0)
+      if (i + k < first.length && total + n > room / 4) continue
       if (total + n > room) break plan
-      total += n; want.push(s || { key, id, track, state: 'skip', quality, at: Date.now(), got: 0, auto: true })
+      total += n; taken.add(id); want.push(s || { key, id, track, state: 'skip', quality, at: Date.now(), got: 0, auto: true })
     }
   }
   const keep = new Set(want.map(s => s.key)), spare = new Set(busyIds), out = [], back = []

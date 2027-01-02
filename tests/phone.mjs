@@ -54,7 +54,7 @@ if (part === 'offline' && !was('/phone.js')) { execFileSync('git', ['fetch', '--
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=' + HOST, '-keyout', join(dir, 'k'), '-out', join(dir, 'c')], { stdio: 'ignore' })
 
 // ---------- 模仿 tailscale serve ----------
-let late = false, old = false, up = true, slow = 0, target = 0, near = false, lost = false, dead = false, mute = false
+let late = false, old = false, up = true, slow = 0, target = 0, near = false, lost = false, dead = false, mute = false, batch = null
 const wires = new Set(), asked = []
 /** 換網路：舊的連線不再有任何回應，也不報錯。`stuck` 是新的連線也一樣。 */
 let stuck = false, queued = []
@@ -76,11 +76,13 @@ const tls = https.createServer({ key: readFileSync(join(dir, 'k')), cert: readFi
   // 假裝介面多了一個檔案：離線時也要在
   if (part === 'save' && q.url === '/added.js') { s.writeHead(200, { 'content-type': 'text/javascript' }); return s.end('export const added = 1') }
   if (part === 'save' && q.url === '/match.js') { s.writeHead(200, { 'content-type': 'text/javascript' }); return s.end("import { added } from './added.js'\n" + readFileSync('web/match.js', 'utf8')) }
-  // 電腦暫時讀不到播放清單
-  if (lost && q.url.startsWith('/api/pl')) { s.writeHead(500, { 'content-type': 'application/json' }); return s.end('{}') }
-  const { 'accept-encoding': _, ...plain } = q.headers, r = http.request({ host: '127.0.0.1', port: target, path: q.url, method: q.method, headers: forward(near && q.url === '/api/phone' ? plain : q.headers) }, a => {
+  // 電腦暫時讀不到播放清單與每日推薦
+  if (lost && /^\/api\/(pl|daily)/.test(q.url)) { s.writeHead(500, { 'content-type': 'application/json' }); return s.end('{}') }
+  const { 'accept-encoding': _, ...plain } = q.headers, r = http.request({ host: '127.0.0.1', port: target, path: q.url, method: q.method, headers: forward((near && q.url === '/api/phone') || (batch && q.url === '/api/daily') ? plain : q.headers) }, a => {
     // 在不在同一個網路是電腦問 Tailscale 的，這裡沒有，直接改它的回答
     if (near && q.url === '/api/phone' && a.statusCode === 200) { a.setEncoding('utf8'); let t = ''; a.on('data', x => t += x).on('end', () => { s.writeHead(200, { 'content-type': 'application/json' }); s.end(JSON.stringify({ ...JSON.parse(t), near: true })) }); return }
+    // 測試不能等到隔天：電腦真的答了才換掉裡面那一批
+    if (batch && q.url === '/api/daily' && a.statusCode === 200) { a.setEncoding('utf8'); let t = ''; a.on('data', x => t += x).on('end', () => { s.writeHead(200, { 'content-type': 'application/json' }); s.end(JSON.stringify({ ...JSON.parse(t), new: batch })) }); return }
     // 電腦答完了，路上慢
     if (late && q.url === '/api/offline') { setTimeout(() => { s.writeHead(a.statusCode, a.headers); a.pipe(s) }, 3000); return }
     s.writeHead(a.statusCode, a.headers); q.url.startsWith('/stream/') ? a.pipe(pace()).pipe(s) : a.pipe(s); s.on('close', () => a.destroy()); a.on('error', () => s.destroy()) })
@@ -402,6 +404,33 @@ try {
   // 電腦暫時拿不到清單時什麼都不刪
   const full = (await has()).done; lost = true; await again(); await sleep(3000); ok('讀不到清單時不清理', (await has()).done === full)
   lost = false; await pc('/api/pl/' + mix, { delete: true }); await like(LONG, false); await like('曲2', false); await again(); await only('清單刪除後只剩手動的', '曲1,曲4')
+
+  // 每日推薦
+  const day = async (...names) => { batch = names.length ? await pc('/api/rows?ids=' + names.map(id)) : [] }, picks = page.locator('.row.pack', { hasText: '每日推薦' })
+  const later = () => page.evaluate(() => { Date.now = (f => () => f() + 60000)(Date.now) }), done = async () => (await has()).done
+  const turn = async on => { await page.getByRole('button', { name: '自動下載' }).click(); const c = page.getByRole('checkbox', { name: '每日推薦' }); ok(`每日推薦原本是${on ? '關' : '開'}的`, await c.isChecked() !== on); await c.setChecked(on); if (on) { await sleep(400); await shot('auto-daily') }; await page.getByRole('dialog').getByRole('button', { name: '關閉' }).click() }
+  await day('曲3', '曲2', '曲4'); await again(); await sleep(3000); ok('沒有打開就不抓每日推薦', await done() === '曲1,曲4')
+  await page.evaluate(() => { location.hash = '#/downloads' }); await turn(true); await only('打開後抓到今天的', '曲1,曲2,曲3,曲4')
+  await page.getByRole('button', { name: '播放清單', exact: true }).last().click(); await picks.waitFor()
+  // 離線：整批播得出來；日期換了也留著
+  line(false); await page.reload(); await picks.waitFor({ timeout: 30000 }); await shot('daily-offline'); await picks.locator('a').click()
+  await until('離線打得開今天這一批，順序一樣', async () => (await page.locator('#main .row .t').allTextContents()).join() === '曲3,曲2,曲4'); await shot('daily-songs')
+  await page.locator('#main .acts').getByRole('button', { name: '播放', exact: true }).click(); await until('離線整批播放', async () => { const s = await running('曲3', .5); return s?.ids.length === 3 && s.format.saved })
+  await day('曲1'); await later(); await again(); await sleep(3000); ok('連不上時昨天的留著', await done() === '曲1,曲2,曲3,曲4')
+  // 連上了但不能下載：換掉就什麼都沒得聽
+  near = false; line(true); await page.goto(`https://${HOST}/#/downloads`); await until('連回來', () => page.locator('.lost').isHidden()); await later(); await again(); await sleep(4000)
+  ok('在外面抓不了今天的，昨天的留著', await done() === '曲1,曲2,曲3,曲4' && await picks.count() === 1)
+  near = true; lost = true; await later(); await again(); await sleep(3500); ok('讀不到每日推薦時不清理', await done() === '曲1,曲2,曲3,曲4')
+  lost = false; await day(); await again(); await sleep(3500); ok('今天沒有推薦時昨天的留著', await done() === '曲1,曲2,曲3,曲4')
+  // 換一批：曲3 正在播，曲4 是手動下載的，曲1 今天也有
+  await day('曲1'); await again(); await only('換日後昨天的清掉，正在播的與手動的留著', '曲1,曲3,曲4')
+  await act('clear'); await again(); await only('播完才清', '曲1,曲4')
+  await day('曲2', '曲3'); await again(); await only('隔天的也抓', '曲1,曲2,曲3,曲4'); await like('曲2'); await day('曲1'); await again(); await only('最愛的不跟著清', '曲1,曲2,曲4')
+  await until('清單裡是今天的', async () => /1 首/.test(await picks.textContent()))
+  // 空間不夠：每日推薦先拿四分之一，再來是最愛，有剩才補其他的
+  await like('曲2', false); await day(); batch = null; await turn(false); await only('關掉後清掉', '曲1,曲4'); await until('關掉後清單也不見', async () => await picks.count() === 0, 5)
+  const fit = (room, ids, first) => page.evaluate(async ([room, ids, first]) => { const s = await import('/phone-store.js'); await s.follow(ids, room, 'high', [], first); const l = s.left().map(x => x.track.title); s.halt(); await s.follow([], room, 'high'); return l.join() }, [room, ids.map(id), first.map(id)])
+  ok('最愛很多時，每日推薦還是有四分之一', await fit(6.5e6, ['曲2', LONG], ['曲3']) === '曲3,曲2'); ok('每日推薦最多先拿四分之一', await fit(4e6, ['曲2'], ['曲3', LONG]) === '曲2,曲3')
   }
 
   /** 0.7.0 下載的歌換成新版後都還在；斷線時找得到歌、看得到歌詞；改過的會更新。 */

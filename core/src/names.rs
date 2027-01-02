@@ -58,7 +58,9 @@ rule!(WORD, r"[\p{L}\p{N}_]");
 /// 名字本身就含有分隔符號的團體，不拆開。`rondo/names.py` 有同一份。
 const FIXED: &[&str] = &["22/7", "ハロー、ハッピーワールド!", "Hello, Happy World!", "MYTH & ROID", "+α/あるふぁきゅん。", "ラッツ & スター",
                          "Wake Up, Girls!", "Run Girls, Run!", "Fear, and Loathing in Las Vegas", "Earth, Wind & Fire", "AC/DC",
-                         "MAN WITH A MISSION", "Sleeping with Sirens", "Down with Webster", "Swimming with Dolphins", "Dances with White Girls", "Dance with the Dead"];
+                         "MAN WITH A MISSION", "Sleeping with Sirens", "Down with Webster", "Swimming with Dolphins", "Dances with White Girls", "Dance with the Dead", "諭吉佳作/men"];
+/// 後來才加進 `FIXED` 的：以前被拆成哪一個人、現在的名字、以前拆出來的另一半。放在前一半身上的東西要跟過去；另一半（men）可能真的是別人，不動。
+pub(crate) const JOINED: &[(&str, &str, &str)] = &[("諭吉佳作", "諭吉佳作/men", "men")];
 /// 公司名稱的字尾：「Bank of Innovation, Inc.」是一家公司，不是兩個人。
 const COMPANY: &str = r"inc|ltd|llc|l\.l\.c|corp|corporation|co|gmbh|k\.k|s\.a|plc|limited|incorporated";
 // 名字裡的分隔符號先換成 Unicode 保留給私人使用的字，拆完再換回來
@@ -327,6 +329,9 @@ mod tests {
             ("Aimer（w/ chelly）", &[("Aimer", ""), ("chelly", "")]),
             ("くろむ (CV. 東山奈央 with 村瀬歩)", &[("東山奈央", "くろむ"), ("村瀬歩", "くろむ")]),
             ("くろむ (CV. 東山奈央) with 村瀬歩", &[("東山奈央", "くろむ"), ("村瀬歩", "")]),
+            ("諭吉佳作/men", &[("諭吉佳作/men", "")]),
+            ("諭吉佳作／men、甲", &[("諭吉佳作/men", ""), ("甲", "")]),
+            ("甲/men", &[("甲", ""), ("men", "")]),
             ("MAN WITH A MISSION", &[("MAN WITH A MISSION", "")]),
             ("man with a mission", &[("man with a mission", "")]),
             ("milet × MAN WITH A MISSION", &[("milet", ""), ("MAN WITH A MISSION", "")]),

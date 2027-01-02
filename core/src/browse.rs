@@ -71,6 +71,8 @@ pub fn albums(db: &Connection, facets: &HashMap<i64, Value>) -> Result<Vec<Value
         let n: i64 = list.iter().filter_map(|id| plays.remove(id)).sum();
         plays.insert(*main, n);
     }
+    // 標籤或自己更正的廠牌；多片套裝看第一片有寫的
+    let labels: HashMap<i64, String> = pairs(db, "SELECT id,TRIM(label) FROM albums WHERE n>0 AND TRIM(label)<>''")?.into_iter().collect();
     let hidden = editions::hidden(db)?;
     let mut more: HashMap<i64, i64> = HashMap::new();
     for (id, main) in &hidden {
@@ -86,11 +88,16 @@ pub fn albums(db: &Connection, facets: &HashMap<i64, Value>) -> Result<Vec<Value
         let f = facets.get(&id).unwrap_or(&Value::Null);
         a["genre"] = f["genre"].clone();
         a["q"] = f["q"].clone();
+        let mut label = labels.get(&id);
         if let Some(list) = sets.get(&id) {
             let mut all: Vec<&Value> = Vec::new();
             list.iter().filter_map(|i| facets.get(i)?["genre"].as_array()).flatten().for_each(|g| if !all.contains(&g) { all.push(g) });
             a["genre"] = json!(all);
             a["q"] = json!(list.iter().filter_map(|i| facets.get(i)?["q"].as_i64()).max());
+            label = label.or_else(|| list.iter().find_map(|i| labels.get(i)));
+        }
+        if let Some(l) = label {
+            a["label"] = json!(l);
         }
         a["plays"] = json!(plays.get(&id).copied().unwrap_or(0));
         if let Some(n) = more.get(&id) {
@@ -307,6 +314,36 @@ pub fn home(db: &Connection) -> Result<Value> {
     rest.truncate(18);
     let random = in_order(db, rest)?;
     Ok(json!({"resume": resume, "added": added, "people": fav, "most": most, "random": random}))
+}
+
+/// 第一次掃描完的見面禮：整理出多少東西，誰替最多角色唱過歌。`works` 是認出的作品。
+/// 歌太少時不值得說，回傳空的。
+pub fn gift(db: &Connection, works: &[Value]) -> Result<Value> {
+    let e = |e: rusqlite::Error| e.to_string();
+    let (songs, long): (i64, f64) = db.query_row("SELECT COUNT(*),COALESCE(SUM(dur),0) FROM tracks", [], |r| r.try_into()).map_err(e)?;
+    if songs < 50 {
+        return Ok(Value::Null);
+    }
+    let albums = db.query_row(&format!("SELECT COUNT(*) FROM albums a WHERE {LISTED} AND NOT {INSIDE}"), [], |r| r.get::<_, i64>(0)).map_err(e)?;
+    let count = |kind: &str| works.iter().filter(|w| w["kind"] == kind).count();
+    // 標籤寫明「角色(CV：名字)」的才算，不用猜的
+    let one = |sql: &str| -> Result<Option<Value>> {
+        let mut p = lib::rows(db, &format!("SELECT p.id,p.name,k.n,k.parts,{PHOTO},{FACE} FROM ({sql}) k JOIN people p ON p.id=k.person_id WHERE p.name<>'' ORDER BY k.n DESC,k.parts DESC,p.id LIMIT 1"), vec![])?;
+        Ok(p.pop())
+    };
+    let voice = one("SELECT person_id,COUNT(DISTINCT track_id) n,COUNT(DISTINCT char_id) parts FROM credits WHERE char_id IS NOT NULL AND person_id IS NOT NULL GROUP BY person_id HAVING n>=5")?;
+    let singer = if voice.is_some() { None } else { one("SELECT person_id,COUNT(DISTINCT track_id) n,0 parts FROM credits WHERE role='artist' AND person_id IS NOT NULL GROUP BY person_id HAVING n>=5")? };
+    Ok(json!({"songs": songs, "hours": (long / 3600.0).round(), "albums": albums, "anime": count("anime"), "game": count("game"), "voice": voice, "singer": singer}))
+}
+
+/// 找不到檔案的最愛：歌名（知道的話）、演出者與路徑，新的在前。檔案放回原位就會恢復，這裡只列出來。
+pub fn lost(db: &Connection) -> Result<Vec<Value>> {
+    let mut q = db.prepare("SELECT l.path,s.title,COALESCE(s.artist,'') FROM likes l LEFT JOIN pl_song s ON s.path=l.path WHERE l.path>=char(3) AND NOT EXISTS(SELECT 1 FROM files f WHERE f.path=l.path) ORDER BY l.at DESC,l.path").map_err(|e| e.to_string())?;
+    let r = q.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?, r.get::<_, String>(2)?))).map_err(|e| e.to_string())?;
+    r.map(|x| x.map(|(path, title, artist)| {
+        let file = crate::cue::real(&path).rsplit(['/', '\\']).next().unwrap_or_default().to_string();
+        json!({"title": title.filter(|t| !t.is_empty()).unwrap_or(file), "artist": artist, "path": path})
+    }).map_err(|e| e.to_string())).collect()
 }
 
 #[cfg(test)]

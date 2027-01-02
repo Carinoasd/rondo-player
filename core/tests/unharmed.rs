@@ -26,6 +26,17 @@ impl Home {
         Self { tmp, data, root }
     }
     fn live(&self) -> PathBuf { self.data.join("library.db") }
+    /// 刪掉音樂庫的檔案。剛關掉的 Rondo 可能還有一條連線沒放手，Windows 上那時刪不掉。
+    fn lose(&self, ends: &[&str]) {
+        let end = std::time::Instant::now() + std::time::Duration::from_secs(10);
+        for p in ends.iter().map(|e| PathBuf::from(format!("{}{e}", self.live().display()))) {
+            while let Err(e) = fs::remove_file(&p) {
+                if e.kind() == std::io::ErrorKind::NotFound { break }
+                assert!(cfg!(windows) && std::time::Instant::now() < end, "{}：{e}", p.display());
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+        }
+    }
     fn db(&self) -> Connection { lib::connect(&self.live()).unwrap() }
     fn roots(&self) -> [String; 1] { [lib::normpath(self.root.to_str().unwrap())] }
     fn try_scan(&self) -> Result<lib::Summary, String> { sync::scan(&self.live(), &self.data.join("covers"), &self.roots(), &Options::default()) }
@@ -250,7 +261,7 @@ fn a_cut_file_leaves_no_broken_rows() {
     let whole = fs::read(h.live()).unwrap();
     let mut bad = Vec::new();
     for cut in (10..100).step_by(5) {
-        for end in ["", "-wal", "-shm"] { let _ = fs::remove_file(format!("{}{end}", h.live().display())); }
+        h.lose(&["", "-wal", "-shm"]);
         fs::write(h.live(), &whole[..whole.len() * cut / 100]).unwrap();
         assert!(mend::look(&h.data), "{cut}");
         mend::run(&h.data).unwrap();
@@ -284,7 +295,7 @@ fn quiet_damage_loses_nothing_that_is_in_the_backup() {
     };
     let (all, pages, mut bad, mut tried) = (left(), whole.len() / 4096, Vec::new(), 0);
     let mut hurt = |what: String, bytes: &[u8]| {
-        for end in ["", "-wal", "-shm"] { let _ = fs::remove_file(format!("{}{end}", h.live().display())); }
+        h.lose(&["", "-wal", "-shm"]);
         fs::write(h.live(), bytes).unwrap();
         if !mend::look(&h.data) { return; }
         tried += 1;
@@ -311,7 +322,7 @@ fn mending_with_only_the_copy_made_before_an_upgrade() {
     h.db().execute_batch("DELETE FROM kv WHERE k='lb_app'").unwrap();
     assert!(lib::upgrade(&h.live()).unwrap().is_some());
     fs::write(h.live(), "壞掉".repeat(9000)).unwrap();
-    for end in ["-wal", "-shm"] { let _ = fs::remove_file(format!("{}{end}", h.live().display())); }
+    h.lose(&["-wal", "-shm"]);
     assert!(mend::look(&h.data));
     mend::run(&h.data).unwrap();
     backup::apply(&h.data).unwrap().unwrap();
@@ -350,7 +361,7 @@ async fn a_lost_library_is_noticed_and_its_backup_kept() {
         many(&h, 30);
         let now = lib::now() as i64;
         for d in [20, 3, 2, 1] { backup::daily_at(&h.data, now - d * DAY).unwrap().unwrap(); }
-        for end in ["", "-wal", "-shm"] { let _ = fs::remove_file(format!("{}{end}", h.live().display())); }
+        h.lose(&["", "-wal", "-shm"]);
         match how { "空的" => fs::write(h.live(), "").unwrap(), "被開成新的" => drop(h.db()), _ => {} }
         let Some(r) = Rig::new(&h.data, None).await else { return };
         let v = said(&r).await;
@@ -400,7 +411,8 @@ async fn a_new_user_is_not_told_about_a_lost_library() {
     let r = Rig::new(&h.data, None).await.unwrap();
     quiet(&r).await;
     r.stop().await;
-    for end in ["", "-wal", "-shm"] { let _ = fs::remove_file(format!("{}{end}", h.live().display())); }
+    // 這裡不能用 lose：它等的時候占住唯一的執行緒，剛關掉的 Rondo 最後那則通知醒不過來，一直拿著資料庫
+    until("刪掉音樂庫", async || ["", "-wal", "-shm"].iter().all(|end| fs::remove_file(format!("{}{end}", h.live().display())).is_ok() || !Path::new(&format!("{}{end}", h.live().display())).exists())).await;
     let r = Rig::new(&h.data, None).await.unwrap();
     assert!(said(&r).await["lost"].is_string());
     call(&r, "/api/notices", json!({})).await;
@@ -449,4 +461,60 @@ async fn the_missing_count_goes_back_to_zero() {
     within(120, "歸零", async || r.json("/api/library").await["held"] == 0).await;
     assert_eq!(h.one::<i64>("SELECT COUNT(*) FROM tracks"), 4);
     r.stop().await;
+}
+
+/// 同一個資料夾裡互換檔名、又都改了標籤：最愛、次數、更正跟著聲音走，不跟著檔名走。
+#[test]
+fn swapped_and_retagged_together() {
+    let at = |path: &'static str, title: &'static str, track: &'static str, sec: f64, seed: u8| Song { path, title, artist: "甲", album: "專輯", track, sec, seed };
+    let (a, b, c) = (at("甲/Track 01.wav", "夜", "2", 100.0, 1), at("甲/Track 02.wav", "朝", "1", 150.0, 2), at("甲/Track 03.wav", "昼", "3", 205.0, 3));
+    let run = |what: &str, now: &[Song], who: &[usize]| {
+        let h = Home::new();
+        h.put(&[a, b, c, other()]);
+        h.scan();
+        let ids = h.use_all(&[a, b, c]);
+        // 每首多按幾次，才看得出是誰的
+        for (n, id) in ids.iter().enumerate() { (0..n).for_each(|_| lib::played(&h.db(), *id, 9.0).unwrap()) }
+        h.put(now);
+        h.scan();
+        for (s, w) in now.iter().zip(who) {
+            assert_eq!((h.id(s.path), h.mine(s.path)), (ids[*w], [1, 1 + *w as i64, 1]), "{what}：{}", s.path);
+            assert_eq!(h.one::<String>(&format!("SELECT title FROM tracks WHERE id={}", ids[*w])), s.title, "{what}");
+        }
+        assert_eq!(h.one::<i64>("SELECT COUNT(*) FROM files"), 4, "{what}");
+        // 換回去就和原本一樣
+        h.put(&[a, b, c]);
+        h.scan();
+        assert_eq!([a, b, c].map(|s| h.id(s.path)).to_vec(), ids, "{what}，換回去");
+        for (n, s) in [a, b, c].iter().enumerate() { assert_eq!(h.mine(s.path), [1, 1 + n as i64, 1], "{what}，換回去") }
+    };
+    let (x, y) = (Song { path: a.path, title: "朝 -本編-", track: "1", ..b }, Song { path: b.path, title: "夜 (改)", track: "2", ..a });
+    run("兩首對調", &[x, y], &[1, 0]);
+    run("三首輪換", &[Song { path: a.path, title: "一", ..b }, Song { path: b.path, title: "二", ..c }, Song { path: c.path, title: "三", ..a }], &[1, 2, 0]);
+    // 只改標籤、沒有換：照舊
+    run("只改標籤", &[Song { title: "夜 改", ..a }, Song { title: "朝 改", ..b }], &[0, 1]);
+}
+
+/// 看起來像互換、其實不確定的都不猜，照舊跟著路徑。
+#[test]
+fn unsure_swaps_are_left_alone() {
+    let at = |path: &'static str, title: &'static str, sec: f64, seed: u8| Song { path, title, artist: "甲", album: "專輯", track: "1", sec, seed };
+    let (a, b, c) = (at("甲/01.wav", "夜", 100.0, 1), at("甲/02.wav", "朝", 150.0, 2), at("甲/03.wav", "昼", 150.0, 3));
+    let run = |what: &str, first: &[Song], now: &[Song]| {
+        let h = Home::new();
+        h.put(first);
+        h.song(&other());
+        h.scan();
+        let ids = h.use_all(first);
+        h.put(now);
+        h.scan();
+        for (s, id) in first.iter().zip(ids) { assert_eq!((h.id(s.path), h.mine(s.path)), (id, [1, 1, 1]), "{what}：{}", s.path) }
+    };
+    // 朝、昼一樣長：不知道是哪一首
+    run("有兩首一樣長", &[a, b, c], &[Song { path: a.path, title: "誰", ..b }, Song { path: b.path, title: "夜 改", ..a }, Song { title: "昼 改", ..c }]);
+    // 只有一邊像：另一邊換成別的長度
+    run("湊不成一圈", &[a, b], &[Song { path: a.path, title: "朝 改", ..b }, Song { path: b.path, title: "新", sec: 125.0, ..a }]);
+    // 不同資料夾的不看
+    let d = Song { path: "乙/02.wav", ..b };
+    run("不同資料夾", &[a, d], &[Song { path: a.path, title: "朝 改", ..b }, Song { path: d.path, title: "夜 改", ..a }]);
 }

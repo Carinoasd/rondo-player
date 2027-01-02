@@ -528,18 +528,20 @@ pub fn cover(tracks: &[PathBuf], folder: &Path, cache: &Path) -> R<Option<String
 
 /// 自己檔案裡的圖片。看不懂時是 None，存不進去才是 Err。
 pub(crate) fn local_image(data: &[u8], cache: &Path) -> R<Option<String>> {
-    store_image(pics::trim(data), cache, |d| {
-        let size = |d: &[u8]| image::ImageReader::new(std::io::Cursor::new(d)).with_guessed_format().ok()?.into_dimensions().ok();
-        // 先看尺寸：很小的檔案可以解開成好幾 GB
-        let (w, h) = size(d).or_else(|| size(&pics::mend(d)?)).ok_or("圖片看不懂")?;
-        if w as u64 * h as u64 > 100_000_000 {
-            return Err("圖片太大".into());
-        }
-        image::load_from_memory(d).or_else(|e| match pics::mend(d) {
-            Some(d) => image::load_from_memory(&d),
-            None => Err(e),
-        }).map_err(|e| e.to_string())
-    })
+    store_image(pics::trim(data), cache, open)
+}
+
+fn open(d: &[u8]) -> R<image::DynamicImage> {
+    let size = |d: &[u8]| image::ImageReader::new(std::io::Cursor::new(d)).with_guessed_format().ok()?.into_dimensions().ok();
+    // 先看尺寸：很小的檔案可以解開成好幾 GB
+    let (w, h) = size(d).or_else(|| size(&pics::mend(d)?)).ok_or("圖片看不懂")?;
+    if w as u64 * h as u64 > 100_000_000 {
+        return Err("圖片太大".into());
+    }
+    image::load_from_memory(d).or_else(|e| match pics::mend(d) {
+        Some(d) => image::load_from_memory(&d),
+        None => Err(e),
+    }).map_err(|e| e.to_string())
 }
 
 /// 網路上來的圖片：先看尺寸再解碼，一律重新編碼成 JPEG，原始內容不會留下。
@@ -640,6 +642,28 @@ pub fn sheet(path: &Path) -> Option<String> {
 }
 
 fn thumbnail(img: &image::RgbImage, side: u32, dst: &Path) -> R<()> {
+    // 先寫暫存檔再改名，中途關掉程式也不會留下半張圖；兩張專輯同圖時各寫各的
+    let tmp = dst.with_extension(format!("{:?}.tmp", std::thread::current().id()));
+    let mut out = std::io::BufWriter::new(fs::File::create(&tmp).map_err(|e| e.to_string())?);
+    encode(img, side, &mut out)?;
+    // 最後一段這時才真的寫進去；磁碟滿了不能當成完成
+    out.flush().map_err(|e| e.to_string())?;
+    drop(out);
+    fs::rename(&tmp, dst).map_err(|e| e.to_string())
+}
+
+/// 給畫面看的一頁掃圖：縮到寬度 `side` 以內的 JPEG。看不懂、大得不合理的是 Err。
+pub(crate) fn page(data: &[u8], side: u32) -> R<Vec<u8>> {
+    guarded(|| {
+        let img = open(pics::trim(data))?.into_rgb8();
+        let mut out = Vec::new();
+        encode(&img, side, &mut out)?;
+        Ok(out)
+    })
+}
+
+/// 寬度縮到 `side`、高度縮到兩倍以內，存成 JPEG。
+fn encode(img: &image::RgbImage, side: u32, out: impl std::io::Write) -> R<()> {
     use fast_image_resize::{images::Image, images::ImageRef, PixelType, ResizeAlg, ResizeOptions, Resizer};
     let (w, h) = img.dimensions();
     let scale = (side as f64 / w as f64).min(side as f64 * 2.0 / h as f64).min(1.0);
@@ -649,17 +673,10 @@ fn thumbnail(img: &image::RgbImage, side: u32, dst: &Path) -> R<()> {
     let mut to = Image::new(tw, th, PixelType::U8x3);
     let opt = ResizeOptions::new().resize_alg(ResizeAlg::Convolution(fast_image_resize::FilterType::Lanczos3));
     Resizer::new().resize(&from, &mut to, &opt).map_err(|e| e.to_string())?;
-    // 先寫暫存檔再改名，中途關掉程式也不會留下半張圖；兩張專輯同圖時各寫各的
-    let tmp = dst.with_extension(format!("{:?}.tmp", std::thread::current().id()));
-    let mut out = std::io::BufWriter::new(fs::File::create(&tmp).map_err(|e| e.to_string())?);
-    // 最長 1,800 點，放得進 16 位元。顏色不縮小，不然紅字的邊會糊
-    let mut jpeg = jpeg_encoder::Encoder::new(&mut out, 86);
+    // 最長幾千點，放得進 16 位元。顏色不縮小，不然紅字的邊會糊
+    let mut jpeg = jpeg_encoder::Encoder::new(out, 86);
     jpeg.set_sampling_factor(jpeg_encoder::SamplingFactor::R_4_4_4);
-    jpeg.encode(to.buffer(), tw as u16, th as u16, jpeg_encoder::ColorType::Rgb).map_err(|e| e.to_string())?;
-    // 最後一段這時才真的寫進去；磁碟滿了不能當成完成
-    out.flush().map_err(|e| e.to_string())?;
-    drop(out);
-    fs::rename(&tmp, dst).map_err(|e| e.to_string())
+    jpeg.encode(to.buffer(), tw as u16, th as u16, jpeg_encoder::ColorType::Rgb).map_err(|e| e.to_string())
 }
 
 /// 測試與工具用：檔名是否為支援的音檔。

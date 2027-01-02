@@ -1,5 +1,5 @@
 // 換頁、搜尋、鍵盤。
-import { $, h, icon, main, REMOTE, toast, failure, popOpen, closePop, dialog, settle, listOf, act, get, post, typed, ibtn, memo, MAC, MINI, resize, hook } from './ui.js'
+import { $, h, icon, main, REMOTE, toast, notice, failure, popOpen, closePop, dialog, settle, listOf, act, get, post, typed, ibtn, memo, MAC, MINI, resize, hook } from './ui.js'
 import { empty } from './items.js'
 import { dropLive } from './match.js'
 import * as air from './air.js'
@@ -117,7 +117,7 @@ function onScan(s) {
   scan = s; $('scan').hidden = !s.running; progress()
   whileScanning(s, stale, go)
   if (wasScanning && !s.running) {
-    toast(scanned(s))
+    notice(scanned(s))
     stale()
     if (/^#\/((home|albums|people|tracks|settings)?$|(lists|list|tag)\b)/.test(here)) go()
   }
@@ -202,7 +202,7 @@ player.start({ onScan, onLists, onUpdate, onLibrary, onPlayed: stale, onTrack: (
 let faults = null
 async function notices() {
   const r = await get('/api/notices')
-  if (faults !== null && r.faults > faults) toast(T`Rondo 有一件背景工作出錯，已經接著做其他的。詳細在問題報告裡`)
+  if (faults !== null && r.faults > faults) notice(T`Rondo 有一件背景工作出錯，已經接著做其他的。詳細在問題報告裡`)
   faults = r.faults
   if (!r.list.length || document.querySelector('dialog[open]')) return
   const back = r.lost && h('button', { class: 'btn main', type: 'button', onclick: async () => { back.disabled = true; if (await post('/api/backup/restore', { path: r.lost })) { d.close(); location.hash = '#/settings' } else back.disabled = false } }, T`重新啟動並還原`)

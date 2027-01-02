@@ -278,7 +278,7 @@ fn looks_like_one_long_file() {
     let mut want = vec![0f32; 235 * FRAME];
     pcm::convert(&[&edge[..], &m.frames.concat(), &edge].concat(), &mut want);
     let head = all.len() - want.len() * 4;
-    assert!(all[head..].chunks_exact(4).zip(&want).all(|(a, b)| a == b.to_le_bytes()));
+    assert!(all[head..].as_chunks::<4>().0.iter().zip(&want).all(|(a, b)| *a == b.to_le_bytes()));
     let mut r = fastrand::Rng::with_seed(5);
     for _ in 0..200 {
         let at = r.usize(..all.len());
@@ -293,7 +293,7 @@ fn decode(mpv: &Path, file: &str, more: &[String], to: &Path) -> Vec<f32> {
     assert!(ok.success());
     let b = std::fs::read(to).unwrap();
     let at = b.windows(4).position(|w| w == b"data").unwrap() + 8;
-    b[at..].chunks_exact(4).map(|x| f32::from_le_bytes([x[0], x[1], x[2], x[3]])).collect()
+    b[at..].as_chunks::<4>().0.iter().map(|x| f32::from_le_bytes([x[0], x[1], x[2], x[3]])).collect()
 }
 
 /// 交給真的 mpv：和同一段聲音的 DSF 一樣大聲、一樣長，跳到中間的位置也對。

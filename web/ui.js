@@ -78,14 +78,16 @@ export const date = d => {
 const gone = () => REMOTE ? T`連不到電腦` : T`Rondo 已關閉，請重新開啟`
 /** 在這支手機上播放時，由 phone.js 接手其中幾項；電腦端全部是空的。 */
 export const hook = {}
-let toastTimer
+let toastTimer, later = ''
 /** `undo` 是 [文字, 函式]，放在訊息後面的按鈕。 */
 export function toast(msg, undo) {
   const t = $('toast'); t.replaceChildren(msg, ...(undo ? [h('button', { type: 'button', onclick: () => { t.hidden = true; undo[1]() } }, undo[0])] : [])); t.hidden = false
   // 對話框會蓋住整個畫面，這時要放進對話框裡才看得到、按得到
   const top = [...document.querySelectorAll('dialog:modal')].at(-1) || document.body; if (t.parentNode !== top) top.append(t)
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, undo ? 10000 : 4000)
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; const m = later; later = ''; if (m) toast(m) }, undo ? 10000 : 4000)
 }
+/** 自己跳出來的通知：「復原」還在時等它收起來，不然就按不到了。 */
+export const notice = msg => { const t = $('toast'); if (!t.hidden && t.querySelector('button')) later = msg; else toast(msg) }
 export const failure = e => e instanceof TypeError || e.name === 'TimeoutError' ? hook.why?.() || gone() : T.said(e.message)
 /** 等一下就要的先問，`get` 拿走現成的。只用一次；回來超過一秒的不算，才不會看到舊的。 */
 const early = new Map(), spent = e => performance.now() - e.at > 1000

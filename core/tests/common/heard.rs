@@ -67,7 +67,7 @@ impl Tap {
 
 /// 只看左聲道。
 pub fn left(b: &[u8]) -> Vec<f64> {
-    b.chunks_exact(FRAME).map(|f| f64::from_le_bytes(f[..8].try_into().unwrap())).collect()
+    b.as_chunks::<FRAME>().0.iter().map(|f| f64::from_le_bytes(f[..8].try_into().unwrap())).collect()
 }
 
 /// 播出來的最後一段，是從 `whole` 的第幾個取樣開始、一直到最後；從 `at` 附近找。

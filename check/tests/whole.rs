@@ -598,6 +598,14 @@ async fn own_songs() {
     let song = wav(6.0, 44100, 400.0);
     // 還沒問就送來的不收
     assert_eq!(send(&url, "song?ext=wav", &song).await, 409);
+    // 不收也要讀完、好好掛斷：硬切斷的話，Windows 會連 409 一起丟掉。夠大，系統的暫存放不下
+    let big = vec![0; 16 << 20];
+    let mut c = tokio::net::TcpStream::connect(("127.0.0.1", url.port)).await.unwrap();
+    c.write_all(format!("POST {}song?ext=wav HTTP/1.1\r\nHost: 127.0.0.1:{}\r\nContent-Length: {}\r\n\r\n", url.path, url.port, big.len()).as_bytes()).await.unwrap();
+    c.write_all(&big).await.unwrap();
+    let mut got = String::new();
+    c.read_to_string(&mut got).await.unwrap();
+    assert!(got.starts_with("HTTP/1.1 409"), "{got}");
     let sent = std::cell::Cell::new(false);
     let u = url.clone();
     let work = async {

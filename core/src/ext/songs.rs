@@ -208,6 +208,14 @@ fn day(s: &str) -> Option<i64> {
     Some((n(1)? * 365.25 + n(2)? * 30.44 + n(3).unwrap_or(1.0)) as i64)
 }
 
+/// `2010-04-06` → `20100406`；沒寫幾號的當成 1 號，沒寫幾月的不算。
+fn date(s: &str) -> Option<i64> {
+    let c = DAY.captures(s)?;
+    let n = |i: usize| c.get(i).and_then(|m| m.as_str().parse::<i64>().ok());
+    let (y, m, d) = (n(1)?, n(2)?, n(3).unwrap_or(1));
+    ((1..=12).contains(&m) && (1..=31).contains(&d)).then_some(y * 10_000 + m * 100 + d)
+}
+
 /// 一個人的各種寫法。
 fn spelled(name: &str, infobox: &str) -> BTreeSet<String> {
     let mut out = BTreeSet::from([soft(name)]);
@@ -536,7 +544,8 @@ pub(crate) fn blank(to: &Path) -> Result<Connection> {
         CREATE TABLE work(id INTEGER PRIMARY KEY, title TEXT NOT NULL, year INTEGER);
         CREATE TABLE single(id INTEGER PRIMARY KEY, year INTEGER NOT NULL, who TEXT NOT NULL);
         CREATE TABLE song(key TEXT NOT NULL, work INTEGER NOT NULL, use INTEGER NOT NULL, single INTEGER NOT NULL);
-        CREATE TABLE label(single INTEGER NOT NULL, key TEXT NOT NULL, title TEXT NOT NULL, artist TEXT NOT NULL, disc TEXT NOT NULL, PRIMARY KEY(single,key)) WITHOUT ROWID;")).map_err(err)?;
+        CREATE TABLE label(single INTEGER NOT NULL, key TEXT NOT NULL, title TEXT NOT NULL, artist TEXT NOT NULL, disc TEXT NOT NULL, PRIMARY KEY(single,key)) WITHOUT ROWID;
+        CREATE TABLE air(work INTEGER PRIMARY KEY, day INTEGER NOT NULL);")).map_err(err)?;
     Ok(db)
 }
 
@@ -644,6 +653,9 @@ pub fn build(zip: &Path, to: &Path, stop: &dyn Fn() -> Result<()>) -> Result<usi
         let c = &cast[s];
         tx.prepare_cached("INSERT INTO song VALUES(?,?,?,?)").and_then(|mut q| q.execute(params![k, a, u - OP, s])).map_err(err)?;
         tx.prepare_cached("INSERT OR IGNORE INTO work VALUES(?,?,?)").and_then(|mut q| q.execute(params![a, w.name, w.date.get(..4).and_then(|y| y.parse::<i64>().ok())])).map_err(err)?;
+        if let Some(d) = date(&w.date) {
+            tx.prepare_cached("INSERT OR IGNORE INTO air VALUES(?,?)").and_then(|mut q| q.execute(params![a, d])).map_err(err)?;
+        }
         tx.prepare_cached("INSERT OR IGNORE INTO single VALUES(?,?,?)").and_then(|mut q| q.execute(params![s, c.year, json!([c.out, c.inner, c.people]).to_string()])).map_err(err)?;
         let one = &d.subjects[s];
         let artist = ARTIST.captures(&one.infobox).map(|c| c[1].trim().to_string()).unwrap_or_default();
@@ -691,6 +703,17 @@ pub(crate) fn about(path: &Path) -> Option<(i64, String)> {
 /// 有沒有歌名原本的寫法：0.11 以前整理的只有比對鍵，照用；再下載一次就會補上。
 pub(crate) fn named(path: &Path) -> bool {
     open(path).is_ok_and(|db| db.query_row("SELECT 1 FROM sqlite_master WHERE name='label'", [], |_| Ok(())).is_ok())
+}
+
+/// 每部動畫的名稱、年份、哪一天開播。0.11 以前整理的沒有，是 `None`；再下載一次就會補上。
+pub(crate) fn aired(path: &Path) -> Result<Option<Vec<(String, i64, i64)>>> {
+    if !path.exists() {
+        return Ok(None);
+    }
+    let Ok(db) = open(path) else { return Ok(None) };
+    let Ok(mut q) = db.prepare("SELECT w.title,w.year,a.day FROM air a JOIN work w ON w.id=a.work WHERE w.year IS NOT NULL") else { return Ok(None) };
+    let r = q.query_map([], |r| r.try_into()).map_err(err)?.collect::<rusqlite::Result<_>>();
+    r.map(Some).map_err(err)
 }
 
 pub(crate) fn seal(path: &Path, sum: &str) -> Result<()> {

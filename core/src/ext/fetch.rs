@@ -745,13 +745,22 @@ pub fn no_vocal(title: &str) -> bool {
     ["instrumental", "offvocal", "カラオケ", "karaoke", "inst.", "(inst", "withoutvocal", "ボーカルレス", "backtrack"].iter().any(|x| t.contains(x))
 }
 
+/// 演唱者寫的是已經查到的其他寫法，例如羅馬字。要剛好是其中一位，只是名字裡有的不算。
+fn known_as(song: &Song, r: &Value) -> bool {
+    !song.also.is_empty() && names::parse(&[s(r, "artistName")], true).iter().any(|c| song.also.contains(&names::key(&c.name)))
+}
+
+fn same_song(song: &Song, r: &Value) -> bool {
+    tkey(s(r, "trackName")) == tkey(&song.title) && r["duration"].as_f64().is_some_and(|d| (d - song.dur).abs() <= 3.0)
+}
+
 /// `had` 是以前配到的那一份：名字沾得上邊就好。
 fn fits(song: &Song, r: &Value, had: bool) -> bool {
     let (who, album) = (s(r, "artistName"), tkey(&song.album));
     // 只是別人名字的一部分時不算；連專輯名稱也一樣的，就是同一首
     let same = !album.is_empty() && tkey(s(r, "albumName")) == album;
     let singer = song.names.iter().filter(|n| n.chars().count() >= 2).any(|n| judge::alone(n, who) || (same || had) && crate::text::norm(who).contains(n.as_str())) || (!song.artist.is_empty() && alike(&song.artist, who) > 0.8);
-    singer && tkey(s(r, "trackName")) == tkey(&song.title) && r["duration"].as_f64().is_some_and(|d| (d - song.dur).abs() <= 3.0)
+    singer && same_song(song, r)
 }
 
 /// 曲名、演唱者、曲長都要對得上；有同步歌詞的優先。曲名只是檔名時不查。`old` 是以前配到的那一份。
@@ -760,9 +769,11 @@ pub fn lyrics(net: &Net, song: &Song, old: Option<&str>) -> R<Found> {
         return Ok(Found::No(json!([])));
     }
     let all = song_search(net, &song.title)?;
-    let mut good: Vec<&Value> = all.iter().filter(|r| has_words(r) && fits(song, r, false)).collect();
-    good.sort_by_key(|r| (s(r, "syncedLyrics").trim().is_empty(), ((r["duration"].as_f64().unwrap_or(0.0) - song.dur).abs() * 10.0) as i64));
-    if let Some(r) = good.first() {
+    let mut good: Vec<(&Value, bool)> = all.iter().filter(|r| has_words(r)).map(|r| (r, fits(song, r, false))).filter(|(r, plain)| *plain || same_song(song, r) && known_as(song, r)).collect();
+    // 有時間的優先；日文歌有原文也有羅馬字的時候要原文，再來才是標籤怎麼寫就怎麼寫的
+    let kana = |r: &Value| ["syncedLyrics", "plainLyrics"].iter().any(|k| kana(s(r, k)));
+    good.sort_by_key(|(r, plain)| (s(r, "syncedLyrics").trim().is_empty(), !kana(r), !plain, ((r["duration"].as_f64().unwrap_or(0.0) - song.dur).abs() * 10.0) as i64));
+    if let Some((r, _)) = good.first() {
         return Ok(Found::Yes(Box::new(lyrics_data(r)), true));
     }
     if !song.artist.is_empty() {
@@ -934,7 +945,7 @@ mod tests {
     #[test]
     fn a_name_inside_another_name_is_someone_else() {
         let song = |tag: &str| Song { key: String::new(), title: "歌".into(), artist: tag.into(), album: "集".into(), dur: 200.0, path: String::new(), named: true,
-                                      names: names::parse(&[tag], true).into_iter().flat_map(|c| [Some(c.name), c.character]).flatten().map(|n| names::key(&n)).collect() };
+                                      names: names::parse(&[tag], true).into_iter().flat_map(|c| [Some(c.name), c.character]).flatten().map(|n| names::key(&n)).collect(), also: Vec::new() };
         let r = |who: &str, album: &str| json!({"trackName": "歌", "artistName": who, "albumName": album, "duration": 200.0});
         for (tag, who) in [("MIKA", "Mika Nakashima"), ("YUI", "Yui Horie"), ("AI", "Aimer"), ("nano", "nano.RIPE"), ("Jay", "Jay-Z"), ("angela", "Angela Aki"), ("TRUE", "DREAMS COME TRUE"), ("美嘉", "中島 美嘉"), ("ナノ", "ナノウ"), ("スミス", "サム・スミス"), ("サム", "サム・スミス"), ("Revolution", "The T.M.Revolution Band"), ("與志子", "中島與志子"), ("那須", "那須與一"), ("斉藤", "斉藤和義"), ("中島", "中島とも子"), ("Eagles", "Eagles of Death Metal"), ("Boston", "Boston Pops Orchestra")] {
             assert!(!fits(&song(tag), &r(who, ""), false), "{tag} {who}");
@@ -958,10 +969,14 @@ mod tests {
 
     #[test]
     fn lyrics_must_match_singer_and_length() {
-        let song = Song { key: String::new(), title: "恋愛サーキュレーション".into(), artist: "千石撫子 (CV. 花澤香菜)".into(), album: String::new(), dur: 254.0, path: String::new(), named: true, names: vec!["花澤香菜".into(), "千石撫子".into()] };
+        let song = Song { key: String::new(), title: "恋愛サーキュレーション".into(), artist: "千石撫子 (CV. 花澤香菜)".into(), album: String::new(), dur: 254.0, path: String::new(), named: true, names: vec!["花澤香菜".into(), "千石撫子".into()], also: Vec::new() };
         let r = |who: &str, d: f64| json!({"trackName": "恋愛サーキュレーション", "artistName": who, "duration": d});
         assert!(fits(&song, &r("花澤 香菜", 255.2), false));
         assert!(!fits(&song, &r("花澤 香菜", 90.0), false));
         assert!(!fits(&song, &r("別人", 254.0), false));
+        // 已經查到的其他寫法：剛好是其中一位才算
+        assert!(!known_as(&song, &r("Kana Hanazawa", 254.0)));
+        let song = Song { also: vec!["kanahanazawa".into(), "jin".into()], ..song };
+        assert!(known_as(&song, &r("Kana Hanazawa", 254.0)) && known_as(&song, &r("Someone & Kana Hanazawa", 254.0)) && known_as(&song, &r("Jin feat. Maria", 254.0)) && !known_as(&song, &r("Jinjer", 254.0)));
     }
 }

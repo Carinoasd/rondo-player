@@ -185,6 +185,7 @@ function remember(l, own) {
 /** 刪掉一份清單的下載；別份清單也有的歌留著。 */
 async function dropList(l) {
   const other = new Set(kept.filter(k => k !== l).flatMap(k => k.keys)), list = [...new Set(songsOf(l))].filter(s => !other.has(s.key))
+  if (l.id === DAILY) { auto.daily = false; keep('phoneAuto', JSON.stringify(auto)) }
   if (auto.lists.includes(l.id)) { auto.lists = auto.lists.filter(x => x !== l.id); keep('phoneAuto', JSON.stringify(auto)) }
   kept = kept.filter(k => k !== l)
   await keepLists().catch(e => toast(e.message)); await drop(list); reload()
@@ -192,12 +193,13 @@ async function dropList(l) {
 const drop = list => (following() ? store.decline(list) : store.remove(list.map(s => s.key))).catch(e => toast(e.message))
 
 // ---------- 自動下載 ----------
-/** `lists` 是播放清單的編號；`room` 是自動下載最多占用的 GB。 */
-const auto = { liked: false, lists: [], wifi: true, room: 5, ...read('phoneAuto', {}) }
-const following = () => auto.liked || auto.lists.length > 0
+/** `lists` 是播放清單的編號；`daily` 是每日推薦；`room` 是自動下載最多占用的 GB。 */
+const auto = { liked: false, daily: false, lists: [], wifi: true, room: 5, ...read('phoneAuto', {}) }
+const following = () => auto.liked || auto.daily || auto.lists.length > 0
 /** 按了取消：這次先不抓，下次打開再繼續。 */
 let held = false
-let asked = 0, lining = null, later = 0
+/** `hourly`：每日推薦打開時每小時看一次，一直開著時過了半夜也會換。 */
+let asked = 0, lining = null, later = 0, hourly = 0
 /** 只在 Wi-Fi：瀏覽器不說是哪種網路時（iPhone），看是不是和電腦在同一個網路。換了網路連線不一定會斷，所以下載中也要一直問。 */
 async function allowed() {
   if (held) return false
@@ -208,19 +210,28 @@ async function allowed() {
   }
   return net() === 'wifi'
 }
-/** 向電腦要現在的最愛與清單，下載缺的、清掉不要的。問不到就什麼都不動。 */
+/** 每日推薦記成一份清單，用這個當編號。 */
+const DAILY = 'daily'
+/** 今天的推薦。還不能下載，或今天沒有推薦時，先留著手機裡的那一批，不然換掉就沒得聽。 */
+async function today() {
+  const ids = (await get('/api/daily')).new.map(t => t.id), stop = !ids.length || !await allowed()
+  if (stop) await store.check()
+  const old = kept.find(k => k.id === DAILY)
+  return stop && old && songsOf(old).length ? old.keys.map(k => store.songs.get(k)?.id).filter(Boolean) : ids
+}
+/** 向電腦要現在的最愛、每日推薦與清單，下載缺的、清掉不要的。問不到就什麼都不動。 */
 const line_up = () => lining ??= (async () => {
   if (!me.download || !me.secure || !(following() || [...store.songs.values()].some(s => s.auto))) return
-  const ids = auto.liked ? await get('/api/ids?kind=liked') : [], mine = []
+  const ids = auto.liked ? await get('/api/ids?kind=liked') : [], picks = auto.daily ? await today() : [], mine = auto.daily ? [{ id: DAILY, name: T`每日推薦`, ids: picks }] : []
   for (const id of [...auto.lists]) {
     const r = await fetch('/api/pl/' + id), list = r.ok && await r.json(); if (r.status !== 404 && !Array.isArray(list.ids)) return
     if (list) { ids.push(...list.ids); mine.push(list) } else { auto.lists = auto.lists.filter(x => x !== id); keep('phoneAuto', JSON.stringify(auto)) }
   }
-  await store.follow(ids, auto.room * 1e9, engine.prefs.save, here ? [engine.q.ids[engine.q.index]] : [])
-  for (const l of mine) remember(l, true)
-  kept = kept.filter(k => !k.auto || auto.lists.includes(k.id)); await keepLists()
+  await store.follow(ids, auto.room * 1e9, engine.prefs.save, here ? [engine.q.ids[engine.q.index]] : [], picks)
+  const was = JSON.stringify(kept); for (const l of mine) remember(l, true)
+  kept = kept.filter(k => !k.auto || (k.id === DAILY ? auto.daily : auto.lists.includes(k.id))); await keepLists(); if (JSON.stringify(kept) !== was) reload()
   store.work(engine.able, toast)
-})().catch(() => {}).finally(() => { lining = null })
+})().catch(() => {}).finally(() => { lining = null; clearTimeout(hourly); if (auto.daily) hourly = setTimeout(line_up, 3600e3) })
 const soon = ms => { clearTimeout(later); later = setTimeout(line_up, ms) }
 store.rules(allowed, () => soon(500))
 async function autoSheet() {
@@ -228,7 +239,7 @@ async function autoSheet() {
   const set = f => { f(); held = false; keep('phoneAuto', JSON.stringify(auto)); soon(1500) }
   const tick = (t, on, f) => h('label', {}, h('input', { type: 'checkbox', checked: on, 'aria-label': t, onchange: e => set(() => f(e.target.checked)) }))
   const room = choose(T`空間上限`, [1, 2, 5, 10, 20, 50].map(n => [n, n + ' GB']), auto.room, () => set(() => { auto.room = room.value }))
-  const d = dialog(T`自動下載`, h('div', { class: 'form auto' }, h('b', {}, T`最愛`), tick(T`最愛`, auto.liked, on => { auto.liked = on }),
+  const d = dialog(T`自動下載`, h('div', { class: 'form auto' }, h('b', {}, T`最愛`), tick(T`最愛`, auto.liked, on => { auto.liked = on }), h('b', {}, T`每日推薦`), tick(T`每日推薦`, auto.daily, on => { auto.daily = on }),
     lists.map(l => [h('b', { lang: 'ja' }, l.name), tick(l.name, auto.lists.includes(l.id), on => { auto.lists = on ? [...auto.lists, l.id] : auto.lists.filter(x => x !== l.id) })]),
     h('b', {}, HAND ? T`只用 Wi-Fi` : T`只在同一個網路`), tick(T`只用 Wi-Fi`, auto.wifi, on => { auto.wifi = on }), h('b', {}, T`空間上限`), room))
   const pop = $('pop'); d.append(pop); d.addEventListener('close', () => document.body.append(pop))
@@ -254,7 +265,7 @@ function albums() {
   for (const s of store.songs.values()) if (s.state === 'done') all.set(s.track.album_id, [...(all.get(s.track.album_id) || []), s])
   return [...all].map(([id, l]) => ({ at: 'a' + id, name: l[0].track.album, by: l[0].track.artist, cover: l[0].track, list: l.sort((a, b) => (a.track.disc || 0) - (b.track.disc || 0) || (a.track.no || 0) - (b.track.no || 0)), drop: () => drop(l) })).sort((a, b) => Math.max(...b.list.map(s => s.at)) - Math.max(...a.list.map(s => s.at)))
 }
-const lists = () => kept.map(k => ({ at: 'l' + k.id, name: k.name, list: songsOf(k), drop: () => dropList(k) })).filter(g => g.list.length).map(g => ({ ...g, by: T`${g.list.length} 首`, cover: g.list[0].track }))
+const lists = () => kept.map(k => ({ at: 'l' + k.id, name: k.id === DAILY ? T`每日推薦` : k.name, list: songsOf(k), drop: () => dropList(k) })).filter(g => g.list.length).map(g => ({ ...g, by: T`${g.list.length} 首`, cover: g.list[0].track }))
 const groupMenu = (g, done = () => {}) => [[T`下一首播放`, () => act('add', { ids: g.list.map(s => s.id), next: true })], [T`加到佇列`, () => act('add', { ids: g.list.map(s => s.id) })], [T`刪除下載`, () => { g.drop(); done() }]]
 const groupRow = g => h('div', { class: 'row cov pack', oncontextmenu: e => menu(e, groupMenu(g)) },
   h('button', { class: 'num', type: 'button', 'aria-label': T`播放 ${g.name}`, onclick: () => act('play', { ids: g.list.map(s => s.id) }) }, cover(g.cover)),
@@ -266,7 +277,7 @@ function part(at) {
   return [h('div', { class: 'head' }, h('h1', { lang: 'ja' }, g.name), h('span', { class: 'count' }, bytes(g.list))), playBtns(src, ibtn('more', T`更多`, e => menu(e, groupMenu(g, () => { location.hash = '#/downloads' })), { class: 'btn dots' })), songRows(g.list, src)]
 }
 /** 這支手機下載過的全部不要，也不再自動下載。 */
-const wipe = () => { Object.assign(auto, { liked: false, lists: [] }); keep('phoneAuto', JSON.stringify(auto)); kept = []; keepLists().catch(() => {}); drop([...store.songs.values()]) }
+const wipe = () => { Object.assign(auto, { liked: false, daily: false, lists: [] }); keep('phoneAuto', JSON.stringify(auto)); kept = []; keepLists().catch(() => {}); drop([...store.songs.values()]) }
 pages.downloads = async what => {
   await loaded
   if (what) return part(what)

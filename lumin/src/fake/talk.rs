@@ -111,22 +111,43 @@ const FULL: Fault = (801, "Playlist full");
 
 // ---------- HTTP ----------
 
+/// 連不上的時候：真的把埠關掉，還是接了馬上掛斷。Windows 連一個關著的埠不會馬上失敗，系統會重試兩秒，
+/// 這中間開回來就變成連上了；接了就掛斷，才會馬上知道連不上
+const HANG_UP: bool = cfg!(windows);
+
+/// 開著，但接了就掛斷
+async fn hang_up(l: &TcpListener) {
+    loop {
+        if l.accept().await.is_err() {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+    }
+}
+
 pub(super) async fn control(shared: &Arc<Shared>, tcp: TcpListener) {
     let mut tcp = Some(tcp);
+    // 重開後換了埠，舊的那個
+    let mut old = JoinSet::new();
     let mut conns = JoinSet::new();
     loop {
         let down = lock(&shared.state).down;
         if let Some(until) = down {
             // 關掉，連線的人會馬上被拒絕；說到一半的也斷
-            tcp = None;
+            if !HANG_UP {
+                tcp = None;
+            }
             conns.shutdown().await;
             shared.shut.store(true, Ordering::SeqCst);
             if Instant::now() < until {
                 tokio::select! {
                     () = tokio::time::sleep_until(until.into()) => {}
                     () = shared.wake.notified() => {}
+                    () = async { match &tcp { Some(l) => hang_up(l).await, None => std::future::pending().await } } => {}
                 }
                 continue;
+            }
+            if let Some(l) = tcp.take().filter(|_| *lock(&shared.port) == 0) {
+                old.spawn(async move { hang_up(&l).await });
             }
         }
         let Some(l) = &tcp else {
@@ -184,7 +205,10 @@ async fn serve(shared: &Shared, conn: TcpStream) {
     if let Some((_, action)) = ask.header("soapaction").and_then(|h| h.trim_matches('"').split_once('#')) {
         lock(&shared.state).came.push(action.into());
     }
-    tokio::time::sleep(slow).await;
+    // 等零秒在 Windows 上也要等到下一次時鐘，約 16 毫秒
+    if !slow.is_zero() {
+        tokio::time::sleep(slow).await;
+    }
     let kind = kind(service.0, service.1);
     let (action, done, lost) = {
         let mut s = lock(&shared.state);

@@ -19,7 +19,7 @@ static ONE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 const PLAIN: [&str; 6] = ["--no-config", "--no-video", "--no-terminal", "--ytdl=no", "--load-scripts=no", "--ao-pcm-waveheader=no"];
 
 pub fn pcm(b: &[u8]) -> Vec<i16> {
-    b.chunks_exact(2).map(|x| i16::from_le_bytes([x[0], x[1]])).collect()
+    b.as_chunks::<2>().0.iter().map(|x| i16::from_le_bytes([x[0], x[1]])).collect()
 }
 
 fn play(mpv: &Path, song: &str, out: &Path, more: &[String]) -> Vec<i16> {
@@ -285,7 +285,7 @@ mod whole {
                 let a = 44 + range * 8000 * 6;
                 let (code, _, b) = send(port, "GET", v["url"].as_str().unwrap(), &format!("Range: bytes={a}-{}\r\n", a + (to - from) * 8000 * 6 - 1), "").await;
                 assert_eq!(code, 206);
-                let got: Vec<i16> = b.chunks_exact(6).map(|x| real(f64::from(i32::from_le_bytes([0, x[0], x[1], x[2]])) / 65536.0)).collect();
+                let got: Vec<i16> = b.as_chunks::<6>().0.iter().map(|x| real(f64::from(i32::from_le_bytes([0, x[0], x[1], x[2]])) / 65536.0)).collect();
                 let want = &want[from * 8000..to * 8000];
                 assert!(got.len() == want.len() && (got == want || got[1..] == want[..want.len() - 1]), "{fails} {title} {range}");
             }

@@ -1,6 +1,6 @@
 // 聽歌統計。一週從星期一開始；起訖時間用這台電腦的時區算，跨年、日光節約時間都交給 Date。
 import { h, ibtn, get, menu, pref, keep, long, toast, REMOTE, send } from './ui.js'
-import { card, face, tabs, trackRow, playBtns, empty } from './items.js'
+import { card, workCard, face, tabs, trackRow, playBtns, empty } from './items.js'
 import { pickList } from './playlist-pick.js'
 import { addTo, ask } from './playlist.js'
 
@@ -28,7 +28,13 @@ function spell(kind, a, z, now) {
 }
 const pad = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const parse = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m && new Date(+m[1], m[2] - 1, +m[3]) }
-const url = r => '/api/stats' + (r ? `?from=${r[0] / 1000}&to=${r[1] / 1000}` : '')
+/** 拿來比的前一段；還沒過完的只比到同樣的進度。 */
+export function past(kind, [a, b], now = new Date()) {
+  const p = span(kind, day(a, -1))
+  return [p[0], now < b ? new Date(Math.min(+p[1], +p[0] + Math.max(0, now - a))) : p[1]]
+}
+const url = (r, p) => '/api/stats' + (r ? `?from=${r[0] / 1000}&to=${r[1] / 1000}&since=${p[0] / 1000}&until=${p[1] / 1000}` : '')
+const PAST = T.words({ week: ['前一週', '前一週同期'], month: ['前一個月', '前一個月同期'], year: ['前一年', '前一年同期'] })
 
 const strip = (title, kids) => kids.length > 0 && h('section', {}, h('h2', {}, title), h('div', { class: 'strip' }, kids))
 const times = n => T`${n.toLocaleString(T.lang)} 次`
@@ -39,10 +45,11 @@ export async function statsPage(arg) {
   if (!KINDS.some(k => k[0] === kind)) kind = pref('stats', 'month')
   if (!KINDS.some(k => k[0] === kind)) kind = 'month'
   keep('stats', kind)
+  // 比到這一分鐘就好，同一分鐘再開時電腦不必重算
   const now = new Date(), asked = parse(at)
-  let range = kind === 'all' ? null : span(kind, asked || now), r = await get(url(range))
+  let range = kind === 'all' ? null : span(kind, asked || now), soon = new Date(Math.floor(now / 6e4) * 6e4), load = () => get(url(range, range && past(kind, range, soon))), r = await load()
   // 這一段還沒聽歌時，先看最近有紀錄的那一段
-  if (range && !asked && !r.n && r.last) { range = span(kind, new Date(r.last * 1000)); r = await get(url(range)) }
+  if (range && !asked && !r.n && r.last) { range = span(kind, new Date(r.last * 1000)); r = await load() }
   const go = d => { location.hash = `#/stats/${kind}/${iso(d)}` }
   const pick = k => { location.hash = `#/stats/${k}` + (range && asked && k !== 'all' ? '/' + iso(range[0]) : '') }
   const name = range ? label(kind, range, now) : T`全部|時間`, ids = r.tracks.map(t => t.id), ctx = pickList(ids)
@@ -50,10 +57,10 @@ export async function statsPage(arg) {
   return Object.assign([
     h('div', { class: 'head' }, h('h1', {}, T`聽歌統計`), h('div', { class: 'tools' }, tabs(KINDS, kind, pick))),
     range && h('div', { class: 'span' }, ibtn('left', T`前一段`, () => go(day(range[0], -1)), { disabled: !r.first || r.first * 1000 >= +range[0] }), h('b', {}, name), ibtn('right', T`後一段`, () => go(range[1]), { disabled: range[1] > now })),
-    r.n ? [h('div', { class: 'sub' }, [times(r.n), T`${r.songs.toLocaleString(T.lang)} 首`, long(r.dur)].map(x => h('span', {}, x))),
+    r.n ? [h('div', { class: 'sub' }, [times(r.n), T`${r.songs.toLocaleString(T.lang)} 首`, long(r.dur), r.before != null && `${PAST[kind][+(now < range[1])]} ${times(r.before)}`].filter(Boolean).map(x => h('span', {}, x))),
       playBtns({ ids }, !REMOTE && ibtn('more', T`更多`, e => menu(e, [[T`存成播放清單`, save], [T`加到播放清單`, () => addTo({ ids })]]), { class: 'btn dots' })),
       h('div', { class: 'stats' },
-        strip(T`人物`, r.people.map(bust)), strip(T`專輯`, r.albums.map(a => { const c = card(a); c.append(h('div', { class: 'by' }, times(a.hits))); return c })), strip(T`作曲|多位`, r.composers.map(bust)),
+        strip(T`人物`, r.people.map(bust)), strip(T`第一次聽到`, (r.fresh || []).map(bust)), strip(T`專輯`, r.albums.map(a => { const c = card(a); c.append(h('div', { class: 'by' }, times(a.hits))); return c })), strip(T`作品`, (r.works || []).map(w => { const c = workCard(w); c.append(h('div', { class: 'by' }, times(w.hits))); return c })), strip(T`作曲|多位`, r.composers.map(bust)),
         h('section', {}, h('h2', {}, T`曲目`), h('div', { class: 'rows' }, r.tracks.map((t, i) => trackRow(t, { ids }, true, { ctx, i, note: times(t.hits) })))))]
       : empty(r.first ? T`這段時間沒有播放紀錄` : T`還沒有播放紀錄`)], { air: r.albums.find(a => a.cover)?.cover })
 }

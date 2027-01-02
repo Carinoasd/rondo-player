@@ -146,7 +146,7 @@ fn same_level_as_ffmpeg() {
     std::fs::write(&path, dff(&dsd)).unwrap();
     let run = Command::new(ffmpeg).args(["-v", "error", "-i"]).arg(&path).args(["-f", "f32le", "-"]).output().unwrap();
     assert!(run.status.success(), "{}", String::from_utf8_lossy(&run.stderr));
-    let theirs: Vec<f32> = run.stdout.chunks_exact(4).map(|b| f32::from_le_bytes(b.try_into().unwrap())).collect();
+    let theirs: Vec<f32> = run.stdout.as_chunks::<4>().0.iter().map(|b| f32::from_le_bytes(*b)).collect();
     assert_eq!(theirs.len(), dsd.len());
 
     let (a, p) = tone(&left(&pcm(&dsd), SKIP), RATE, 0.0, 1000.0);

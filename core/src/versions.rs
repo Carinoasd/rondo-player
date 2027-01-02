@@ -1,6 +1,6 @@
 //! 這首歌的其他版本：從 TV size 找到完整版、伴奏、翻唱、現場。只看音樂庫裡已有的標籤，不連網。
 //!
-//! 配錯比漏掉糟：歌名去掉版本說明後要一字不差，還作曲者也一定要對得上；說不準的一律不列。
+//! 配錯比漏掉糟：歌名去掉版本說明後要一字不差，作曲者或線上的作品編號也一定要對得上；說不準的一律不列。
 //! 電台的 `Index::same` 用途相反（寧可多避開幾首），所以另外寫。題目在 `core/tests/versions/`。
 use crate::ext::{credit, local, store};
 use crate::ext::judge::{self, tkey};
@@ -43,6 +43,8 @@ struct Name {
     from: BTreeSet<String>,
     /// 只寫「Remix」，沒有寫是誰的
     vague: bool,
+    /// 寫明是翻唱別人的
+    cover: bool,
     /// 去掉後面所有說明的歌名；誰都有的歌名也留著
     core: String,
     /// 「第 3 章」「Teil 18」：有聲書與廣播劇的段落
@@ -60,6 +62,8 @@ rule!(INST, r"\binst\b|instrumental|\boff[ -]?vocals?\b|karaoke|カラオケ(?:[
 rule!(SHORT, r"^(?:[^/]{1,12}/ ?)?(?:tv|short|(?:tv|short|movie|game|anime|ova|cm|pv|mv|radio)[ -]*(?:size|ver\.?|version|edit|cut|mix)(?: (?:long|short))?(?: ?ver\.?| ?version)?|(?:tv|ショート|テレビ|映画|劇場版|アニメ|ゲーム|ラジオ|cm)+[ -]?(?:サイズ|ver\.?|version|バージョン|ヴァージョン)(?: ?ver\.?)?)$");
 rule!(FULL, r"^(?:full|long|original)(?:[ -]*(?:size|ver\.?|version|mix|chorus))?$|^フル(?:サイズ|コーラス|バージョン| ?ver\.?)?$|^(?:bonus[ -]?track|ボーナス[・ ]?トラック|explicit)$");
 rule!(LIVE, r"^(?:'?\d[\d./ -]*)?live(?:[ -]*(?:ver\.?|version|mix|edit|take|音源)| ?- .+|(?: tour)? ?'?(?:\d{4}\b.*|\d[\d./ -]*)| ?[@「].*| (?:at|in|from) .*(?:[^ -~]|\d|hall|dome|arena|stadium|budokan|zepp|tokyo|osaka|nagoya|yokohama|kyoto|kobe|sapporo|fukuoka|japan|taipei|taiwan|hong kong|seoul|singapore|shanghai|beijing|london|wembley|paris|berlin|new york|los angeles|chicago|boston|san francisco|texas|amsterdam|sydney|montreux|glastonbury|bbc|studio).*)?$|^(?:live|現場|现场|演唱[會会])[ ]?版$|^(?:ライブ|ライヴ)(?: ?ver\.?|バージョン|ヴァージョン|音源)?$|\blive \d{4}$");
+// 翻唱別人的；自己重唱的「self cover」不是
+rule!(COVER, r"^(?:cover|カバー|カヴァー)(?: ?(?:ver\.?|version|live|バージョン|ヴァージョン))?$|^(?:covered|cover) by |^(?:を)?歌ってみた$|^翻唱版?$");
 rule!(REMIX, r"remix|リミックス|混音版?$|\bmix(?: \d{4})?$");
 rule!(VAGUE, r"^(?:the|official)?(?:remix|リミックス)(?:ver|version|バージョン)?$");
 rule!(REMASTER, r"\bre-?master|リマスター");
@@ -132,6 +136,7 @@ fn read(title: &str) -> Name {
         }
         let mark = |m| (m, tkey(&note));
         out.numbered |= SAID.is_match(&note);
+        out.cover |= COVER.is_match(&note);
         if tkey(&note).is_empty() || FEAT.is_match(&note) {
             // 來賓在演出者裡看得到
         } else if ANOTHER.is_match(&note) {
@@ -146,7 +151,7 @@ fn read(title: &str) -> Name {
             out.marks.insert((Mark::Short, String::new()));
         } else if FULL.is_match(&note) {
             out.full |= ["full", "long", "フル"].iter().any(|w| note.starts_with(w));
-        } else if LIVE.is_match(&note) {
+        } else if LIVE.is_match(&note) || COVER.is_match(&note) && note.ends_with("live") {
             out.marks.insert(mark(Mark::Live));
         } else if REMASTER.is_match(&note) {
             out.marks.insert(mark(Mark::Remaster));
@@ -156,7 +161,7 @@ fn read(title: &str) -> Name {
         } else if LANG.is_match(&note) {
             out.lang = true;
             out.marks.insert(mark(Mark::Other));
-        } else if VER.is_match(&note) {
+        } else if VER.is_match(&note) || COVER.is_match(&note) {
             out.marks.insert(mark(Mark::Other));
         } else if TIE.is_match(&note) && FROM.is_match(&note) || note.ends_with("より") && FROM.is_match(&note) {
             // 哪部作品的主題歌；沒有引號就整段拿去比
@@ -286,9 +291,9 @@ fn distinctive(name: &Name) -> bool {
     weight(&name.core) >= 56
 }
 
-/// 同一組作者替不同的人寫，也不會有兩首都叫這個名字的。看過的例外都是中文與外文的歌名。
+/// 同一組作者替不同的人寫，也不會有兩首都叫這個名字的。看過的例外都是中文與外文的歌名，所以有假名就夠，太短的除外。
 fn unique(name: &Name) -> bool {
-    weight(&name.core) >= 72 && name.core.chars().any(|c| ('ぁ'..='ヿ').contains(&c))
+    weight(&name.core) >= 24 && name.core.chars().any(|c| ('ぁ'..='ヿ').contains(&c))
 }
 
 /// 歌詞像不像：0 到 1；有一邊沒有歌詞時是 None。短版只有一部分，所以看短的那一邊有多少在長的裡面。
@@ -301,7 +306,9 @@ fn sung(a: &Song, b: &Song) -> Option<f64> {
 fn same(a: &Song, b: &Song, lone: bool) -> bool {
     let (x, y) = (&a.name, &b.name);
     let (comp, words) = (rel(&a.composer, &b.composer), rel(&a.lyricist, &b.lyricist));
-    if comp == Rel::None || a.name.numbered || b.name.numbered {
+    // 作品相同、歌名也相同時，作曲者不同是標籤打錯字或寫了別名
+    let work = !a.works.is_empty() && a.works == b.works && !x.core.is_empty() && x.core == y.core;
+    if comp == Rel::None && !work || a.name.numbered || b.name.numbered {
         return false;
     }
     let (one, marked) = (voices(a, b), a.marked() || b.marked());
@@ -381,7 +388,14 @@ fn same(a: &Song, b: &Song, lone: bool) -> bool {
     if !one && a.album == b.album && lone && (inst(a) != inst(b)) && (comp == Rel::Same || (a.dur - b.dur).abs() <= 3.0 && a.dur > 60.0) {
         return true;
     }
-    if comp != Rel::Same || words != Rel::Same {
+    if comp != Rel::Same {
+        return false;
+    }
+    // 寫明是翻唱，唱的就是這位作曲者的這首歌；沒有作詞者也說得通
+    if !one && x.cover != y.cover && words == Rel::Unknown && unique(x) {
+        return true;
+    }
+    if words != Rel::Same {
         return false;
     }
     // 別人唱的：同一組作者也可能有兩首同名的（「LOVE SONG」），要歌名夠特別，或歌詞也相同
@@ -475,11 +489,12 @@ fn load(db: &Connection, me: i64, ids: Vec<(i64, Name)>) -> Result<Vec<Song>> {
     // 標籤沒有寫的用線上的；作品只有線上有
     let mut online: HashMap<i64, HashMap<i64, credit::Known>> = HashMap::new();
     let mut out: Vec<Song> = Vec::new();
-    // 正在找的那首先做好：標籤寫的作曲者已經不同的，不必再讀那張專輯的線上資料，同名幾百首時才不會慢
+    // 正在找的那首先做好：同名的很多時，標籤寫的作曲者已經不同的，不必再讀那張專輯的線上資料，才不會慢
+    let many = all.len() > 40;
     let mut all: Vec<_> = all.into_iter().collect();
     all.sort_by_key(|x| x.0 != me);
     for (id, (s, key)) in all {
-        if let Some(mine) = out.first().filter(|_| role.contains_key(&(id, "composer"))) {
+        if let Some(mine) = out.first().filter(|_| many && role.contains_key(&(id, "composer"))) {
             let who = |r: &'static str| role.get(&(id, r)).cloned().unwrap_or_default();
             let bare = Song::new((id, s.album), "", s.dur, [who("artist"), who("composer"), who("lyricist")], Vec::new());
             if rel(&bare.composer, &mine.composer) == Rel::None {
@@ -562,14 +577,19 @@ pub fn find(db: &Connection, id: i64) -> Result<Vec<(i64, Vec<&'static str>)>> {
     let mut all = load(db, id, near.into_iter().collect())?;
     let Some(at) = all.iter().position(|s| s.id == id) else { return Ok(Vec::new()) };
     let me = all.remove(at);
+    Ok(pick(&me, all))
+}
+
+/// 從可能的歌裡挑出真的是其他版本的，排好順序。
+fn pick(me: &Song, mut all: Vec<Song>) -> Vec<(i64, Vec<&'static str>)> {
     all.sort_by_key(|s| (s.album != me.album, s.id));
     let mut out: Vec<(&Song, Vec<&'static str>)> = Vec::new();
-    for (s, (lone, few)) in all.iter().zip(lone(&me, &all)) {
+    for (s, (lone, few)) in all.iter().zip(lone(me, &all)) {
         // 同一張專輯有兩首同名的，說不出這個版本是哪一首的，除非有作品的編號
         if !few && (me.works.is_empty() || s.works.is_empty()) {
             continue;
         }
-        let k = kinds(&me, s, lone);
+        let k = kinds(me, s, lone);
         if !k.is_empty() && !out.iter().any(|(o, _)| copy(o, s)) {
             out.push((s, k));
         }
@@ -577,7 +597,7 @@ pub fn find(db: &Connection, id: i64) -> Result<Vec<(i64, Vec<&'static str>)>> {
     // 完整版最想找，其次照種類
     let rank = |k: &[&str]| ["full", "plain", "short", "inst", "live", "remix", "remaster", "other", "cover"].iter().position(|x| *x == k[0]);
     out.sort_by_key(|(_, k)| rank(k));
-    Ok(out.into_iter().map(|(s, k)| (s.id, k)).collect())
+    out.into_iter().map(|(s, k)| (s.id, k)).collect()
 }
 
 /// 同名的超過這麼多首就不看標籤，只看作品的編號。
@@ -615,7 +635,7 @@ mod tests {
     fn titles_come_apart() {
         for (t, key, marks) in [("記憶～海～ (TV size)", "記憶|海", vec![Mark::Short]), ("記憶〜海〜 -Live ver.-", "記憶|海", vec![Mark::Live]), ("海へ (TV size) (off vocal)", "海へ", vec![Mark::Short, Mark::Inst]),
             ("Dear Moon (Live) -English ver.-", "dearmoon", vec![Mark::Live, Mark::Other]), ("Brand-new Day", "brandnewday", vec![]), ("A-B-C", "abc", vec![]), ("(Live)", "", vec![]), ("恋 ～after～", "恋|after", vec![]),
-            ("Where We Live", "wherewelive", vec![]), ("off vocal ver.", "", vec![Mark::Other]), ("オリジナル・カラオケ", "", vec![]), ("M01A (別ver.)", "", vec![Mark::Other]), ("恋 ～Best mix 2007～", "恋", vec![Mark::Remix]), ("恋 (10 years after Ver.)", "恋", vec![Mark::Other]), ("恋 ～without you～", "恋|withoutyou", vec![]), ("Opening (TV size)", "", vec![Mark::Short]), ("海へ feat. KAI", "海へ", vec![]), ("海へ ～Long Live～", "海へ|longlive", vec![])] {
+            ("Where We Live", "wherewelive", vec![]), ("off vocal ver.", "", vec![Mark::Other]), ("オリジナル・カラオケ", "", vec![]), ("M01A (別ver.)", "", vec![Mark::Other]), ("恋 ～Best mix 2007～", "恋", vec![Mark::Remix]), ("恋 (10 years after Ver.)", "恋", vec![Mark::Other]), ("恋 ～without you～", "恋|withoutyou", vec![]), ("Opening (TV size)", "", vec![Mark::Short]), ("海へ feat. KAI", "海へ", vec![]), ("海へ ～Long Live～", "海へ|longlive", vec![]), ("夏夜のマジック (Cover Live)", "夏夜のマジック", vec![Mark::Live]), ("オレンジ（歌ってみた）", "オレンジ", vec![Mark::Other])] {
             let n = read(t);
             assert_eq!((n.key.as_str(), n.marks.iter().map(|m| m.0).collect::<Vec<_>>()), (key, marks), "{t}");
         }

@@ -105,15 +105,15 @@ pub(crate) struct Track {
     /// 音樂庫裡有好幾位不同的作曲者寫過這個歌名
     common: bool,
     /// 伴奏、廣播劇、語音、廣播節目，除非出發點就是這種，否則少選
-    odd: bool,
+    pub odd: bool,
     /// 一百秒以內是 1，四十五秒以內是 2
-    short: u8,
+    pub short: u8,
     /// 超過二十分鐘的曲子是 1。整張一檔、廣播節目、混音是 2：超過四十五分鐘，或很長又沒有作曲者
-    long: u8,
+    pub long: u8,
     /// 配樂：沒有人唱
     score: bool,
     /// 在收起來的版本裡、主要版本也有的歌：主要版本那一首的編號，只選那一首。其他是 0
-    main: i64,
+    pub main: i64,
     pub feats: Vec<Feat>,
 }
 

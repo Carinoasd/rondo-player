@@ -2513,7 +2513,7 @@ impl Deck {
             // 人按下一首一秒最多三四下
             let fast = ran > 1 + (self.ago.as_secs_f64() * 4.0) as usize;
             // 走過的多半都開始過，又快到人按不出來，是一首一首試過去的；只開始過一兩首卻走了很遠，是有人點的
-            let tried = fast && ran * 2 >= k - c;
+            let tried = fast && k > c && ran * 2 >= k - c;
             let jumped = missed.len() > 1 && (1..=missed.len()).contains(&ran) && !tried && self.src.asked() != Some(0);
             // 開始過不只一首，又沒有快到人按不出來：看不出來是按了幾下，還是檔案都拿不到（數字比編號早一點問到，會少一）。先當成按的，再去看檔案在不在
             let unsure = missed.first().copied().filter(|_| jumped && ran > 1 && half.is_none());

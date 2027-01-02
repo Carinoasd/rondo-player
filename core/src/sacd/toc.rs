@@ -152,7 +152,7 @@ const GENRES: [&str; 30] = ["", "", "Adult Contemporary", "Alternative Rock", "C
 
 /// 一格四個位元組：分類、保留、類型。
 fn genre(b: &[u8]) -> String {
-    b.chunks_exact(4).filter(|g| g[0] == 1).filter_map(|g| GENRES.get(usize::from(g[3]))).find(|g| !g.is_empty()).map_or(String::new(), |g| g.to_string())
+    b.as_chunks::<4>().0.iter().filter(|g| g[0] == 1).filter_map(|g| GENRES.get(usize::from(g[3]))).find(|g| !g.is_empty()).map_or(String::new(), |g| g.to_string())
 }
 
 // ---------- 目錄 ----------

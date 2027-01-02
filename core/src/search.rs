@@ -524,6 +524,12 @@ impl Index {
                 g.truncate(n);
             }
         }
+        // 專輯的筆記裡寫到的排在最後；只打一個字的話太多張都有
+        if whole.len > 1 {
+            let mut seen: HashSet<i64> = got[1].iter().copied().collect();
+            let has = |t: &str| { let t: Vec<u16> = code(&fold(t)).collect(); whole.within(&t) || words.iter().all(|w| w.within(&t)) };
+            got[1].extend(crate::edit::notes(db)?.into_iter().filter(|n| has(&n.1) && seen.insert(n.0)).map(|n| n.0).take(24));
+        }
         // 完全找不到的那一類才放寬
         for (g, (l, n)) in got.iter_mut().zip(lists) {
             if g.is_empty() {

@@ -303,13 +303,16 @@ async fn lossy_formats_become_wav() {
         assert_eq!((got.code, head.header("content-length")), (200, Some(&*got.body.len().to_string())), "{title}");
         let (_, bits, _, pcm) = open_wav(&got.body);
         let want = Command::new("ffmpeg").args(["-v", "error", "-i"]).arg(r.music.join(format!("{title}.{end}"))).args(["-ac", "2", "-f", &format!("s{bits}le"), "-"]).output().unwrap().stdout;
-        assert_eq!(pcm.len(), want.len(), "{title} 長度");
+        // AAC 最後一個封包補滿的那一段，新的 ffmpeg 照檔案寫的長度剪掉，mpv 裡的留著（在電腦上播也一樣）：只能剛好多到補滿一包
+        let packet = 1024 * 2 * usize::from(bits) / 8;
+        let whole = if codec == "AAC" { want.len().next_multiple_of(packet) } else { want.len() };
+        assert!([want.len(), whole].contains(&pcm.len()), "{title} 長度 {}，要 {} 或 {whole}", pcm.len(), want.len());
         if title != "six" {
             // 兩份解碼器的浮點運算會差一點點，但不能差一個取樣
             let n = |b: &[u8]| i32::from_le_bytes([0, b[0], b[1], b[2]]) >> 8;
             // AAC 最前面 576 個取樣，mpv 解出來是無聲（在電腦上播也一樣）
             let skip = if codec == "AAC" { 576 * 2 } else { 0 };
-            let far = pcm.chunks_exact(3).zip(want.chunks_exact(3)).skip(skip).map(|(a, b)| (n(a) - n(b)).unsigned_abs()).max().unwrap();
+            let far = pcm.as_chunks::<3>().0.iter().zip(want.as_chunks::<3>().0.iter()).skip(skip).map(|(a, b)| (n(a) - n(b)).unsigned_abs()).max().unwrap();
             assert!(far < 64, "{title} 最多差 {far}");
         }
         let x = get(&f.url, "1000-1999").await;
@@ -358,7 +361,7 @@ async fn cue_songs_join_without_a_gap() {
         if *name == "lossy.mp3" {
             // 兩份解碼器的捨入不同，比長度與最大的誤差；差一個取樣的話誤差會大到幾百萬
             let n = |b: &[u8]| i32::from_le_bytes([0, b[0], b[1], b[2]]) >> 8;
-            let far = all.chunks_exact(3).zip(whole[from..].chunks_exact(3)).map(|(a, b)| (n(a) - n(b)).unsigned_abs()).max().unwrap();
+            let far = all.as_chunks::<3>().0.iter().zip(whole[from..].as_chunks::<3>().0.iter()).map(|(a, b)| (n(a) - n(b)).unsigned_abs()).max().unwrap();
             assert!(all.len() == whole.len() - from && far < 64, "{name} {} {} {far}", all.len(), whole.len() - from);
         } else {
             assert_eq!((first_difference(&all, &whole[from..]), all.len()), (None, whole.len() - from), "{name}");

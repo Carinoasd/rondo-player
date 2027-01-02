@@ -103,7 +103,9 @@ impl Source for Shop {
     fn song(&self, id: i64) -> Later<'_, Result<Song, Miss>> {
         Box::pin(async move {
             let slow = *self.slow.lock().unwrap();
-            sleep(slow).await;
+            if !slow.is_zero() {
+                sleep(slow).await;
+            }
             if let Some(e) = self.broken.lock().unwrap().get(&id) {
                 return Err(if e.starts_with("連不到") || e.starts_with("硬碟") { Miss::Gone(e.clone()) } else { Miss::Bad(e.clone()) });
             }

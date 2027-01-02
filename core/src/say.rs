@@ -451,12 +451,10 @@ fn numeric(c: &[Ch], this: i64) -> Vec<(Tok, usize)> {
             out.push((Tok::Years(from, last), next(n, "時代|年間|年代").unwrap_or(n)));
         }
     }
-    for w in ["最近|近|過去|這|ここ|直近|last|past|the last|the past|過去的|最近的"] {
-        if let Some(n) = next(0, w) {
-            if let Some((v, k, _)) = number(&c[n..]) {
-                if let Some(e) = next(n + k, "年|年內|年間|年来|個年頭|years") {
-                    out.push((Tok::Years(this - v as i64 + 1, this), e));
-                }
+    if let Some(n) = next(0, "最近|近|過去|這|ここ|直近|last|past|the last|the past|過去的|最近的") {
+        if let Some((v, k, _)) = number(&c[n..]) {
+            if let Some(e) = next(n + k, "年|年內|年間|年来|個年頭|years") {
+                out.push((Tok::Years(this - v as i64 + 1, this), e));
             }
         }
     }

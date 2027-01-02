@@ -51,6 +51,31 @@ fn counts_only_what_was_heard_in_the_span() {
     assert_eq!(stats::stats(&db, f64::MIN, f64::MAX).unwrap()["n"], 8);
 }
 
+/// 最常聽的作品、第一次聽到的人，和前一段的比較。沒有更早的紀錄時不說誰是第一次、也不比。
+#[test]
+fn works_new_people_and_the_time_before() {
+    let tmp = tempfile::tempdir().unwrap();
+    let anime = |t: &str, who: &str, album: &str| song(t, &[who], "丙山", album);
+    let db = library(tmp.path(), &[
+        ("/1.flac", anime("一", "甲野", "TVアニメ「星の庭」オープニングテーマ")), ("/2.flac", anime("TVアニメ「星の庭」より 二", "乙川", "TVアニメ「星の庭」サウンドトラック")),
+        ("/3.flac", anime("三", "丁田", "TVアニメ「海の家」主題歌")), ("/4.flac", anime("四", "戊井", "ただのアルバム")), ("/5.flac", anime("五", "己田", "ただのアルバム2"))]);
+    db.execute_batch(rondo_core::playlist::SCHEMA).unwrap();
+    db.execute_batch(rondo_core::brought::SCHEMA).unwrap();
+    db.execute("INSERT INTO pl_heard(batch,path,n) VALUES(1,'/5.flac',9)", []).unwrap();
+    play(&db, "/1.flac", &[50.0, 110.0, 120.0]);
+    play(&db, "/2.flac", &[130.0]);
+    play(&db, "/3.flac", &[60.0, 70.0, 140.0]);
+    play(&db, "/4.flac", &[150.0, 160.0]);
+    play(&db, "/5.flac", &[170.0]);
+    let all = rondo_core::works::all(&db).unwrap();
+    let v = stats::full(&db, 100.0, 200.0, Some((0.0, 65.0)), &all).unwrap();
+    assert_eq!(names(&v["works"], "title"), ["星の庭 3", "海の家 1"], "{}", v["works"]);
+    assert_eq!(names(&v["fresh"], "name"), ["戊井 2", "乙川 1"], "以前聽過的、搬來的次數裡有的都不算");
+    assert_eq!((v["before"].clone(), v["n"].clone()), (json!(2), json!(7)));
+    let v = stats::full(&db, 0.0, 200.0, Some((-100.0, 0.0)), &all).unwrap();
+    assert_eq!((v["fresh"].clone(), v["before"].clone()), (json!([]), Value::Null));
+}
+
 #[test]
 fn an_empty_history_is_fine() {
     let tmp = tempfile::tempdir().unwrap();

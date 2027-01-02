@@ -40,7 +40,7 @@ _PAIR = re.compile(rf"^{_JP}(?:[&・]{_JP})+$")
 # 名字本身就含有分隔符號的團體，不拆開。core/src/names.rs 有同一份
 FIXED = ["22/7", "ハロー、ハッピーワールド!", "Hello, Happy World!", "MYTH & ROID", "+α/あるふぁきゅん。", "ラッツ & スター",
          "Wake Up, Girls!", "Run Girls, Run!", "Fear, and Loathing in Las Vegas", "Earth, Wind & Fire", "AC/DC",
-         "MAN WITH A MISSION", "Sleeping with Sirens", "Down with Webster", "Swimming with Dolphins", "Dances with White Girls", "Dance with the Dead"]
+         "MAN WITH A MISSION", "Sleeping with Sirens", "Down with Webster", "Swimming with Dolphins", "Dances with White Girls", "Dance with the Dead", "諭吉佳作/men"]
 _LOOSE = {" ": r"\s*", "!": "[!！]?", "。": "。?", ",": r"\s*,\s*", "&": r"\s*&\s*", "、": r"\s*、\s*", "/": r"\s*/\s*"}
 _KEEP = re.compile(r"(^|\W)(%s)($|\W)" % "|".join("".join(_LOOSE.get(c) or re.escape(c) for c in n) for n in FIXED), re.I)
 # 公司名稱的字尾：「Bank of Innovation, Inc.」是一家公司，不是兩個人

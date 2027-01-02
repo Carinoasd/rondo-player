@@ -235,6 +235,12 @@ fn swap(v: &Value, to: &HashMap<&str, &Renamed>) -> Option<Value> {
         }
         now.into_iter().for_each(|n| if !out.contains(&n) { out.push(n) });
     }
+    // 兩半一起填的，現在是一個人
+    for (_, name, rest) in names::JOINED.iter().filter(|x| to.contains_key(names::key(x.0).as_str())) {
+        if out.iter().any(|c| c.name == *name) {
+            out.retain(|c| names::key(&c.name) != names::key(rest));
+        }
+    }
     hit.then(|| edit::people(&out))
 }
 

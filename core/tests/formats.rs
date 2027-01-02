@@ -748,7 +748,7 @@ async fn phones_get_every_kind() {
     assert_eq!(r.post("/api/remote/allow", json!({"id": phone, "play": true})).await.code, 200);
     let ask = async |title: &str| send(port, "POST", "/api/stream", &format!("Cookie: {cookie}\r\n"), &json!({"id": r.ids[title], "quality": "original"}).to_string()).await;
     let fetch = async |v: &Value, range: &str| send(port, "GET", v["url"].as_str().unwrap(), range, "").await;
-    let mono = |b: &[u8]| -> Vec<i32> { b.chunks_exact(6).map(|x| i32::from_le_bytes([0, x[0], x[1], x[2]]) >> 8).collect() };
+    let mono = |b: &[u8]| -> Vec<i32> { b.as_chunks::<6>().0.iter().map(|x| i32::from_le_bytes([0, x[0], x[1], x[2]]) >> 8).collect() };
     for (k, codec, rate) in [("tak", "PCM", 8000), ("tta", "PCM", 44100), ("mka", "PCM", 44100), ("wma", "MP3", 48000), ("mpc", "MP3", 48000), ("aac", "MP3", 48000)] {
         let v = ask(&format!("{k} 歌")).await.json();
         assert_eq!((&v["format"]["codec"], &v["format"]["rate"], &v["format"]["converted"]), (&json!(codec), &json!(rate), &json!(true)), "{k} {v}");
@@ -763,7 +763,7 @@ async fn phones_get_every_kind() {
             // 無損的逐取樣相同，每一首也是
             let form = ["--audio-format=s32", "--audio-channels=stereo"];
             let raw = decode(&mpv, &r.dir.path().join(format!("音樂/{k}/{k} 歌.{k}")), &form);
-            let want: Vec<i32> = raw.chunks_exact(8).map(|x| i32::from_le_bytes(x[..4].try_into().unwrap()) >> 8).collect();
+            let want: Vec<i32> = raw.as_chunks::<8>().0.iter().map(|x| i32::from_le_bytes(x[..4].try_into().unwrap()) >> 8).collect();
             assert!(mono(&all.body[44..]) == want, "{k}");
             let two = mono(&two[44..]);
             let at = (0..50i64).flat_map(|d| [-d, d]).find(|d| { let a = (2 * rate + d) as usize; want[a..a + 60000.min(rate as usize)] == two[..60000.min(rate as usize)] });
@@ -782,7 +782,7 @@ async fn phones_get_every_kind() {
                 let f = r.dir.path().join("聽.mp3");
                 fs::write(&f, b).unwrap();
                 let o = Command::new("ffmpeg").args(["-v", "error", "-i"]).arg(&f).args(["-ss", &format!("{second}"), "-t", "0.2", "-ac", "1", "-f", "s16le", "-"]).output().unwrap().stdout;
-                let x: Vec<i16> = o.chunks_exact(2).map(|x| i16::from_le_bytes([x[0], x[1]])).collect();
+                let x: Vec<i16> = o.as_chunks::<2>().0.iter().map(|x| i16::from_le_bytes([x[0], x[1]])).collect();
                 x.windows(2).filter(|w| w[0] < 0 && w[1] >= 0).count() as f64 / 0.2
             };
             let at = |t: f64| if k == "mpc" { 300.0 + 400.0 * t } else { 300.0 + 600.0 * t };

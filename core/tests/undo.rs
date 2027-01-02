@@ -860,3 +860,97 @@ async fn through_the_api() {
     }
     r.stop().await;
 }
+
+/// 專輯的筆記：可以分行、搜得到、清空就沒有、可以復原；音檔的專輯名稱改了也跟著。
+#[tokio::test]
+async fn a_note_on_an_album() {
+    let h = Home::two();
+    lib::kv_set(&h.db(), "folders", &json!(h.roots())).unwrap();
+    let id = h.album("甲/1.wav");
+    let Some(r) = server::Rig::new(&h.data, None).await else { return };
+    server::until("掃描完", async || r.json("/api/library").await["scanning"] == false).await;
+    let set = async |v: Value| r.post("/api/edit", &json!({"kind": "album", "ids": [id], "set": {"note": v}}).to_string()).await;
+    let note = async || r.json(&format!("/api/albums/{id}")).await["jot"].clone();
+    let found = async |q: &str| r.json(&format!("/api/search?q={}", q.bytes().map(|b| format!("%{b:02X}")).collect::<String>())).await["albums"].as_array().unwrap().iter().map(|a| a["id"].as_i64().unwrap()).collect::<Vec<_>>();
+    assert_eq!(note().await, Value::Null);
+    assert!(found("簽名").await.is_empty());
+    let first = json!(set(json!("  C86 會場買的，\r\n有簽名\n")).await.1["batch"]);
+    assert_eq!(note().await, "C86 會場買的，\n有簽名");
+    for q in ["簽名", "c86", "簽名 c86", "Ｃ８６"] {
+        assert_eq!(found(q).await, [id], "{q}");
+    }
+    assert!(found("簽名 c99").await.is_empty(), "每個詞都要有");
+    assert!(found("簽").await.is_empty(), "一個字的不找筆記");
+    // 不能存的
+    for v in [json!(""), json!("  \n"), json!(3), json!("a\u{7}b"), json!("長".repeat(2001))] {
+        assert_eq!(set(v.clone()).await.0, 400, "{v}");
+    }
+    assert_eq!(set(json!("長".repeat(2000))).await.0, 200);
+    assert_eq!(r.post("/api/edit", &json!({"kind": "track", "ids": [h.id("甲/1.wav")], "set": {"note": "x"}}).to_string()).await.0, 400, "只有專輯有");
+    // 又改過了，第一次的不能復原；清空之後復原得回來
+    let gone = set(Value::Null).await.1["batch"].clone();
+    assert_eq!((note().await, found("簽名").await), (Value::Null, vec![]));
+    assert_eq!(r.post("/api/edit/undo", &json!({"batch": gone}).to_string()).await.0, 200);
+    assert_eq!(note().await, "長".repeat(2000));
+    assert!(first.is_i64());
+    // 改了專輯名稱還是同一張
+    assert_eq!(set(json!("留著")).await.0, 200);
+    assert_eq!(r.post("/api/edit", &json!({"kind": "album", "ids": [id], "set": {"title": "新名稱"}}).to_string()).await.0, 200);
+    assert_eq!((note().await, found("留著").await), (json!("留著"), vec![id]));
+    r.stop().await;
+}
+
+/// CD 盒的貼紙：代號不會變，不算更正；資料夾搬家、改了專輯名稱、檔案的標籤改了，舊貼紙還是開那一張。
+#[tokio::test]
+async fn a_sticker_keeps_working() {
+    use rondo_core::sticker;
+    let h = Home::two();
+    lib::kv_set(&h.db(), "folders", &json!(h.roots())).unwrap();
+    let id = h.album("甲/1.wav");
+    let first = sticker::codes(&mut h.db(), &[id, id, 999_999]).unwrap();
+    assert_eq!(first.len(), 1, "重複的、不在的都略過");
+    let code = first[0]["code"].as_str().unwrap().to_string();
+    assert_eq!((code.len(), first[0]["title"].as_str()), (8, Some("甲")));
+    assert_eq!(sticker::codes(&mut h.db(), &[id]).unwrap(), first, "再印一次是同一個");
+    let other = sticker::codes(&mut h.db(), &[h.album("乙/1.wav")]).unwrap()[0]["code"].as_str().unwrap().to_string();
+    assert_ne!(other, code);
+    let same = |what: &str, p: &str| {
+        assert_eq!(sticker::find(&h.db(), &code).unwrap(), Some(h.album(p)), "{what}");
+        assert_ne!(sticker::find(&h.db(), &other).unwrap(), Some(h.album(p)), "{what}");
+    };
+    same("剛印好", "甲/1.wav");
+    assert_eq!(sticker::find(&h.db(), "ZZZZZZZZ").unwrap(), None);
+    assert!(edit::all(&h.db(), 50, 0).unwrap().is_empty(), "不列在更正過的項目");
+    h.edit("album", &[id], json!({"title": "新名稱"}));
+    same("改了專輯名稱", "甲/1.wav");
+    fs::rename(h.root.join("甲"), h.root.join("搬家")).unwrap();
+    h.seen(None);
+    same("資料夾換了位置", "搬家/1.wav");
+    (1..=3).for_each(|i| h.song(&format!("搬家/{i}.wav"), &format!("甲{i}"), "檔案裡的新名稱", 1.0 + i as f64 / 5.0));
+    h.seen(None);
+    same("檔案的標籤改了", "搬家/1.wav");
+    // 從網頁來的：沒有開放手機時沒有位址，也就沒有 QR code
+    let Some(r) = server::Rig::new(&h.data, None).await else { return };
+    server::until("掃描完", async || r.json("/api/library").await["scanning"] == false).await;
+    let now = h.album("搬家/1.wav");
+    assert_eq!(r.json(&format!("/api/sticker/{}", code.to_lowercase())).await["id"], now);
+    let (status, v) = r.post("/api/stickers", &json!({"ids": [now]}).to_string()).await;
+    assert_eq!((status, &v["bases"], &v["list"][0]["code"], &v["list"][0]["qr"]), (200, &json!([]), &json!(code), &Value::Null));
+    assert_eq!(r.post("/api/stickers", r#"{"ids":["x"]}"#).await.0, 400);
+    r.stop().await;
+}
+
+/// 找不到檔案的最愛列得出來，檔案回來就不列；最愛一直都在。
+#[test]
+fn favorites_without_a_file_are_listed() {
+    let h = Home::two();
+    let id = h.album("甲/1.wav");
+    let one = |sql: &str| -> i64 { h.db().query_row(sql, [], |r| r.get(0)).unwrap() };
+    h.db().execute("INSERT INTO likes SELECT path,at FROM (SELECT t.path,t.id at FROM tracks t WHERE t.album_id=?)", [id]).unwrap();
+    let n = one("SELECT COUNT(*) FROM likes");
+    let lost = || rondo_core::browse::lost(&h.db()).unwrap();
+    assert!(n > 1 && lost().is_empty());
+    h.db().execute("INSERT INTO likes VALUES(?,99)", [h.root.join("沒了/歌名.wav").to_str().unwrap()]).unwrap();
+    assert_eq!(lost().iter().map(|x| x["title"].clone()).collect::<Vec<_>>(), ["歌名.wav"]);
+    assert_eq!(one("SELECT COUNT(*) FROM likes"), n + 1);
+}

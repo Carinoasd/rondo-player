@@ -180,6 +180,7 @@ const songMenu = (t, start, withCover, at = {}) => [
   ...tasteMenu(t),
   ...listItems({ ids: [t.id] }, 'track', t.id),
   ...(at.menu || (at.ctx && !REMOTE ? [[T`選取`, () => toggle(at.ctx, at.i)]] : [])),
+  !REMOTE && [T`接龍到另一首`, async () => (await import('./chain.js')).toWhere(t)],
   withCover && [T`前往專輯`, () => location.hash = '#/album/' + t.album_id],
   ...(hook.more?.({ ids: [t.id] }) || []),
   where({ track: t.id }),
@@ -190,7 +191,7 @@ const songMenu = (t, start, withCover, at = {}) => [
 ]
 const USE = T.words({ 0: '片頭曲', 1: '片尾曲', 2: '插入歌' })
 /** 這首在動畫裡是什麼歌；`link` 要不要寫是哪一部。 */
-const themed = (list, link) => list?.length > 0 && h('small', { class: 'use' }, list.map(x => h('span', {}, link && [h('a', { href: '#/work/' + encodeURIComponent(x.key), lang: 'ja' }, x.title), ' '], x.uses.map(u => USE[u]).join(T`、`), x.year && ' ' + x.year)), h('span', {}, 'Bangumi'))
+const themed = (list, link) => list?.length > 0 && h('small', { class: 'use' }, list.map(x => h('span', {}, link && [h('a', { href: '#/work/' + encodeURIComponent(x.key), lang: 'ja' }, x.title), ' '], h('span', { class: 'as' }, x.uses.map(u => USE[u]).join(T`、`)), x.year && h('span', { class: 'on-air' }, ' ' + x.year))), h('span', { class: 'src' }, 'Bangumi'))
 /** 對錯的拿掉，之後可以放回來。`taken` 是已經拿掉的。 */
 function themeMenu(id, { list, taken } = {}) {
   if (REMOTE) return []
@@ -201,15 +202,37 @@ function themeMenu(id, { list, taken } = {}) {
 export function trackRow(t, source, withCover, at = {}) {
   const start = () => act('play', { ...source, start: t.id, item: at.item, nth: at.nth?.() }), items = () => songMenu(t, start, withCover, at), mark = at.theme && h(withCover ? 'span' : 'div', { class: 'uses' })
   // 專輯頁的資料晚一點才到，到了再叫一次
-  const tell = () => { const x = at.theme(); mark.replaceChildren(...[themed(x?.list, x?.link)].filter(Boolean)) }
+  const tell = () => { const x = at.theme(); mark.replaceChildren(...[themed(x?.list, x?.link)].filter(Boolean)); row?.linked?.() }
+  let row
   if (mark) tell()
-  const row = pickable(h('div', { class: 'row' + (withCover ? ' cov' : '') + (state.track?.id === t.id ? ' on' : ''), 'data-track': String(t.id), ondblclick: start, oncontextmenu: e => menu(e, items()) },
+  row = pickable(h('div', { class: 'row' + (withCover ? ' cov' : '') + (state.track?.id === t.id ? ' on' : ''), 'data-track': String(t.id), ondblclick: start, oncontextmenu: e => menu(e, items()) },
     h('button', { class: 'num', type: 'button', 'aria-label': T`播放 ${t.title}`, 'aria-current': state.track?.id === t.id ? 'true' : null, onclick: start, 'data-focus': '' }, withCover ? cover(t) : h('span', {}, String(t.no ?? '')), icon('play')),
     h('div', { class: 'what' }, h('div', { class: 't', lang: 'ja', title: t.title }, t.title), whole(h('div', { class: 'who' }, withCover && mark, people(t.credits, 'artist'))), !withCover && mark),
     whole(h('div', { class: 'who comp' }, people(t.credits, 'composer'))),
     at.grip?.(t.title) || heart(t), h('span', { class: 'time' }, at.note || time(t.dur)), ibtn('more', T`更多`, e => menu(e, items()), { class: 'more' })), at.ctx, at.i)
   if (mark) row.tell = tell
+  if (at.links) linked(row, t, at)
   return row
+}
+let made = 0
+/** 專輯頁：點歌名（或旁邊的箭頭）在下面打開歌手、作曲與動畫，名字都點得進去。只有電腦的書架外觀看得到，其他外觀由樣式藏起來。 */
+function linked(row, t, at) {
+  const name = row.querySelector('.t'), id = 'links' + ++made
+  let box = null
+  const show = on => {
+    row.classList.toggle('open', on); button.setAttribute('aria-expanded', String(on))
+    if (!on) { box?.remove(); box = null; return }
+    box = h('div', { class: 'links', id, role: 'group', 'aria-label': t.title }); fill(); row.after(box)
+  }
+  const fill = () => {
+    const own = people(t.credits, 'composer'), more = row.querySelector('.comp .found-by')?.cloneNode(true), list = at.theme?.()?.list || [], line = (k, v) => [h('dt', {}, k), h('dd', {}, v)]
+    box.replaceChildren(h('dl', {}, [people(t.credits, 'artist')].filter(x => x.length).map(x => line(T`歌手`, x)), own.length ? line(T`作曲`, own) : more && line(T`作曲`, more),
+      list.length > 0 && line(T`動畫`, list.map(x => h('div', {}, h('a', { href: '#/work/' + encodeURIComponent(x.key), lang: 'ja' }, x.title), h('small', {}, x.uses.map(u => USE[u]).join(T`、`)))))))
+  }
+  const button = h('button', { class: 'fold-out', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': T`${t.title} 的歌手、作曲與動畫`, onclick: e => { e.stopPropagation(); show(!box) }, ondblclick: e => e.stopPropagation() }, icon('down'))
+  // 點兩下還是播放：第二下剛好把第一下打開的收起來
+  name.replaceChildren(h('span', { onclick: () => { if (getComputedStyle(button).display !== 'none') show(!box) } }, t.title), button)
+  row.linked = () => { if (box) fill() }
 }
 
 /** 推薦的歌：封面、歌名與理由，從這首開始放整批。 */

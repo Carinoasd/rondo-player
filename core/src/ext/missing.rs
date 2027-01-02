@@ -33,8 +33,8 @@ macro_rules! rule {
 
 // 看不出是哪一首的曲名
 rule!(NAMELESS, r"(?i)^\W*(?:\d{1,3}\W+)?(?:(?:audio\s*)?track|トラック|曲目?|音軌|unknown(?:\s*title)?|未知(?:曲目|標題)?|不明|無題|untitled|no\s*title|タイトル(?:なし|不明)|title|cd|disc)?[\W_]*(?:cd|disc|track)?[\W_]*\d*[\W_]*$");
-// 只說是哪部的片頭、片尾，沒有寫歌名
-rule!(USAGE, r"(?i)(?:^|[^a-z])(?:nc)?(?:op|ed|opening|ending|theme(?:\s*song)?)\W*\d*\W*$|(?:オープニング|エンディング|主題歌|挿入歌|片[头頭尾]曲|插[曲入]曲?|テーマ(?:ソング)?)\W*\d*\W*$");
+// 只說是哪部的片頭、片尾，沒有寫歌名。原聲帶裡的「○○のテーマ」「Main Theme」「Opening」是配樂的名稱，不算
+rule!(USAGE, r"(?i)(?:^|[^a-z])(?:(?:nc)?(?:op|ed)\W*\d*|(?:opening|ending)\W*(?:\d+|theme(?:\s*song)?\W*\d*)|theme\s*song\W*\d*)\W*$|(?:(?:オープニング|エンディング)(?:[・\s]*(?:テーマ(?:ソング)?|主題歌|曲)|\W*\d+)|主題歌|挿入歌|片[头頭尾]曲|插[曲入]曲?|テーマソング)\W*\d*\W*$");
 rule!(QUOTED, r"[「『][^」』]*[」』]");
 rule!(NOBODY, r"(?i)^\W*(?:various(?:\s*artists?)?|v\.?\s?a\.?|unknown(?:\s*artist)?|不明|未知.*|群星|オムニバス|アーティスト(?:不明|情報なし)|情報なし|artist|<.*>)?\W*$");
 rule!(NUMBER, r"^\s*(?:\d{1,2}[-.])?\d{1,3}[\s._\-、)）]+");
@@ -661,7 +661,7 @@ impl Shelf {
             who.iter().for_each(|w| me.by.entry(w.clone()).or_default().push(at));
             for x in &reads { if x.roman.len() >= 4 { me.kana.entry(x.roman.clone()).or_default().push(at) } }
             if let Some(n) = count(&title) { me.kana.entry(romaji::key(&n)).or_default().push(at) }
-            let odd = bad || dur > LONG || title.contains(['「', '『']) && USAGE.is_match(&QUOTED.replace_all(&title, "")) || USAGE.is_match(title.split(['(', '（', '[', '［', '【', '<', '＜', '〈', '「', '『']).find(|x| !x.trim().is_empty()).unwrap_or_default());
+            let odd = bad || title.contains(['「', '『']) && USAGE.is_match(&QUOTED.replace_all(&title, "")) || USAGE.is_match(title.split(['(', '（', '[', '［', '【', '<', '＜', '〈', '「', '『']).find(|x| !x.trim().is_empty()).unwrap_or_default());
             me.on.entry(album).or_default().push(at);
             if !reads.is_empty() { me.read.push(at) }
             for w in reads.iter().flat_map(|x| x.roman.as_bytes().windows(3).chain(x.frame.as_bytes().windows(3))).map(|w| [w[0], w[1], w[2]]).collect::<HashSet<_>>() { me.threes.entry(w).or_default().push(at) }
@@ -677,6 +677,11 @@ impl Shelf {
         let mut n: HashMap<i64, usize> = HashMap::new();
         me.tracks.iter().filter(|t| has_cjk(&t.title) && !t.nameless).for_each(|t| *n.entry(t.album).or_default() += 1);
         for (id, n) in n { if n >= 3 { if let Some(d) = me.discs.get_mut(&id) { d.native = true } } }
+        // 整張一軌的專輯只有一兩首；原聲帶裡的組曲、廣播劇的一集不是
+        for (at, t) in me.tracks.iter_mut().enumerate().filter(|x| x.1.long) {
+            t.long = me.on.get(&t.album).is_some_and(|l| l.len() <= 2);
+            if t.long && !me.odd.contains(&(at as u32)) { me.odd.push(at as u32) }
+        }
         me.abroad = me.discs.iter().filter(|d| d.1.foreign && !d.1.native && d.1.frame.len() >= 4).map(|d| (d.1.frame.clone(), *d.0)).collect();
         me.abroad.sort_unstable();
         me.abroad.dedup_by(|a, b| a.0 == b.0 && a.1 == b.1);
@@ -875,7 +880,7 @@ let same = if len >= 3 && (common >= 2 || mine) && (mine || shared > 1 && common
                 let loan = title.chars().any(|c| matches!(c, 'ァ'..='ヺ')) && t.west && { let (a, b) = (chars(&frame(title)), chars(&frame(&t.title))); a.len() >= 2 && far(&a, &b) <= (a.len() / 3).max(1) };
                 if loan { say(6, *at, false) }
                 let other = t.spelled && romaji::key(&t.title).len() >= 7 || has_cjk(&t.artist) && !abc(&t.artist) && t.words < 3;
-                if t.west && !other && (!d.is_some_and(|d| d.native) && (near(t) || d.is_some_and(|d| d.foreign)) || t.words >= 3) || t.kanji > 0 && kana && !abc(title) && (t.kanji..=t.kanji * 4 + 1).contains(&mine.len()) || (t.chinese || t.solid && !t.kana && near(t)) && kana { say(7, *at, false) }
+                if t.west && !other && (!d.is_some_and(|d| d.native) && (near(t) || d.is_some_and(|d| d.foreign) || t.words >= 3)) || t.kanji > 0 && kana && !abc(title) && (t.kanji..=t.kanji * 4 + 1).contains(&mine.len()) || (t.chinese || t.solid && !t.kana && near(t)) && kana { say(7, *at, false) }
             }
             for at in may {
                 let t = &self.tracks[*at as usize];
@@ -929,6 +934,8 @@ impl Ext {
     /// 用的是哪一份資料、有沒有原本的寫法、哪些作品不要配對；沒有下載、關掉時是 `None`。`scans` 是音樂庫變了幾次。
     /// 播歌、按最愛不在裡面，不會因此重算。
     pub fn gaps_mark(&self, scans: usize) -> Result<Option<String>> {
+        // 正在換檔時不去開它：Windows 上會讓換檔失敗
+        let _b = self.offline.reading();
         let Some(sum) = self.offline.songs().filter(|_| self.bangumi()).map(|x| x.1) else { return Ok(None) };
         let off: String = self.db.read(|db| db.query_row("SELECT COUNT(*)||' '||COALESCE(MAX(at),0) FROM x_item WHERE kind='work' AND state='off'", [], |r| r.get(0)).map_err(err))?;
         Ok(Some(format!("{scans} {sum} {} {off}", self.offline.named())))
@@ -948,6 +955,18 @@ impl Ext {
             *lock(&self.gaps) = Some((mark, Arc::new(new)));
         }
         Ok(())
+    }
+
+    /// 算到一半出錯：這一份就不再算，照上次的，免得每問一次又從頭算一次。
+    pub fn give_up_gaps(&self, mark: String) {
+        let mut g = lock(&self.gaps);
+        let old = g.take().map_or_else(|| Arc::new(json!([])), |x| x.1);
+        *g = Some((mark, old));
+    }
+
+    /// 歌名是不是只有比對用的簡寫：0.10 整理的檔案，更新一次就會完整。
+    pub fn gaps_short(&self) -> bool {
+        !self.offline.named()
     }
 }
 

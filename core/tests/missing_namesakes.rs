@@ -78,7 +78,7 @@ impl Dump {
         let db = Connection::open(&to).unwrap();
         db.execute("INSERT INTO meta VALUES('sum','測試')", []).unwrap();
         if !labels {
-            db.execute_batch("DROP TABLE label").unwrap();
+            db.execute_batch("DROP TABLE label; DROP TABLE air").unwrap();
         }
         db.close().unwrap();
         std::fs::remove_file(from).unwrap();
@@ -206,4 +206,23 @@ fn live_shape_two_series_one_name() {
         Song("妖怪ポスト", "", "TVアニメ『ゲゲゲの鬼太郎』オリジナル・サウンドトラック", 2018, 95.0, "/音樂/OST/ゲゲゲの鬼太郎 2018/01.flac"),
     ]);
     same(&l, &[("氷川きよし", "ゲゲゲの鬼太郎")]);
+}
+
+/// 那一季的歌：照開播的那一季分，同一首的好幾個版本只放一首；以前下載的沒有開播日期，說得出來。
+#[test]
+fn songs_go_to_the_season_they_aired() {
+    let mut d = Dump::default();
+    let (a, b) = (d.anime("星の庭", 2010), d.anime("月の海", 2012));
+    d.one("はじまりの朝", "星奈", 2010, a, OP);
+    d.one("おわりの夜", "月子", 2010, a, ED);
+    d.one("波のむこう", "海音", 2012, b, OP);
+    let songs = [Song("はじまりの朝", "星奈", "はじまりの朝", 2010, 240.0, "/1.flac"), Song("はじまりの朝 (TV size)", "星奈", "星の庭 主題歌集", 2010, 90.0, "/2.flac"),
+        Song("おわりの夜", "月子", "おわりの夜", 2010, 250.0, "/3.flac"), Song("波のむこう", "海音", "波のむこう", 2012, 200.0, "/4.flac"), Song("別の歌", "誰か", "別", 2010, 200.0, "/5.flac")];
+    let seasons = |lab: &Lab| lab.db.read(|db| rondo_core::season::list(db, &lab._dir.path().join("songs.db"))).unwrap();
+    let lab = Lab::new(&d, true, &songs);
+    let id = |p: &str| -> i64 { lab.db.read(|db| db.query_row("SELECT id FROM tracks WHERE path=?", [p], |r| r.get(0)).map_err(|e| e.to_string())).unwrap() };
+    let l = seasons(&lab).unwrap();
+    let brief: Vec<Value> = l.iter().map(|s| json!([s["year"], s["q"], s["works"].as_array().unwrap().iter().map(|w| json!([w["title"], w["songs"]])).collect::<Vec<_>>()])).collect();
+    assert_eq!(json!(brief), json!([[2012, 2, [["月の海", [[id("/4.flac"), 0]]]]], [2010, 2, [["星の庭", [[id("/1.flac"), 0], [id("/3.flac"), 1]]]]]]));
+    assert!(seasons(&Lab::new(&d, false, &songs)).is_none(), "以前下載的要再下載一次");
 }

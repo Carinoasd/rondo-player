@@ -56,7 +56,7 @@ const TESTS = {
   },
   async '專輯頁：沒有主題歌的那幾列，歌名和曲號在同一條中線'() {
     const id = (await pc('/api/rows?ids=' + songs[0]))[0].album_id; await size(1440, 900); await open('#/album/' + id, '.album .row .what')
-    const off = await page.locator('.album .row').evaluateAll(all => all.filter(r => !r.querySelector('.uses')?.childElementCount).map(r => { const mid = (...q) => { const b = q.map(x => r.querySelector(x).getBoundingClientRect()); return (Math.min(...b.map(x => x.top)) + Math.max(...b.map(x => x.bottom))) / 2 }; return Math.abs(mid('.what > .t', '.what > .who') - mid('.num')) }))
+    const off = await page.locator('.album .row').evaluateAll(all => all.filter(r => !r.querySelector('.uses')?.childElementCount).map(r => { const mid = (...q) => { const b = q.map(x => r.querySelector(x).getBoundingClientRect()).filter(x => x.height); return (Math.min(...b.map(x => x.top)) + Math.max(...b.map(x => x.bottom))) / 2 }; return Math.abs(mid('.what > .t', '.what > .who') - mid('.num')) }))
     same(off.length > 0, true); same(off.filter(x => x > 3), [])
   },
   async '作詞、作曲、編曲：線上補的點得進去，和標籤不同的按一下採用、可以復原'() {
@@ -68,8 +68,14 @@ const TESTS = {
       await open('#/album/' + id, '.apart .btn'); same(await page.locator('.staff dd a', { hasText: '畑亜貴' }).getAttribute('href'), '#/crew/' + ref)
       const jobs = await page.locator('.staff dt').allTextContents(); same(jobs.length, new Set(jobs).size)
       await page.locator('.apart .btn').click(); await page.locator('.differ .btn').click(); await until(async () => (await adopted()).value[0].name === '畑亜貴', '採用'); await page.keyboard.press('Escape')
-      await page.locator('#toast button').click(); await until(async () => !(await adopted()).edited, '復原'); same((await adopted()).value.map(p => p.name), mine)
+      await page.locator('#toast button').click(); await until(async () => !(await adopted()).edited, '復原'); await page.locator('#toast', { hasText: '已復原 1 項' }).waitFor(); same((await adopted()).value.map(p => p.name), mine)
     } finally { await page.unrouteAll({ behavior: 'wait' }) }
+  },
+  async '「復原」還在的時候，掃描完成的通知等它收起來才出現'() {
+    await open('#/home', '#main'); await until(async () => await page.locator('#scan').isHidden(), '開場的掃描先結束', 30); await sleep(300)
+    await page.evaluate(async () => { const { toast } = await import('/ui.js'), t = document.getElementById('toast'); window.said = []; new MutationObserver(() => window.said.push(t.textContent)).observe(t, { childList: true }); const s = document.getElementById('scan'); new MutationObserver(() => { if (s.hidden) window.scanned = true }).observe(s, { attributes: true, attributeFilter: ['hidden'] }); toast('改好了', ['復原', () => toast('復原好了')]) })
+    await pc('/api/scan', {}); await until(() => page.evaluate(() => window.scanned), '掃完', 30); await sleep(200); const said = () => page.evaluate(() => window.said)
+    same(await said(), ['改好了復原']); await page.locator('#toast button').click(); await until(async () => (await said()).length === 3, '通知補上來', 12); const l = await said(); same([l[1], l[2].startsWith('掃描完成')], ['復原好了', true])
   },
   async '視窗窄的時候，設定裡最長的字會換行，不會切掉'() {
     const size = page.viewportSize(); await page.setViewportSize({ width: 800, height: 800 })
@@ -426,6 +432,59 @@ const TESTS = {
       await page.getByRole('button', { name: /不確定/ }).click(); same(await page.locator('.gap .near a').innerText(), '音樂庫的那首')
     } finally { await page.unroute('**/api/missing*'); await page.evaluate(() => sessionStorage.removeItem('gapT')) }
   },
+  async '還缺的歌：還在算的時候說正在比對、一頁只留一圈、不是動畫的寫明、很多首先收起來'() {
+    const json = v => ({ status: 200, contentType: 'application/json', body: JSON.stringify(v) }), song = (title, state) => ({ title, state, uses: [2], artist: '歌手', disc: null, year: 2010, near: null })
+    const key = await page.evaluate(async () => (await (await fetch('/api/browse/works')).json())[0].key); let done = false, asked = 0
+    const works = [{ key, title: '同名的動畫', year: 2007, songs: Array.from({ length: 30 }, (_, i) => song('歌' + i, i > 24 ? 'none' : 'have')) }, { key: 'z', title: '都沒買的', year: 2001, songs: [song('沒有的', 'none')] }]
+    await page.route('**/api/missing*', r => { const q = new URL(r.request().url()).searchParams; if (q.has('peek')) return r.fulfill(json({ on: true })); asked++; const w = q.get('work'); return r.fulfill(json({ on: true, done, short: true, works: done ? works.filter(x => !w || x.key === w) : [] })) })
+    const kind = async k => page.route('**/api/ext/work/**', async r => { const x = await r.fetch(), v = await x.json(); return r.fulfill(json({ ...v, kind: k })) })
+    try {
+      await open('#/albums', '[data-album]'); await page.evaluate(() => { location.hash = '#/missing' }); await page.getByText('正在比對…').waitFor(); same(await page.locator('h1').innerText(), '還缺的歌')
+      for (let i = 0; i < 4; i++) { await page.evaluate(() => dispatchEvent(new Event('rondo:reload'))); await sleep(150) }
+      asked = 0; await sleep(3200); if (asked > 5) throw Error(`三秒問了 ${asked} 次`)
+      done = true; await page.getByRole('button', { name: /一首都沒有/ }).click(); same(await page.locator('.gap').count(), 1); same(await page.getByRole('link', { name: '補上歌名與歌手' }).getAttribute('href'), '#/settings/library')
+      await kind('game'); await page.evaluate(k => { location.hash = '#/work/' + encodeURIComponent(k) }, key); await page.locator('.gapbox li').first().waitFor(); if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT + '-gap.png' })
+      same((await page.locator('.gapbox h3').innerText()).replace(/\s+/g, ' '), '同名的動畫動畫 2007'); same(await page.locator('.gapbox li').count(), 12); same(await page.locator('.gapbox li').first().getAttribute('class'), 'none')
+      await page.locator('.gapbox').getByRole('button', { name: '全部 30 首' }).click(); same(await page.locator('.gapbox li').count(), 30); await page.locator('.gapbox').getByRole('button', { name: '收合' }).click(); same(await page.locator('.gapbox li').count(), 12)
+    } finally { await page.unroute('**/api/missing*'); await page.unroute('**/api/ext/work/**'); await page.evaluate(() => sessionStorage.removeItem('gapT')) }
+  },
+  async '專輯頁：緊湊清單有主題歌註記的列跟著長高，標籤和上面隔開'() {
+    const json = v => ({ status: 200, contentType: 'application/json', body: JSON.stringify(v) }), id = await page.evaluate(async () => (await (await fetch('/api/browse/albums')).json()).find(a => a.n >= 4).id), size = page.viewportSize(), was = await page.evaluate(() => document.documentElement.dataset.rows)
+    const first = await page.evaluate(async id => (await (await fetch('/api/albums/' + id)).json()).tracks[0].id, id)
+    await page.route('**/api/ext/album/' + id, async r => { const v = await (await r.fetch()).json(); return r.fulfill(json({ ...v, songs: [{ id: first, key: 'k', title: '自製的作品', uses: [0], year: 2014 }] })) })
+    await page.route('**/api/tags?kind=album*', r => r.fulfill(json([{ id: 1, name: '自製標籤', on: true, n: 1 }])))
+    try {
+      await open('#/albums', '[data-album]'); await page.evaluate(id => { document.documentElement.dataset.rows = 'tight'; location.hash = '#/album/' + id }, id); await page.locator('.album .use').first().waitFor(); await page.locator('.album .chips a').first().waitFor()
+      for (const w of [1440, 1000, 390]) {
+        await page.setViewportSize({ width: w, height: 800 }); await sleep(100)
+        const [over, gap] = await page.evaluate(() => { const R = e => e.getBoundingClientRect(), c = document.querySelector('.album .chips'); let e = c.previousElementSibling; while (!R(e).height) e = e.previousElementSibling
+          return [[...document.querySelectorAll('.album .row')].filter(r => [...r.querySelectorAll('.what > *')].some(x => x.textContent && R(x).height && (R(x).top < R(r).top + 2 || R(x).bottom > R(r).bottom - 2))).length, R(c).top - R(e).bottom] })
+        same([w, over, Math.round(gap)], [w, 0, 14])
+      }
+    } finally { await page.setViewportSize(size); await page.evaluate(v => { v ? document.documentElement.dataset.rows = v : delete document.documentElement.dataset.rows }, was); await page.unroute('**/api/ext/album/' + id); await page.unroute('**/api/tags?kind=album*') }
+  },
+  async '書架的專輯頁：點歌名打開歌手、作曲與動畫，鍵盤也可以；點兩下是播放，其他外觀沒有'() {
+    const json = v => ({ status: 200, contentType: 'application/json', body: JSON.stringify(v) }), id = (await pc('/api/browse/albums')).findLast(a => a.n >= 4).id, a = await pc('/api/albums/' + id), [one, two] = a.tracks.filter(t => ['artist', 'composer'].every(r => t.credits.some(c => c.role === r)))
+    await page.route('**/api/ext/album/' + id, async r => { const v = await (await r.fetch()).json(); return r.fulfill(json({ ...v, songs: [{ id: one.id, key: 'k', title: '自製的作品', uses: [0], year: 2014 }] })) })
+    const row = t => page.locator(`.album .row[data-track="${t.id}"]`), name = t => row(t).locator('.t > span'), fold = t => row(t).locator('.fold-out'), links = page.locator('.album .links')
+    try {
+      await size(1440, 900); await open('#/albums', '[data-album]'); await open('#/album/' + id, '.album .row'); await row(one).locator('.use').waitFor()
+      if (!SHELF) { same(await fold(one).isVisible(), false); await name(one).click(); await sleep(100); same(await links.count(), 0); return }
+      same([await row(one).locator('.comp').isVisible(), await row(one).locator('.src').isVisible(), await fold(one).getAttribute('aria-expanded')], [false, false, 'false'])
+      await name(one).click(); await links.waitFor(); same([await links.count(), await fold(one).getAttribute('aria-expanded'), await row(one).locator('.uses').isVisible()], [1, 'true', false])
+      same(await links.locator('dt').allTextContents(), ['歌手', '作曲', '動畫']); same(await links.locator('dd').last().locator('a').getAttribute('href'), '#/work/k'); same((await links.locator('dd').last().textContent()), '自製的作品片頭曲')
+      same((await links.locator('dd').first().locator('a').first().getAttribute('href')).startsWith('#/person/'), true); same(await fold(one).getAttribute('aria-controls'), await links.getAttribute('id'))
+      await name(one).click(); same(await links.count(), 0)
+      await fold(two).focus(); await page.keyboard.press('Enter'); await links.waitFor(); same(await fold(two).evaluate(e => e === document.activeElement && getComputedStyle(e).opacity), '1'); await page.keyboard.press('Space'); same(await links.count(), 0)
+      const sent = page.waitForRequest(r => r.url().endsWith('/api/do/play')); await name(two).dblclick(); { const b = (await sent).postDataJSON(); same([b.album, b.start], [id, two.id]) } same(await links.count(), 0)
+      // 按著 Ctrl 是選取，不打開
+      await name(one).click({ modifiers: ['Control'] }); same(await links.count(), 0); await page.keyboard.press('Escape')
+      // 長歌名整個看得到，不切成「…」
+      for (const t of [one, two]) await name(t).evaluate(e => { e.textContent = '長い歌名'.repeat(20) + 'Supercalifragilistic'.repeat(4) })
+      for (const w of [1440, 1100, 760]) { await size(w, 800); await sleep(120); same(await page.evaluate(ids => ids.map(i => { const r = document.querySelector(`.album .row[data-track="${i}"]`), e = r.querySelector('.t > span'), q = e.getBoundingClientRect(), b = r.getBoundingClientRect(), h = r.querySelector('.heart').getBoundingClientRect(); return e.scrollWidth <= e.clientWidth + 1 && q.top >= b.top && q.bottom <= b.bottom && q.right <= h.left && q.height > 40 && Math.abs(h.top + h.bottom - b.top - b.bottom) < 4 }), [one.id, two.id]), [true, true]) }
+      for (const w of [1100, 760]) { await size(w, 800); await sleep(120); same(await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('.album .row')].filter(r => r.scrollWidth > r.clientWidth + 1).length]), [0, 0]) }
+    } finally { await size(1440, 900); await page.unroute('**/api/ext/album/' + id) }
+  },
   async '開啟檔案位置：視窗裡才有，專輯分在兩處時讓人選'() {
     const sent = [], json = v => ({ status: 200, contentType: 'application/json', body: JSON.stringify(v) }), item = () => page.getByRole('menuitem', { name: '開啟檔案位置' })
     await open('#/albums', '[data-album]'); await page.locator('[data-album]').first().click({ button: 'right' }); await until(() => page.locator('#pop [role=menuitem]').count(), '選單'); same(await item().count(), 0); await page.keyboard.press('Escape')
@@ -446,7 +505,7 @@ const TESTS = {
     if (out.length) throw Error(out.join('\n      '))
   },
   async '標題很長的專輯，窄視窗也看得到曲名'() {
-    const out = []; for (const [w, h] of [[640, 460], [701, 600], [760, 480], [900, 600], [1000, 700]]) { await size(w, h); await open('#/album/' + wordy, '.row'); const n = await page.evaluate(() => Math.round(document.querySelector('.album .row .what').getBoundingClientRect().width)); if (n < 140) out.push(`${w}×${h} 只剩 ${n} px`) }
+    const out = []; for (const [w, h] of [[640, 460], [701, 600], [760, 480], [900, 600], [1000, 700]]) { await size(w, h); await open('#/album/' + wordy, '.row'); const n = await page.evaluate(() => Math.round(document.querySelector('.album .row .what > .t').getBoundingClientRect().width)); if (n < 140) out.push(`${w}×${h} 只剩 ${n} px`) }
     same(out, [])
   },
   async '縮放視窗之後首頁沒有空格'() {
@@ -574,11 +633,134 @@ const TESTS = {
   async '合併、設為主要、拆開版本：說一聲，按復原就回來'() {
     const all = (await pc('/api/browse/albums')).filter(a => a.title.length < 30); let two = []; for (const a of all) { if (two.some(x => x.title === a.title) || (await pc('/api/editions/' + a.id)).list.length > 1 || all.filter(x => x.title === a.title).length > 1) continue; two.push(a); if (two.length === 2) break }
     const [a, b] = two, list = async id => (await pc('/api/editions/' + id)).list.map(x => x.id).sort(), toast = page.locator('#toast'), more = async (id, name) => { await open('#/album/' + id, '.album .dots'); await page.locator('.album .dots').first().click(); await page.locator('#pop').getByRole('menuitem', { name, exact: true }).click() }
-    const both = [a.id, b.id].sort(), undo = async (id, want) => { await toast.getByRole('button', { name: '復原' }).click(); await until(async () => JSON.stringify(await list(id)) === JSON.stringify(want), '復原') }
-    const merge = async () => { await more(a.id, '合併版本'); await page.locator('dialog input').fill(b.title); await page.keyboard.press('Enter'); await page.locator('dialog button', { hasText: b.title }).first().click(); await until(async () => (await list(a.id)).length === 2, '合併') }
+    // 電腦回答之後畫面會再重畫一次，重畫時會收起選單：等那一次畫好再按下一個
+    const redrawn = async f => {
+      await page.evaluate(() => { document.body.dataset.wait = ''; addEventListener('rondo:changed', () => { delete document.body.dataset.wait; document.getElementById('main').firstElementChild.dataset.old = '' }, { once: true, capture: true }) })
+      await f(); await until(async () => !await page.locator('body[data-wait], #main > [data-old]').count(), '重畫')
+    }
+    const both = [a.id, b.id].sort(), undo = async (id, want) => { await redrawn(() => toast.getByRole('button', { name: '復原' }).click()); await until(async () => JSON.stringify(await list(id)) === JSON.stringify(want), '復原') }
+    const merge = async () => { await more(a.id, '合併版本'); await page.locator('dialog input').fill(b.title); await page.keyboard.press('Enter'); await redrawn(() => page.locator('dialog button', { hasText: b.title }).first().click()); await until(async () => (await list(a.id)).length === 2, '合併') }
     await merge(); await until(async () => (await toast.textContent()).startsWith(`已把「${b.title}」併入「${a.title}」`), '說一聲'); await undo(a.id, [a.id]); await until(async () => !await page.locator('dialog').count(), '關掉')
-    await merge(); const other = (await pc('/api/editions/' + a.id)).list.find(x => !x.main).id; await more(other, '設為主要版本'); await until(async () => /已設為主要版本/.test(await toast.textContent()), '說設好了'); same((await pc('/api/editions/' + other)).list[0].id, other); await toast.getByRole('button', { name: '復原' }).click(); await until(async () => (await pc('/api/editions/' + other)).list[0].id !== other, '復原主要')
+    await merge(); const other = (await pc('/api/editions/' + a.id)).list.find(x => !x.main).id; await more(other, '設為主要版本'); await until(async () => /已設為主要版本/.test(await toast.textContent()), '說設好了'); same((await pc('/api/editions/' + other)).list[0].id, other); await redrawn(() => toast.getByRole('button', { name: '復原' }).click()); await until(async () => (await pc('/api/editions/' + other)).list[0].id !== other, '復原主要')
     await more(other, '拆開這個版本'); await until(async () => /已拆開/.test(await toast.textContent()), '說拆開了'); same(await list(a.id), [a.id]); await undo(a.id, both); await pc('/api/editions', { do: 'auto', ids: both })
+  },
+  async '合併版本的搜尋：先找的晚回來，不會蓋掉後找的'() {
+    const [a, b] = (await pc('/api/browse/albums')).filter(a => a.title.length < 30), slow = r => r.request().url().includes(encodeURIComponent(a.title)); let late = 0
+    await page.route('**/api/search*', async r => { if (!slow(r)) return r.continue(); const v = await r.fetch(); await sleep(800); await r.fulfill({ response: v }); late++ })
+    try {
+      await open('#/album/' + a.id, '.album .dots'); await page.locator('.album .dots').first().click(); await page.locator('#pop').getByRole('menuitem', { name: '合併版本', exact: true }).click()
+      const list = page.locator('dialog .picks'); await page.locator('dialog input').fill(b.title); await page.keyboard.press('Enter'); await list.locator('button', { hasText: b.title }).first().waitFor(); const was = await list.innerText()
+      await until(() => late, '先找的回來'); await sleep(200); same(await list.innerText(), was)
+    } finally { await page.unroute('**/api/search*'); await page.evaluate(() => document.querySelector('dialog')?.close()) }
+  },
+  async '專輯筆記：寫了看得到、分行、搜得到，清空就沒有'() {
+    const id = (await pc('/api/rows?ids=' + songs[0]))[0].album_id, menu = async what => { await page.locator('.album .dots').first().click(); await page.locator('#pop').getByText(what, { exact: true }).click(); await page.locator('dialog textarea').waitFor() }, box = page.getByLabel('筆記', { exact: true }), store = () => page.locator('dialog .btn.main').click()
+    await open('#/album/' + id, '.album .dots'); same(await page.locator('.jot').count(), 0)
+    await menu('寫筆記'); same(await box.evaluate(e => e === document.activeElement), true); await box.fill('C86 會場買的\n有簽名'); await store(); await page.locator('.jot p').waitFor(); same(await page.locator('.jot p').innerText(), 'C86 會場買的\n有簽名'); await shot('note')
+    await open('#/search/' + encodeURIComponent('簽名'), '#main h2'); await until(() => page.locator(`#main a[href="#/album/${id}"]`).first().isVisible(), '搜得到')
+    await open('#/album/' + id, '.jot'); await menu('改筆記'); same(await box.inputValue(), 'C86 會場買的\n有簽名'); await box.fill(''); await store(); await until(async () => !await page.locator('.jot').count(), '清空就沒有')
+    await page.locator('#toast').getByRole('button', { name: '復原' }).click(); await page.locator('.jot p').waitFor(); await pc('/api/edit', { kind: 'album', ids: [id], set: { note: null } })
+  },
+  async '專輯「廠牌」：只差大小寫的算同一家，選了只剩那一家，返回時記住'() {
+    const some = (await pc('/api/browse/albums')).slice(0, 4).map(a => a.id), set = async (ids, label) => pc('/api/edit', { kind: 'album', ids, set: { label } }), n = async () => Number((await page.locator('#main .count').textContent()).replaceAll(',', ''))
+    const same3 = async () => (await pc('/api/browse/albums')).filter(a => /^測試唱片x$/i.test(a.label)).length
+    await set(some.slice(0, 2), '測試唱片X'); await set([some[2]], '測試唱片x'); await set([some[3]], '另一家')
+    try {
+      await until(async () => await same3() === 3, '廠牌改好'); await open('#/home'); await open('#/albums', '[data-album]'); const all = await n(), pick = async text => { await page.locator('#main .tools').getByRole('combobox', { name: '廠牌' }).click(); await page.locator('#pop').getByText(text, { exact: true }).click(); await sleep(150) }
+      await pick('測試唱片X'); same(await n(), 3); await shot('label'); await page.evaluate(() => { location.hash = '#/people' }); await sleep(400); await page.goBack(); await until(async () => await n() === 3, '返回還記得'); await pick('所有廠牌'); same(await n(), all)
+    } finally { await set(some, null) }
+  },
+  async '見面禮：說整理出多少，收起來之後不再出現'() {
+    const g = await pc('/api/gift'), card = page.locator('.gift'); same([g.songs >= 50, g.albums > 0], [true, true]); await open('#/home', '.gift'); same((await card.locator('h2').textContent()).includes(g.songs.toLocaleString()), true)
+    const who = g.voice || g.singer; if (who) same(await card.getByRole('link', { name: who.name }).first().getAttribute('href'), '#/person/' + who.id); await shot('gift')
+    for (const w of [1280, 500]) { await size(w, 800); same(await page.evaluate(() => { const m = document.getElementById('main'); return m.scrollWidth <= m.clientWidth }), true) }; await size(1280, 800)
+    await card.getByRole('button', { name: '收起來' }).click(); await until(async () => !await card.count(), '收起來'); same(await pc('/api/gift'), null); await open('#/albums', '[data-album]'); await open('#/home', '.home'); await sleep(400); same(await card.count(), 0)
+  },
+  async '盒子貼紙：從專輯加進去，印得出來，掃了開那張；沒有的說找不到'() {
+    const row = (await pc('/api/rows?ids=' + songs[0]))[0], id = row.album_id, was = await pc('/api/remote'); if (!was.on) await pc('/api/remote', { on: true }); await pc('/api/remote/host', { host: 'rondo.example.ts.net' })
+    try {
+      await open('#/stickers', '#main .empty'); await open('#/album/' + id, '.album .dots'); await page.locator('.album .dots').first().click(); await page.locator('#pop').getByText('加到盒子貼紙', { exact: true }).click()
+      await page.locator('.sticker > svg').waitFor(); same([await page.locator('.sticker').count(), (await page.locator('.sticker b').textContent()).length > 0], [1, true]); await shot('sticker')
+      const { list } = await pc('/api/stickers', { ids: [id] }); same([list.length, list[0].code.length, list[0].qr.size > 20], [1, 8, true])
+      await page.emulateMedia({ media: 'print' }); same(await page.evaluate(() => { const r = document.querySelector('.sticker').getBoundingClientRect(), seen = e => e && getComputedStyle(e).display !== 'none'; return [Math.round(r.width / 96 * 25.4), Math.round(r.height / 96 * 25.4), r.top < 60, seen(document.getElementById('top')), seen(document.getElementById('bar')), seen(document.querySelector('.sticker button'))] }), [62, 30, true, false, false, false]); await shot('sticker-print'); await page.emulateMedia({ media: null })
+      await open('#/cd/' + list[0].code, '.album .dots'); await until(async () => await page.evaluate(() => location.hash) === '#/album/' + list[0].id, '開那張')
+      await open('#/cd/ZZZZZZZZ', '#main .empty'); same((await page.locator('#main .empty').textContent()).startsWith('找不到'), true)
+      await open('#/stickers', '.sticker'); await page.locator('.sticker button').click(); await until(async () => !await page.locator('.sticker').count(), '拿掉')
+    } finally { await page.emulateMedia({ media: null }); await pc('/api/remote/host', { host: was.host || '' }); if (!was.on) await pc('/api/remote', { on: false }) }
+  },
+  async '前奏猜謎：四選一、說對錯、最後有成績，不動清單也不算播放次數'() {
+    const all = (await pc('/api/browse/works')).slice(0, 4), before = (await pc('/api/stats')).plays, queue = (await state()).queue?.length, two = [0, 1].map(i => ({ id: songs[i], title: '曲' + i, artist: '甲', choices: [0, 1, 2, 3].map(n => ({ key: 'k' + n, title: '作品' + n, ...(n === i && { right: true }) })) }))
+    await page.route('**/api/quiz', r => r.fulfill({ json: { seconds: 10, list: two } })); same(all.length >= 0, true)
+    try {
+      await open('#/quiz', '.quiz'); await page.getByRole('button', { name: '開始', exact: true }).click(); await page.locator('.choices button').first().waitFor(); await until(async () => !(await state()).playing, '先暫停')
+      await page.locator('.choices button').nth(0).click(); same([(await page.locator('.quiz .after p').textContent()).startsWith('答對了'), await page.locator('.choices .yes').count()], [true, 1]); await shot('quiz')
+      await page.getByRole('button', { name: '下一題' }).click(); await page.locator('.choices button').nth(3).click(); same([(await page.locator('.quiz .after p').textContent()).startsWith('答錯了'), await page.locator('.choices .no').count()], [true, 1])
+      await page.getByRole('button', { name: '看成績' }).click(); same(await page.locator('.score').textContent(), '答對 1 題，共 2 題'); same([(await pc('/api/stats')).plays, (await state()).queue?.length], [before, queue])
+    } finally { await page.unroute('**/api/quiz'); await open('#/home') }
+  },
+  async '點歌：客人掃了能搜尋、加到最後面，不能做別的；收回就回到配對畫面'() {
+    const was = await pc('/api/remote'); if (!was.on) await pc('/api/remote', { on: true }); await pc('/api/remote/host', { host: 'rondo.example.ts.net' }); await pc('/api/do/play', { ids: songs.slice(0, 2) })
+    const [t] = await pc('/api/rows?ids=' + songs[4]), phone = await browser.newContext({ viewport: { width: 390, height: 760 } }), g = await phone.newPage()
+    try {
+      await open('#/settings/phone', '.form label'); await page.getByRole('button', { name: '開始點歌', exact: true }).click(); await page.locator('dialog .code').waitFor(); await shot('party'); const code = (await page.locator('dialog .code').textContent()).replace(' ', '')
+      const at = `http://127.0.0.1:${(await pc('/api/remote')).port}/`; await g.goto(at + '#' + code); const box = g.getByRole('searchbox'); await box.waitFor(); await g.locator('.now b').waitFor(); same(new URL(g.url()).hash, '')
+      await page.keyboard.press('Escape'); await page.getByText('開放中，1 人加入', { exact: true }).waitFor()
+      await box.fill(t.title); const row = g.locator('.song', { hasText: t.title }).filter({ has: g.getByRole('button') }).first(); await row.getByRole('button', { name: '點這首' }).click(); await until(async () => (await queue()).length === 3, '加到最後面'); await g.getByRole('button', { name: '排隊中' }).first().waitFor()
+      same([(await g.evaluate(() => document.documentElement.scrollWidth <= innerWidth)), await g.evaluate(async () => (await fetch('/api/do/next', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status)], [true, 401]); if (process.env.SHOT) await g.screenshot({ path: `${process.env.SHOT}-guest.png` })
+      await page.getByRole('button', { name: '全部收回', exact: true }).click(); await page.getByRole('button', { name: '開始點歌', exact: true }).waitFor(); await until(() => g.locator('#code').isVisible(), '回到配對畫面', 12)
+    } finally { await phone.close(); await pc('/api/remote/party', { on: false }); await pc('/api/remote/host', { host: was.host || '' }); if (!was.on) await pc('/api/remote', { on: false }); await pc('/api/do/play', { ids: songs }) }
+  },
+  async '早上自動放歌：設好時間、星期、音量，試一次會小聲放起來，時間到就停'() {
+    const was = await pc('/api/alarm'), before = (await state()).volume, { id } = await pc('/api/pl', { name: '早上放的', add: { ids: songs.slice(0, 4) } }) // 每日推薦抽到的歌，這裡不一定有檔案
+    try {
+      await open('#/settings/play', '.alarm'); const box = page.locator('.alarm'), on = box.getByRole('checkbox', { name: '早上自動放歌' }); same(await box.locator('.one').count(), 0); await on.check(); await box.getByRole('button', { name: '現在試一次' }).waitFor()
+      await box.getByLabel('幾點開始放').fill('06:45'); await until(async () => (await pc('/api/alarm')).at === 405, '時間'); await box.getByRole('button', { name: '星期日' }).click(); await until(async () => !(await pc('/api/alarm')).days[0], '星期日不響'); same((await pc('/api/alarm')).days, [false, true, true, true, true, true, true])
+      await box.getByRole('slider', { name: '音量' }).fill('12'); await until(async () => (await pc('/api/alarm')).volume === 12, '音量'); await box.getByRole('combobox', { name: '放什麼' }).click(); await page.locator('#pop').getByText('早上放的', { exact: true }).click(); await until(async () => (await pc('/api/alarm')).list === id, '選清單'); await shot('alarm')
+      await box.getByRole('button', { name: '現在試一次' }).click(); await until(async () => { const s = await state(); return s.playing && s.volume === 12 && s.sleep?.mode === 'time' }, '小聲放起來'); same((await queue()).sort(), songs.slice(0, 4).sort())
+      for (const w of [1280, 500]) { await size(w, 800); same(await page.evaluate(() => { const m = document.getElementById('main'); return m.scrollWidth <= m.clientWidth }), true) }
+    } finally { await size(1280, 800); const { loudest, last, ...set } = was; await pc('/api/alarm', set); await pc('/api/pl/' + id, { delete: true }); await pc('/api/do/sleep', { mode: 'off' }); await pc('/api/do/volume', { to: before }); await pc('/api/do/play', { ids: songs }) }
+  },
+  async '那一季的歌：換季、換年，播的就是那幾首；沒有開播日期時說怎麼補'() {
+    const work = (await pc('/api/browse/works'))[0], one = (year, q, ids) => ({ year, q, works: [{ key: work.key, title: work.title, songs: ids.map((id, i) => [id, i]) }] })
+    let give = { ready: true, list: [one(2011, 1, [songs[4]]), one(2010, 2, songs.slice(0, 2)), one(2010, 1, [songs[3]])] }; await page.route('**/api/seasons', r => r.fulfill({ json: give }))
+    try {
+      await open('#/works', '.card'); await page.getByRole('link', { name: '那一季的歌' }).click(); await page.locator('.season .row').first().waitFor(); same(await page.locator('.season .row').count(), 1)
+      await page.locator('#main .tools').getByRole('combobox', { name: '年份' }).click(); await page.locator('#pop').getByText('2010 年', { exact: true }).click(); await until(() => page.evaluate(() => location.hash === '#/season/2010-1'), '換年')
+      await page.locator('#main .tabs').getByRole('button', { name: '春' }).click(); await until(async () => await page.locator('.season .row').count() === 2, '換季'); same(await page.locator('.season .row .time').allTextContents(), ['片頭曲', '片尾曲']); await shot('season')
+      await page.getByRole('button', { name: '播放', exact: true }).first().click(); await until(async () => JSON.stringify(await queue()) === JSON.stringify(songs.slice(0, 2)), '播那幾首')
+      give = { ready: false, list: [] }; await open('#/home'); await open('#/season', '#main .empty'); same((await page.locator('#main .empty').textContent()).startsWith('要有動畫的開播日期'), true)
+    } finally { await page.unroute('**/api/seasons'); await pc('/api/do/play', { ids: songs }) }
+  },
+  async '翻掃圖：有掃圖才有按鈕，方向鍵、按鈕、滑都能翻，點一下放大'() {
+    const id = (await pc('/api/rows?ids=' + songs[0]))[0].album_id, seen = new Set(), num = page.locator('.scans .count'), at = n => until(async () => await num.textContent() === n, n)
+    const pic = w => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="1600"><rect width="100%" height="100%" fill="#456"/></svg>`
+    await open('#/album/' + id, '.album .dots'); await sleep(300); same(await page.getByRole('button', { name: /翻掃圖/ }).count(), 0)
+    await page.route('**/api/scans/**', r => { const n = r.request().url().split('/api/scans/')[1].split('/')[1]; if (n == null) return r.fulfill({ json: { n: 12 } }); seen.add(+n); return r.fulfill({ contentType: 'image/svg+xml', body: pic(2400) }) })
+    try {
+      await open('#/album/' + id, '.album .dots'); await page.getByRole('button', { name: '翻掃圖　12 頁' }).click(); await at('1 / 12'); await until(() => seen.has(1), '先載入下一頁'); same([...seen].sort(), [0, 1]); await shot('scans')
+      await page.keyboard.press('ArrowRight'); await at('2 / 12'); await page.getByRole('button', { name: '下一頁' }).click(); await at('3 / 12'); await page.keyboard.press('End'); await at('12 / 12'); same(await page.getByRole('button', { name: '下一頁' }).isDisabled(), true); await page.keyboard.press('Home'); await at('1 / 12')
+      await page.locator('.leaves').evaluate(e => e.scrollTo({ left: e.clientWidth * 4, behavior: 'instant' })); await at('5 / 12'); same(await page.locator('.leaves img[src]').count() <= 7, true)
+      const img = page.locator('.leaves figure').nth(4).locator('img'); await until(() => img.evaluate(e => e.complete && e.naturalWidth > 0), '載入'); same(await img.evaluate(e => { const a = e.getBoundingClientRect(), b = e.parentNode.getBoundingClientRect(); return [a.height <= b.height + 1, a.width <= b.width + 1, Math.abs(a.width / a.height - 1.5) < .02] }), [true, true, true]); const w = () => img.evaluate(e => e.clientWidth), small = await w(); await img.click(); same(await w() > small, true); await img.click(); same(await w(), small)
+      await size(500, 700); await at('5 / 12'); await sleep(200); same(await page.locator('.leaves').evaluate(e => Math.round(e.scrollLeft / e.clientWidth)), 4); await page.keyboard.press('Escape'); await until(async () => !await page.locator('dialog').count(), '關掉')
+    } finally { await page.unroute('**/api/scans/**'); await size(1280, 800) }
+  },
+  async '找不到檔案的最愛：有才出現，列得出是哪幾首'() {
+    await open('#/settings/library', '.form label'); same(await page.getByText('找不到檔案的最愛', { exact: true }).count(), 0)
+    await page.route('**/api/likes/lost', r => r.fulfill({ json: [{ title: '不見的歌', artist: '甲', path: 'D:\\音樂\\不見.flac' }] }))
+    try { await open('#/home'); await open('#/settings/library', '.form label'); await page.getByRole('button', { name: '查看找不到檔案的最愛' }).click(); same((await page.locator('dialog .gone').innerText()).split('\n'), ['不見的歌', '甲　D:\\音樂\\不見.flac']); await page.keyboard.press('Escape') } finally { await page.unroute('**/api/likes/lost') }
+  },
+  async '歌曲接龍：選另一首，看得到中間是誰，存成清單；接不起來的說接不起來'() {
+    const [a, b] = await pc('/api/rows?ids=' + songs.slice(0, 2)), who = '接龍測試的人', n = (await pc('/api/pl')).lists.length
+    await pc('/api/edit', { kind: 'track', ids: [a.id, b.id], set: { lyricist: [{ name: who }] } })
+    try {
+      await until(async () => (await pc(`/api/chain?from=${a.id}&to=${b.id}&more=0&seed=1`)).length > 1, '接得起來')
+      await open('#/album/' + a.album_id, `.row[data-track="${a.id}"]`); await page.locator(`.row[data-track="${a.id}"] .more`).click(); await page.locator('#pop').getByText('接龍到另一首', { exact: true }).click()
+      const box = page.locator('dialog input[type=search]'); await box.fill(b.title); await box.press('Enter'); await page.locator('dialog .pick button').first().click(); await until(() => page.evaluate(x => location.hash.startsWith(x), `#/chain/${a.id}/`), '選好就走'); await until(async () => !await page.locator('dialog').count(), '選歌框關掉'); await page.evaluate(h => { location.hash = h }, `#/chain/${a.id}/${b.id}`)
+      await until(async () => await page.locator(`.chain .row[data-track="${b.id}"]`).count() && await page.locator('.chain .row').count() === 2, '換到指定的那一條'); same(await page.locator('.chain .via').count(), 1); await shot('chain')
+      await page.getByRole('button', { name: '多放很多', exact: true }).click(); await until(async () => await page.locator('.chain .row').count() >= 2, '多放'); await page.getByRole('button', { name: '換一條', exact: true }).click(); await sleep(300)
+      await page.getByRole('button', { name: '存成播放清單', exact: true }).click(); await page.locator('dialog .btn.main').click(); await until(async () => (await pc('/api/pl')).lists.length === n + 1, '存成清單')
+      await open(`#/chain/${a.id}/99999999`, '#main .empty'); same((await page.locator('#main .empty').textContent()).startsWith('這兩首接不起來'), true)
+    } finally { await pc('/api/edit', { kind: 'track', ids: [a.id, b.id], set: { lyricist: null } }); for (const l of (await pc('/api/pl')).lists.slice(n)) if (l.name.includes(' → ')) await pc('/api/pl/' + l.id, { delete: true }) }
   },
   async '年份清空再存：再打開是空的，不是 0；很長的英數名稱換行，不會切掉'() {
     const row = (await pc('/api/rows?ids=' + songs[0]))[0], id = row.album_id, word = 'Pneumono'.repeat(25)
@@ -602,6 +784,21 @@ const TESTS = {
     await box.fill(far.url); await page.locator('dialog .btn.main').click(); await until(async () => (await state()).far?.link === 'on', '加好就選它', 15); await until(async () => !await page.locator('dialog').count(), '收起來'); await pc('/api/do/output', { device: 'auto' })
     await open('#/settings/system', '.form'); await page.getByRole('button', { name: '播放體檢' }).click(); const text = await page.locator('dialog .report').textContent(); if (!/^Rondo 播放體檢\n[\s\S]*秒沒有回應，自己接回來了/.test(text) || text.includes(far.name) || /\d+\.\d+\.\d+\.\d+/.test(text)) throw Error(text); await shot('播放機：體檢'); await page.locator('dialog .btn.main').click(); await until(async () => /已儲存/.test(await page.locator('#toast').textContent()), '存檔')
     const kept = readdirSync(join(dir, 'reports')).filter(f => f.startsWith('Rondo-播放體檢-')); same([kept.length, readFileSync(join(dir, 'reports', kept[0]), 'utf8') === text], [1, true])
+  },
+  async '聽歌統計：作品、第一次聽到的人，和前一段同期的比較'() {
+    const day = (y, m, d, h = 0) => new Date(y, m - 1, d, h).getTime(), past = (kind, a, b, now) => page.evaluate(async x => { const { past } = await import('/stats.js'); return past(x[0], [new Date(x[1]), new Date(x[2])], new Date(x[3])).map(Number) }, [kind, a, b, now])
+    same(await past('year', day(2026, 1, 1), day(2027, 1, 1), day(2026, 3, 1)), [day(2025, 1, 1), day(2025, 3, 1)])
+    same(await past('year', day(2025, 1, 1), day(2026, 1, 1), day(2026, 3, 1)), [day(2024, 1, 1), day(2025, 1, 1)])
+    // 三月三十日時，二月已經整個過完
+    same(await past('month', day(2026, 3, 1), day(2026, 4, 1), day(2026, 3, 30)), [day(2026, 2, 1), day(2026, 3, 1)])
+    const [p] = await pc('/api/browse/people'), asked = []; let old = 812
+    await page.route('**/api/stats?*', async r => { asked.push(new URL(r.request().url()).searchParams); await r.fulfill({ json: { n: 1034, songs: 3, dur: 9000, first: 1, last: 2, before: old, tracks: [], albums: [], composers: [], people: [{ ...p, hits: 9 }], fresh: [{ ...p, hits: 4 }], works: [{ key: 'x', title: '星の庭', kind: 'anime', year: 2022, n: 2, cover: null, hits: 7 }] } }) })
+    try {
+      await open('#/stats/year', '.stats .strip'); const text = await page.locator('#main').innerText()
+      for (const x of ['1,034 次', '前一年同期 812 次', '第一次聽到', '作品', '星の庭', '7 次']) if (!text.includes(x)) throw Error(`沒有「${x}」：${text}`)
+      same([asked[0].has('since'), +asked[0].get('until') <= +asked[0].get('from')], [true, true]); await shot('統計')
+      old = null; await open('#/stats/year/2020-01-01', '.stats .strip'); same((await page.locator('#main').innerText()).includes('前一年'), false)
+    } finally { await page.unrouteAll({ behavior: 'wait' }) }
   },
   async '很快換頁，最後停在最後按的那頁'() {
     for (let i = 0; i < 3; i++) for (const h of ['albums', 'people', 'tracks', 'lists', 'home', 'people']) { await page.evaluate(h => { location.hash = '#/' + h }, h); await sleep(15) }

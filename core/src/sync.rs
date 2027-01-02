@@ -994,6 +994,72 @@ fn moves(db: &Connection, d: &mut Diff, o: &Options) -> Result<Vec<Move>> {
     Ok(out)
 }
 
+/// 同一個資料夾裡互換了檔名、又都改了標籤的（`Track 01` 和 `Track 02` 對調）：路徑都還在，只看路徑的話紀錄會跟著檔名走。
+///
+/// 每一首現在的長度（到 0.01 秒）、規格與大小都剛好是另一首原本的、和自己原本的不同，而且彼此剛好湊成一圈才算；
+/// 一樣長的有兩首、大小差不多分不出來的、內容可疑的都不猜，照舊當成同一個檔案改了標籤。
+fn swapped(db: &Connection, d: &mut Diff, o: &Options) -> Result<Vec<Move>> {
+    let mut at: HashMap<&str, Vec<usize>> = HashMap::new();
+    d.changed.iter().enumerate().filter(|(_, x)| !cue::is_part(&x.1.path)).for_each(|(i, x)| at.entry(dir(&x.1.path)).or_default().push(i));
+    // 只改標籤的，大小和原本差不多：不必先讀
+    let near = |a: usize, b: usize| (d.changed[a].1.size - d.changed[b].0.size).abs() <= PAD;
+    let some: Vec<usize> = at.values().filter(|l| l.len() > 1 && l.len() <= 1000).flat_map(|l| l.iter().copied().filter(|i| !near(*i, *i) && l.iter().any(|j| near(*i, *j)))).collect();
+    if some.len() < 2 {
+        return Ok(Vec::new());
+    }
+    let sound = |path: &str, t: &Map<String, Value>| Trace::new(path, 0, t).map(|x| x.sound);
+    // 現在的標籤與聲音、原本的聲音
+    let mut now: HashMap<usize, (String, String)> = HashMap::new();
+    ordered(&some, o.threads(), o.stop, |i| tags::read(Path::new(&d.changed[*i].1.path)), |k, t| {
+        let path = &d.changed[some[k]].1.path;
+        let m = load_tags(&dumps(&t));
+        if let Some(s) = sound(path, &m).filter(|_| !tags::unreadable(&t) && !doubts(path, &m).contains(&true)) {
+            now.insert(some[k], (dumps(&t), s));
+        }
+        Ok(())
+    })?;
+    let mut was: HashMap<usize, String> = HashMap::new();
+    for i in at.values().filter(|l| l.iter().any(|i| now.contains_key(i))).flatten() {
+        if let Some(s) = sound(&d.changed[*i].0.path, &tags_of(db, d.changed[*i].0.id)?) {
+            was.insert(*i, s);
+        }
+    }
+    let mut from: HashMap<usize, usize> = HashMap::new();
+    for l in at.values() {
+        for i in l {
+            let Some((_, s)) = now.get(i) else { continue };
+            let same: Vec<usize> = l.iter().copied().filter(|j| was.get(j) == Some(s)).collect();
+            // 現在一樣長的也只能有一首
+            if let [j] = same[..] {
+                if j != *i && near(*i, j) && l.iter().filter(|x| now.get(x).is_some_and(|n| n.1 == *s)).count() == 1 {
+                    from.insert(*i, j);
+                }
+            }
+        }
+    }
+    // 湊不成一圈的拿掉，直到不再變少
+    loop {
+        let (n, to): (usize, HashSet<usize>) = (from.len(), from.values().copied().collect());
+        let has: HashSet<usize> = from.keys().copied().collect();
+        from.retain(|i, j| to.contains(i) && has.contains(j));
+        if from.len() == n {
+            break;
+        }
+    }
+    // 讀過的留著，等一下不必再讀一次
+    let mut out: Vec<Move> = Vec::new();
+    for (i, (t, _)) in now {
+        let f = d.changed[i].1.clone();
+        match from.get(&i) {
+            Some(j) => out.push(Move { old: d.changed[*j].0.clone(), to: f, tags: Some(t) }),
+            None => drop(d.tags.insert(f.path, t)),
+        }
+    }
+    let gone: HashSet<i64> = out.iter().map(|m| m.old.id).collect();
+    d.changed.retain(|x| !gone.contains(&x.0.id));
+    Ok(out)
+}
+
 /// 讓出位置，當成不見了。
 fn evict(d: &mut Diff, list: Vec<Old>) -> Vec<Move> {
     let mark = stamp();
@@ -1409,7 +1475,8 @@ fn apply(db: &mut Connection, cache: &Path, roots: &[String], live: &[String], l
         carry(&tx, &list).map_err(err)?;
         tx.commit().map_err(err)?;
     }
-    let list = moves(db, &mut d, o)?;
+    let mut list = moves(db, &mut d, o)?;
+    list.extend(swapped(db, &mut d, o)?);
     let tx = begin(db)?;
     carry(&tx, &list).map_err(err)?;
     sum.moved = list.iter().filter(|m| !m.to.path.starts_with(PARKED)).count();

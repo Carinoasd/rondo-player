@@ -723,3 +723,59 @@ fn people_without_songs_are_shown_by_the_right_name() {
     let page = pl::view(&l.db, list).unwrap().unwrap();
     assert_eq!((&page["rule"]["rules"][0]["name"], l.listed(list)), (&json!("歌広場淳"), 1));
 }
+
+/// 「諭吉佳作/men」以前被拆成兩個人。更新後是一個人，最愛、播放次數、自己改的都還在；真的叫 men 的人不動。
+#[test]
+fn a_name_with_a_slash_is_joined_after_an_update() {
+    let tmp = tempfile::tempdir().unwrap();
+    let mut db = lib::connect(&tmp.path().join("l.db")).unwrap();
+    let roots = ["/a".to_string()];
+    let put = |db: &rusqlite::Connection, i: usize, who: Value| {
+        let t = json!({"title": format!("曲{i}"), "album": format!("盤{i}"), "artist": who, "ok": true, "dur": 200.0}).to_string();
+        db.execute("INSERT INTO files(path,mtime,size,tags,added) VALUES(?1,0,0,?2,0) ON CONFLICT(path) DO UPDATE SET tags=?2", (format!("/a/{i}.flac"), t)).unwrap();
+    };
+    [json!(["諭吉佳作", "men"]), json!(["別人"]), json!(["men"])].into_iter().enumerate().for_each(|(i, x)| put(&db, i, x));
+    lib::rebuild(&mut db, &roots).unwrap();
+    let track = |db: &rusqlite::Connection, i: usize| lib::ids(db, "SELECT id FROM tracks WHERE title=?", vec![format!("曲{i}").into()]).unwrap()[0];
+    let person = |db: &rusqlite::Connection, name: &str| lib::ids(db, "SELECT id FROM people WHERE key=? AND n>0", vec![rondo_core::names::key(name).into()]).unwrap();
+    let (one, yu, men) = (track(&db, 0), person(&db, "諭吉佳作")[0], person(&db, "men")[0]);
+    lib::like(&db, one, true).unwrap();
+    db.execute_batch("INSERT INTO plays VALUES('/a/0.flac',1),('/a/0.flac',2)").unwrap();
+    edit::change(&mut db, "track", &[one], json!({"genre": "自己寫的"}).as_object().unwrap()).unwrap();
+    // 自己填過兩個人的，以及貼在兩邊的標籤
+    let two = track(&db, 1);
+    edit::change(&mut db, "track", &[two], json!({"artist": [{"name": "諭吉佳作"}, {"name": "men"}]}).as_object().unwrap()).unwrap();
+    let tag = pl::make_tag(&db, "常聽").unwrap();
+    pl::set_tag(&db, tag, "person", &[yu, men], true).unwrap();
+    // 檔案真正寫的
+    put(&db, 0, json!(["諭吉佳作/men"]));
+    db.execute("INSERT INTO kv VALUES('names','4') ON CONFLICT(k) DO UPDATE SET v='4'", []).unwrap();
+    assert!(lib::refresh(&mut db, &roots).unwrap());
+    let who = |i: usize| -> Vec<String> { lib::rows(&db, "SELECT p.name FROM credits c JOIN people p ON p.id=c.person_id WHERE c.track_id=? AND c.role='artist' ORDER BY c.pos", vec![track(&db, i).into()]).unwrap().iter().map(|x| x["name"].as_str().unwrap().to_string()).collect() };
+    assert_eq!([who(0), who(1), who(2)], [vec!["諭吉佳作/men"], vec!["諭吉佳作/men"], vec!["men"]]);
+    assert!(person(&db, "諭吉佳作").is_empty() && person(&db, "men").len() == 1);
+    let count = |sql: &str| db.query_row(sql, [], |r| r.get::<_, i64>(0)).unwrap();
+    assert_eq!((lib::track_ids(&db, "liked").unwrap(), count("SELECT COUNT(*) FROM plays WHERE path='/a/0.flac'"), count("SELECT COUNT(*) FROM lb_edit WHERE field='genre'")), (vec![one], 2, 1));
+    let mut tagged: Vec<String> = db.prepare("SELECT key FROM pl_tagged WHERE kind='person'").unwrap().query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect();
+    tagged.sort();
+    let mut want = vec![rondo_core::names::key("諭吉佳作/men"), rondo_core::names::key("men")];
+    want.sort();
+    assert_eq!(tagged, want);
+    assert!(!lib::refresh(&mut db, &roots).unwrap());
+}
+
+/// 每一片自己的品番：只有各片不同、同一片都寫一樣的才有；只有一片的不回答。
+#[test]
+fn each_disc_has_its_own_catalog() {
+    let tmp = tempfile::tempdir().unwrap();
+    let mut db = lib::connect(&tmp.path().join("l.db")).unwrap();
+    for (album, disc, n, code) in [("盒", 1, 1, "X-1"), ("盒", 1, 2, "X-1"), ("盒", 2, 1, "X-2"), ("盒", 3, 1, "X-3"), ("盒", 3, 2, "X-9"), ("盒", 4, 1, ""), ("同", 1, 1, "S-1"), ("同", 2, 1, "S-1"), ("單", 1, 1, "D-1")] {
+        let t = json!({"title": format!("{disc}-{n}"), "album": album, "artist": ["甲"], "disc": disc, "track": n, "catalog": code, "ok": true, "dur": 100.0}).to_string();
+        db.execute("INSERT INTO files(path,mtime,size,tags,added) VALUES(?,0,0,?,0)", (format!("/a/{album}/{disc}-{n}.flac"), t)).unwrap();
+    }
+    lib::rebuild(&mut db, &["/a".into()]).unwrap();
+    let discs = |title: &str| { let id = lib::ids(&db, "SELECT id FROM albums WHERE title=?", vec![title.to_string().into()]).unwrap()[0]; lib::each_disc(&db, id).unwrap().map(|l| l.as_array().unwrap().iter().map(|d| d["catalog"].clone()).collect::<Vec<_>>()) };
+    assert_eq!(discs("盒"), Some(vec![json!("X-1"), json!("X-2"), Value::Null, Value::Null]));
+    assert_eq!(discs("同"), Some(vec![Value::Null, Value::Null]));
+    assert_eq!(discs("單"), None);
+}

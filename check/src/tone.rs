@@ -347,7 +347,7 @@ mod tests {
     #[test]
     fn dsd_is_music() {
         let Some(got) = decode("a.dsf", &dsf(2, 2.0), &["-af", "lowpass=8000:p=2,lowpass=8000:p=2", "-ar", "44100", "-ac", "1", "-f", "f32le"]) else { return };
-        let got: Vec<f64> = got.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]) as f64).collect();
+        let got: Vec<f64> = got.as_chunks().0.iter().map(|c| f32::from_le_bytes(*c) as f64).collect();
         let want: Vec<f64> = melody(2, 44100, 24, 2.0).data.iter().map(|v| *v as f64 / (1 << 23) as f64).collect();
         // 濾波會晚幾個取樣，找最合的
         let best = (0..60)

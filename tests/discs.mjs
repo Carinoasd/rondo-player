@@ -55,6 +55,8 @@ try {
   ok('總首數是整套的', (await text(page, '.sub span')).includes(`${ALL} 首`))
   const first = await top(page, '.album .row'); ok(`第一首歌在畫面上半部（${first} / 900）`, first < 450)
   const cut = page.locator('.album .row .what .who').nth(2); same('長的歌手名，滑鼠移上去看得到全部', await cut.getAttribute('title'), await cut.textContent())
+  // 每一片自己的品番：電腦的書架外觀看得到
+  same('每一片的標題寫自己的品番', await page.locator('.dh .code').evaluateAll(l => [l.length, l[0].textContent, l[4].textContent, l[0].getBoundingClientRect().height > 0]), [12, 'LACA-39500', 'LACA-39504', SHELF])
   // 跳到某一片：標題就在那排數字下面
   for (const n of [5, 11, 2]) {
     await page.locator('.discs button').nth(n - 1).click(); await sleep(150)

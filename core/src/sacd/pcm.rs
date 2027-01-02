@@ -20,7 +20,7 @@ const BETA: f64 = 15.0;
 /// 第 k 個歷史位元組是 b 時的那一份，早播的在前。64 位元相加，誤差遠小於輸出的 32 位元。
 static TABLE: LazyLock<Vec<[f64; 256]>> = LazyLock::new(|| {
     let one = |c: &[f64], b: usize| (0..8).map(|i| if b & (0x80 >> i) != 0 { c[i] } else { -c[i] }).sum();
-    taps().chunks_exact(8).map(|c| std::array::from_fn(|b| one(c, b))).collect()
+    taps().as_chunks::<8>().0.iter().map(|c| std::array::from_fn(|b| one(c, b))).collect()
 });
 
 /// 零階修正 Bessel 函數。

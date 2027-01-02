@@ -78,8 +78,8 @@ async fn only_known_files_are_served() {
     // 新增的介面檔案一定要登記，否則整頁空白
     for f in std::fs::read_dir(WEB).unwrap() {
         let name = f.unwrap().file_name().into_string().unwrap();
-        // 只有手機與大螢幕用的由 `remote.rs` 給，電腦的介面用不到；`phone.rs` 的 `a_screen_can_only_look` 會去拿
-        if !matches!(&name[..], "pair.html" | "pair.js" | "remote.html" | "remote.css" | "icon.png" | "screen.html" | "screen.js" | "screen.css") && (!name.starts_with("phone") || name == "phone-settings.js") {
+        // 只有手機與大螢幕用的由 `remote.rs` 給，電腦的介面用不到；`phone.rs` 的 `a_screen_can_only_look`、`a_guest_can_only_ask` 會去拿
+        if !matches!(&name[..], "pair.html" | "pair.js" | "remote.html" | "remote.css" | "icon.png" | "screen.html" | "screen.js" | "screen.css" | "guest.html" | "guest.js" | "guest.css") && (!name.starts_with("phone") || name == "phone-settings.js") {
             assert_eq!(r.get(&format!("/{name}")).await.0, 200, "{name}");
         } else {
             assert!(include_str!("../src/remote.rs").contains(&format!("web/{name}\"")), "{name} 兩邊都沒有登記");
@@ -964,6 +964,109 @@ async fn tray_keeps_running_only_when_visible() {
     r.stop().await;
 }
 
+// ---------- 翻內頁 ----------
+
+/// 封面在前，掃圖照數字的順序；別張專輯的不混進來；手機只知道有幾頁。
+#[tokio::test]
+async fn booklets_can_be_read() {
+    let tmp = tempfile::tempdir().unwrap();
+    if !common::has_ffmpeg() { return }
+    songs(tmp.path()).await;
+    let music = tmp.path().join("音樂");
+    let put = |p: &str, w: u32| {
+        let p = music.join(p);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        image::RgbImage::from_pixel(w, 40, image::Rgb([w as u8, 9, 9])).save(&p).unwrap();
+    };
+    for (p, w) in [("甲/cover.png", 50), ("甲/folder.png", 50), ("甲/Scans/10.png", 60), ("甲/Scans/2.png", 70), ("甲/Scans/Disc 2/1.png", 80), ("甲/雜項/x.png", 90), ("別張/9.png", 95)] { put(p, w) }
+    std::fs::write(music.join("甲/Scans/3.jpg"), "不是圖片").unwrap();
+    // 兩片一個資料夾，掃圖在外面；同一個資料夾有兩張專輯的不猜
+    for (p, album, n) in [("套裝/Disc 1/1.flac", "套裝", 1), ("套裝/Disc 2/1.flac", "套裝", 2), ("混放/a.flac", "混一", 1), ("混放/b.flac", "混二", 1), ("只有封面/1.flac", "只有封面", 1)] {
+        make(&music.join(p), 1.0, 200 * n, &[("title", &format!("{album}{n}")), ("album", album), ("artist", "歌手"), ("disc", &n.to_string()), ("track", "1")]);
+    }
+    for (p, w) in [("套裝/BK/01.png", 61), ("套裝/BK/02.png", 62), ("混放/01.png", 63), ("混放/02.png", 64), ("只有封面/cover.png", 65)] { put(p, w) }
+    let root = music.to_str().unwrap().to_string();
+    let live = tmp.path().join("library.db");
+    lib::scan(&live, &tmp.path().join("covers"), std::slice::from_ref(&root), &|_, _, _| {}, None).unwrap();
+    lib::kv_set(&lib::connect(&live).unwrap(), "folders", &json!([root])).unwrap();
+    let Some(r) = Rig::new(tmp.path(), None).await else { return };
+    let album = |t: &str| -> i64 { lib::connect(&live).unwrap().query_row("SELECT album_id FROM tracks WHERE title=?", [t], |r| r.get(0)).unwrap() };
+    let width = async |id: i64, n: usize| {
+        let (code, head, body) = r.get(&format!("/api/scans/{id}/{n}")).await;
+        if code == 200 { assert!(head.contains("image/jpeg")); image::load_from_memory(&body).unwrap().width() } else { u32::from(code) }
+    };
+    let id = album("曲1");
+    assert_eq!(r.json(&format!("/api/scans/{id}")).await, json!({"n": 5}));
+    // 封面、2、3（壞的）、10、裡面一層的
+    let mut got = Vec::new();
+    for n in 0..6 { got.push(width(id, n).await) }
+    assert_eq!(got, [50, 70, 404, 60, 80, 404]);
+    let id = album("套裝1");
+    assert_eq!((r.json(&format!("/api/scans/{id}")).await["n"].as_i64(), width(id, 0).await, width(id, 1).await), (Some(2), 61, 62));
+    for t in ["混一1", "混二1", "只有封面1"] {
+        assert_eq!(r.json(&format!("/api/scans/{}", album(t))).await["n"], 0, "{t}");
+    }
+    assert_eq!(r.json("/api/scans/999999").await["n"], 0);
+    assert_eq!(r.get("/api/scans/x").await.0, 400);
+    r.stop().await;
+}
+
+// ---------- 早上放歌 ----------
+
+/// 到了時間自己小聲放起來，只響一次；正在播的不打斷；看不懂的設定不收。
+#[tokio::test]
+async fn morning_music_starts_by_itself() {
+    let tmp = tempfile::tempdir().unwrap();
+    if !common::has_ffmpeg() { return }
+    songs(tmp.path()).await;
+    let file = tmp.path().join("library.db");
+    let read = |sql: &str| -> i64 { rondo_core::library::connect(&file).unwrap().query_row(sql, [], |r| r.get(0)).unwrap() };
+    let minute = || read("SELECT strftime('%H','now','localtime')*60+strftime('%M','now','localtime')");
+    let put = |v: Value| rondo_core::library::kv_set(&rondo_core::library::connect(&file).unwrap(), "alarm", &v).unwrap();
+    // 沒有推薦、沒有最愛時放不出來，要說得出原因
+    let Some(r) = Rig::new(tmp.path(), None).await else { return };
+    assert_eq!(r.json("/api/alarm").await["on"], false);
+    let id = r.json("/api/tracks").await[0]["id"].clone();
+    let list = r.post("/api/pl", &json!({"name": "早上", "add": {"ids": [id]}}).to_string()).await.1["id"].clone();
+    for bad in [json!({"at": 1440}), json!({"at": "7:30"}), json!({"volume": 61}), json!({"volume": 0}), json!({"minutes": 1}), json!({"days": [true]}), json!({"days": [1, 1, 1, 1, 1, 1, 1]}), json!({"on": 1}), json!({"list": "x"}), json!({"last": ""}), json!({"x": 1}), json!([])] {
+        assert_eq!(r.post("/api/alarm", &bad.to_string()).await.0, 400, "{bad}");
+    }
+    let (code, v) = r.post("/api/alarm", &json!({"on": true, "at": 0, "volume": 9, "minutes": 30, "list": list}).to_string()).await;
+    assert_eq!((code, &v["on"], &v["volume"], v["last"] == ""), (200, &json!(true), &json!(9.0), false), "今天已經過了的不響");
+    r.post("/api/do/volume", r#"{"to":80}"#).await;
+    r.stop().await;
+    // 正好是這一分鐘
+    put(json!({"on": true, "at": minute(), "volume": 9, "minutes": 30, "list": list}));
+    let Some(r) = Rig::new(tmp.path(), None).await else { return };
+    let ends = std::time::Instant::now() + Duration::from_secs(25);
+    while !r.app.player.playing() {
+        assert!(std::time::Instant::now() < ends, "沒有自己放起來");
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    let s = r.app.player.state();
+    assert_eq!((&s["volume"], &s["sleep"]["mode"], r.app.player.queue().0.len()), (&json!(9.0), &json!("time"), 1));
+    // 按停之後，同一天不再響
+    r.post("/api/do/toggle", "{}").await;
+    tokio::time::sleep(Duration::from_secs(12)).await;
+    assert!(!r.app.player.playing());
+    r.stop().await;
+    // 正在播的不打斷，也算響過了
+    put(json!({"on": true, "at": minute(), "volume": 9, "minutes": 30, "list": list}));
+    let Some(r) = Rig::new(tmp.path(), None).await else { return };
+    r.post("/api/do/volume", r#"{"to":80}"#).await;
+    r.post("/api/do/repeat", r#"{"mode":"all"}"#).await;
+    r.post("/api/do/play", r#"{"kind":"all"}"#).await;
+    let n = r.app.player.queue().0.len();
+    let ends = std::time::Instant::now() + Duration::from_secs(25);
+    while r.json("/api/alarm").await["last"] == "" {
+        assert!(std::time::Instant::now() < ends, "沒有記下來");
+        tokio::time::sleep(Duration::from_millis(200)).await;
+    }
+    assert_eq!((r.app.player.state()["volume"].as_f64(), r.app.player.queue().0.len(), n > 1), (Some(80.0), n, true));
+    r.stop().await;
+}
+
 // ---------- 睡眠定時 ----------
 
 #[tokio::test]
@@ -1512,7 +1615,7 @@ async fn kept_answers_are_never_old() {
             let db = lib::connect(&file).unwrap();
             let facets = rondo_core::browse::facets(&db).unwrap();
             [json!(rondo_core::browse::home(&db).unwrap()), json!(rondo_core::browse::albums(&db, &facets).unwrap()), json!(rondo_core::browse::people(&db, None).unwrap()), json!(lib::picked_ids(&db, "all", "", "", false).unwrap()),
-                rondo_core::stats::stats(&db, f64::MIN, f64::MAX).unwrap(), json!(lib::picked_ids(&db, "all", "", "artist", true).unwrap()), rondo_core::yomi::order(&db).map(|o| json!({"people": o.people, "albums": o.albums})).unwrap()]
+                rondo_core::stats::full(&db, f64::MIN, f64::MAX, None, &rondo_core::works::all(&db).unwrap()).unwrap(), json!(lib::picked_ids(&db, "all", "", "artist", true).unwrap()), rondo_core::yomi::order(&db).map(|o| json!({"people": o.people, "albums": o.albums})).unwrap()]
                 // 也經過一次文字：時間的最後一位小數讀回來時可能差一點
                 .map(|v| serde_json::from_str::<Value>(&v.to_string()).unwrap())
         };

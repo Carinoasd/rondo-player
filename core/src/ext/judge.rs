@@ -449,7 +449,17 @@ pub fn works_before(title: &str) -> Vec<String> {
     named(title, true)
 }
 
+/// 名稱裡沒有引號、也沒有「原聲帶」這一類的字，下面哪一條規則都不會成立。大多數專輯是這樣，每次整理作品都要看過全部的專輯。
+fn may_name(title: &str) -> bool {
+    title.contains(['「', '『']) || ["サウンド", "サントラ", "劇伴", "イメージ", "ſ"].iter().any(|x| title.contains(x))
+        || title.as_bytes().windows(3).any(|w| [b"sou", b"ost", b"o.s"].iter().any(|x| w.eq_ignore_ascii_case(*x)))
+}
+
 fn named(title: &str, old: bool) -> Vec<String> {
+    if may_name(title) { names_in(title, old) } else { Vec::new() }
+}
+
+fn names_in(title: &str, old: bool) -> Vec<String> {
     // 名稱裡面自己也有引號的，要取到外面那一對
     static QUOTED: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r"(?i)(?:アニメ(?:ーション)?|劇場版|映画|OVA|OAD|ゲーム(?:ソフト|アプリ)?|ドラマ(?:CD|W|\d+)?|ノベル|アプリ|RPG|Animation|Anime|Game)[^「『」』]{0,8}[「『]((?:[^「『」』]|[「『][^「『」』]*[」』]){1,80})[」』]").expect("內建的規則")
@@ -666,6 +676,27 @@ mod tests {
     }
 
     const FIVE: [(&str, f64); 5] = [("はじまり", 90.0), ("夜の街", 121.0), ("追いかけて", 64.5), ("約束", 200.0), ("また明日", 180.0)];
+
+    /// 先略過的那一關不能改變任何答案：題目裡的真名稱，加上各種寫法。
+    #[test]
+    fn skipping_early_changes_nothing() {
+        let mut all: Vec<String> = Vec::new();
+        for f in ["works.json", "overview.json", "gaps-works.json", "gaps-albums.json", "albums.json", "credits.json", "wrong.json"] {
+            let text = std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/coverage").join(f)).unwrap();
+            all.extend(text.split('"').filter(|x| x.chars().count() > 1).map(str::to_string));
+        }
+        all.extend(["Soundtrack", "X SOUND TRACK", "x o.s.t", "X OST", "X サントラ", "ſoundtrack x", "Xの劇伴", "X イメージアルバム", "Toast", "Ghost", "「", ""].map(str::to_string));
+        assert!(all.len() > 3000, "{}", all.len());
+        let n = all.iter().filter(|t| !may_name(t)).count();
+        assert!(n > 1000, "{n}");
+        for t in &all {
+            for old in [false, true] {
+                assert_eq!(named(t, old), names_in(t, old), "{t}");
+            }
+        }
+        let time = |f: &dyn Fn(&str) -> Vec<String>| { let at = std::time::Instant::now(); all.iter().for_each(|t| drop(f(t))); at.elapsed() };
+        println!("{} 個名稱：{:?} → {:?}", all.len(), time(&|t| names_in(t, false)), time(&|t| named(t, false)));
+    }
 
     #[test]
     fn albums_need_more_than_a_title() {

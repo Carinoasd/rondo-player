@@ -53,6 +53,13 @@ pub const DOWNLOAD: &str = "download";
 pub const LISTS: &str = "lists";
 /// 只顯示正在播的螢幕，能用的只有 `shows`。存的時候拿掉 `control`：退回舊版時它等於沒有配對，不會變成能遙控。
 const SCREEN: &str = "screen";
+/// 點歌的客人：能搜尋、看接下來放什麼、把歌加到最後面，見 `asks`。不存進資料庫，收回或關掉 Rondo 就沒有了。
+const GUEST: &str = "guest";
+/// 同時幾個客人、一個人最多幾首還沒播
+const GUESTS: usize = 50;
+const WAITING: usize = 5;
+/// 點歌的 QR code 用多久
+const PARTY: Duration = Duration::from_secs(12 * 3600);
 /// 設定了 `tailscale serve` 時，全部手機都從本機這個位址連進來
 const SERVED: usize = 200;
 const LETTERS: &[u8; 31] = b"23456789ABCDEFGHJKMNPQRSTUVWXYZ";
@@ -73,7 +80,7 @@ impl Phone {
     fn may(&self, what: &str) -> bool {
         let has = |x: &str| self.can.iter().any(|c| c == x);
         // 螢幕以前有的權限留著，改回手機時還在，但現在都不算
-        has(what) && (what == SCREEN || !has(SCREEN))
+        has(what) && (what == SCREEN || !has(SCREEN)) && (what == GUEST || !has(GUEST))
     }
 }
 
@@ -94,6 +101,10 @@ struct Inner {
     code: Option<Code>,
     /// 這組配對碼是給螢幕用的
     screen: bool,
+    /// 正在開放點歌。和配對碼不同，一組可以給很多人用
+    party: Option<Code>,
+    /// 每個客人點過的歌
+    asked: HashMap<i64, Vec<i64>>,
     stop: Option<watch::Sender<bool>>,
     /// `tailscale serve` 的完整主機名；只收這一個
     host: Option<String>,
@@ -143,7 +154,7 @@ fn same(a: &str, b: &str) -> bool {
     a.len() == b.len() && a.bytes().zip(b.bytes()).fold(0, |x, (a, b)| x | (a ^ b)) == 0
 }
 
-fn new_code() -> Result<String> {
+pub(crate) fn new_code() -> Result<String> {
     let mut out = String::new();
     while out.len() < 8 {
         // 超出整數倍的部分重抽，每個字的機會才一樣
@@ -218,7 +229,7 @@ fn addresses() -> Vec<Ipv4Addr> {
 }
 
 /// QR code 的黑格，組成一條 SVG 路徑。
-fn qr(text: &str) -> Value {
+pub(crate) fn qr(text: &str) -> Value {
     let Ok(q) = qrcodegen::QrCode::encode_text(text, qrcodegen::QrCodeEcc::Medium) else { return Value::Null };
     let n = q.size();
     let d: String = (0..n).flat_map(|y| (0..n).map(move |x| (x, y))).filter(|(x, y)| q.get_module(*x, *y)).map(|(x, y)| format!("M{x} {y}h1v1h-1z")).collect();
@@ -276,13 +287,14 @@ impl Remote {
 
     fn saved(&self) -> Value {
         let s = lock(&self.s);
-        json!({"on": s.on, "host": s.host, "port": s.chosen, "phones": s.phones.iter().map(|p| json!({"id": p.id, "name": p.name, "hash": p.hash, "added": p.added, "seen": p.seen, "can": p.can})).collect::<Vec<_>>()})
+        json!({"on": s.on, "host": s.host, "port": s.chosen, "phones": s.phones.iter().filter(|p| !p.may(GUEST)).map(|p| json!({"id": p.id, "name": p.name, "hash": p.hash, "added": p.added, "seen": p.seen, "can": p.can})).collect::<Vec<_>>()})
     }
 
     fn view(&self) -> Value {
         let s = lock(&self.s);
         json!({"on": s.on, "port": s.port, "wanted": s.chosen.unwrap_or(self.first), "error": s.error, "host": s.host, "addresses": if s.on { addresses() } else { vec![] },
-               "phones": s.phones.iter().map(|p| json!({"id": p.id, "name": p.name, "added": p.added, "seen": p.seen, "play": p.may(PLAY), "download": p.may(DOWNLOAD), "lists": p.may(LISTS), "screen": p.may(SCREEN)})).collect::<Vec<_>>()})
+               "party": s.party.is_some(), "guests": s.phones.iter().filter(|p| p.may(GUEST)).count(),
+               "phones": s.phones.iter().filter(|p| !p.may(GUEST)).map(|p| json!({"id": p.id, "name": p.name, "added": p.added, "seen": p.seen, "play": p.may(PLAY), "download": p.may(DOWNLOAD), "lists": p.may(LISTS), "screen": p.may(SCREEN)})).collect::<Vec<_>>()})
     }
 
     /// 檢查外出連線要用的：正在聽的連接埠、從哪個開始試、主機名、上次連進來的時間。
@@ -359,7 +371,7 @@ impl Remote {
         if !s.on {
             return None;
         }
-        let p = s.phones.iter_mut().find(|p| same(&p.hash, &h) && (p.may(CONTROL) || p.may(SCREEN)))?;
+        let p = s.phones.iter_mut().find(|p| same(&p.hash, &h) && (p.may(CONTROL) || p.may(SCREEN) || p.may(GUEST)))?;
         p.seen = now();
         Some(p.id)
     }
@@ -388,6 +400,21 @@ impl Remote {
         if ok {
             s.code = None;
         }
+        ok
+    }
+
+    /// 是不是正在開放的點歌碼。用過還能用；同一個裝置打錯太多次就不收。
+    fn welcomes(&self, ip: IpAddr, text: &str) -> bool {
+        let mut s = lock(&self.s);
+        let on = s.on;
+        let Some(c) = s.party.as_mut().filter(|c| on && c.until > Instant::now()) else { return false };
+        let given: String = text.chars().filter(char::is_ascii_alphanumeric).take(20).collect::<String>().to_ascii_uppercase();
+        let n = c.tries.entry(ip).or_default();
+        if *n >= TRIES {
+            return false;
+        }
+        let ok = same(&c.text, &given);
+        *n = if ok { 0 } else { *n + 1 };
         ok
     }
 
@@ -504,6 +531,9 @@ pub async fn switch(State(app): State<srv::Ctx>, body: Bytes) -> srv::Reply {
     let on = b["on"].as_bool().ok_or_else(|| srv::bad("on"))?;
     let _one = app.remote.ops.lock().await;
     lock(&app.remote.s).on = on;
+    if !on {
+        leave(&app);
+    }
     if on { open(&app).await } else { close(&app) }
     app.streams.tick();
     save(&app).await.map_err(srv::internal)?;
@@ -529,6 +559,18 @@ pub async fn port(State(app): State<srv::Ctx>, body: Bytes) -> srv::Reply {
     srv::ok(app.remote.view())
 }
 
+impl Remote {
+    /// 手機可以連過來的位址，最不會變的排前面；沒有開放手機時是空的。
+    pub(crate) fn bases(&self) -> Vec<Value> {
+        let (port, host) = { let s = lock(&self.s); (s.port, s.host.clone()) };
+        if port == 0 {
+            return Vec::new();
+        }
+        let safe = host.map(|h| json!({"kind": "HTTPS", "url": format!("https://{h}"), "fixed": true}));
+        safe.into_iter().chain(addresses().into_iter().map(|ip| json!({"kind": if tailscale(ip) { "Tailscale" } else { "區網" }, "url": format!("http://{ip}:{port}"), "fixed": tailscale(ip)}))).collect()
+    }
+}
+
 /// 產生新的配對碼，舊的立刻失效。
 pub async fn invite(State(app): State<srv::Ctx>, body: Bytes) -> srv::Reply {
     let b: Value = serde_json::from_slice(&body).map_err(srv::bad)?;
@@ -542,12 +584,78 @@ pub async fn invite(State(app): State<srv::Ctx>, body: Bytes) -> srv::Reply {
         s.screen = b["screen"] == true;
         s.port
     };
+    srv::ok(json!({"code": code, "seconds": LIFE.as_secs(), "links": links(&app, port, &code)}))
+}
+
+/// 帶著配對碼的網址與 QR code，每個位址一個。
+fn links(app: &App, port: u16, code: &str) -> Vec<Value> {
     let host = lock(&app.remote.s).host.clone();
     let safe = host.map(|h| json!({"kind": "HTTPS", "url": format!("https://{h}"), "qr": qr(&format!("https://{h}/#{code}"))}));
-    let links: Vec<Value> = safe.into_iter().chain(addresses().into_iter().map(|ip| {
+    safe.into_iter().chain(addresses().into_iter().map(|ip| {
         json!({"kind": if tailscale(ip) { "Tailscale" } else { "區網" }, "url": format!("http://{ip}:{port}"), "qr": qr(&format!("http://{ip}:{port}/#{code}"))})
-    })).collect();
-    srv::ok(json!({"code": code, "seconds": LIFE.as_secs(), "links": links}))
+    })).collect()
+}
+
+/// 開放點歌，或全部收回。已經開著時給同一組碼。
+pub async fn party(State(app): State<srv::Ctx>, body: Bytes) -> srv::Reply {
+    let b: Value = serde_json::from_slice(&body).map_err(srv::bad)?;
+    if !b["on"].as_bool().ok_or_else(|| srv::bad("on"))? {
+        leave(&app);
+        return srv::ok(app.remote.view());
+    }
+    let new = new_code().map_err(srv::internal)?;
+    let (port, code) = {
+        let mut s = lock(&app.remote.s);
+        if s.port == 0 {
+            return Err(srv::error(StatusCode::CONFLICT, s.error.clone().unwrap_or("手機遙控沒有開啟".into())));
+        }
+        if s.party.as_ref().is_none_or(|c| c.until <= Instant::now()) {
+            s.party = Some(Code { text: new, until: Instant::now() + PARTY, tries: HashMap::new() });
+        }
+        (s.port, s.party.as_ref().map(|c| c.text.clone()).unwrap_or_default())
+    };
+    srv::ok(json!({"code": code, "links": links(&app, port, &code)}))
+}
+
+/// 收回點歌：碼作廢，客人的連線馬上斷。
+fn leave(app: &App) {
+    let gone: Vec<i64> = {
+        let mut s = lock(&app.remote.s);
+        s.party = None;
+        s.asked.clear();
+        let gone = s.phones.iter().filter(|p| p.may(GUEST)).map(|p| p.id).collect();
+        s.phones.retain(|p| !p.may(GUEST));
+        gone
+    };
+    gone.into_iter().for_each(|id| drop_phone(app, id));
+}
+
+/// 客人點一首，排在最後面。
+async fn asked(State(app): State<srv::Ctx>, paired: Option<axum::Extension<Paired>>, body: Bytes) -> srv::Reply {
+    let Some(who) = paired.map(|p| p.0.0).filter(|id| app.remote.can(*id, GUEST)) else {
+        return Err(srv::error(StatusCode::FORBIDDEN, "這支手機不是用點歌的 QR code 進來的"));
+    };
+    let b: Value = serde_json::from_slice(&body).map_err(srv::bad)?;
+    let id = b["id"].as_i64().ok_or_else(|| srv::bad("id"))?;
+    if app.query(move |db| crate::library::tracks_by_id(db, &[id])).await.map_err(srv::internal)?.is_empty() {
+        return Err(srv::not_found());
+    }
+    let (ids, at) = app.player.queue();
+    let next = ids.get((at + 1).max(0) as usize..).unwrap_or_default();
+    if next.contains(&id) {
+        return Err(srv::error(StatusCode::CONFLICT, "這首已經在排隊了"));
+    }
+    {
+        // 先記下再加：連按兩下不會都過
+        let mut s = lock(&app.remote.s);
+        let mine = s.asked.entry(who).or_default();
+        mine.retain(|i| next.contains(i));
+        if mine.len() >= WAITING {
+            return Err(srv::error(StatusCode::CONFLICT, format!("你點的還有 {WAITING} 首沒播到，等一下再點")));
+        }
+        mine.push(id);
+    }
+    srv::queued(&app, vec![id], false).await
 }
 
 /// 關掉配對畫面時，還沒用的碼也作廢。
@@ -777,6 +885,7 @@ fn router(app: Arc<App>) -> Router {
         .route("/", get(home))
         .route("/pair", post(pair))
         .route("/api/editions/{id}", get(crate::upkeep::editions_of))
+        .route("/api/guest/add", post(asked))
         .fallback(asset)
         .layer(DefaultBodyLimit::max(1 << 20))
         .layer(middleware::from_fn_with_state(app.clone(), guard))
@@ -786,6 +895,11 @@ fn router(app: Arc<App>) -> Router {
 /// 螢幕能看的全部。它沒有控制權是這裡擋的，不是把按鈕藏起來；新加的路由預設都不行。
 fn shows(m: &Method, path: &str) -> bool {
     m == Method::GET && (matches!(path, "/ws" | "/screen.js" | "/screen.css" | "/air.js") || ["/cover/", "/api/ext/lyrics/", "/api/ext/song/", "/api/ext/album/"].iter().any(|p| path.strip_prefix(p).is_some_and(|x| !x.contains('/'))))
+}
+
+/// 點歌的客人能用的全部；新加的路由預設都不行。
+fn asks(m: &Method, path: &str) -> bool {
+    m == Method::GET && (matches!(path, "/ws" | "/guest.js" | "/guest.css" | "/api/search" | "/api/queue") || path.strip_prefix("/cover/").is_some_and(|x| !x.contains('/'))) || m == Method::POST && path == "/api/guest/add"
 }
 
 /// 螢幕問的是不是正在播的歌、它的專輯。換歌的那一刻可能還在問前一首，所以也給。
@@ -828,12 +942,13 @@ async fn guard(State(app): State<srv::Ctx>, ConnectInfo(way): ConnectInfo<Way>, 
     // 先記下這條連線是誰的再確認一次；撤銷不論發生在哪一步都切得斷
     way.wire.phone.store(who.unwrap_or(0), Ordering::SeqCst);
     way.wire.stream.store(stream && who.is_some(), Ordering::SeqCst);
-    let screen = |id| app.remote.can(id, SCREEN);
+    let (screen, guest) = (|id| app.remote.can(id, SCREEN), |id| app.remote.can(id, GUEST));
     match who {
         Some(id) if !app.remote.valid(id) => return out(),
         // 和沒有配對的一樣回答：剛改成螢幕的手機，畫面會自己重新整理，換成該看的
         Some(id) if screen(id) && (stream || req.method() != Method::GET || !open && !shows(req.method(), path)) => return out(),
         Some(id) if screen(id) && !playing(&app, path).await => return out(),
+        Some(id) if guest(id) && (stream || !(open && req.method() == Method::GET) && !asks(req.method(), path)) => return out(),
         Some(id) => drop(req.extensions_mut().insert(Paired(id))),
         // 找不到主人的串流一律拒絕：網址換個寫法繞過這裡的話，撤銷時會切不到
         None if stream => return srv::protect(srv::not_found(), false),
@@ -854,7 +969,7 @@ async fn guard(State(app): State<srv::Ctx>, ConnectInfo(way): ConnectInfo<Way>, 
         let Ok(Ok(body)) = tokio::time::timeout(SEND, axum::body::to_bytes(body, 1 << 20)).await else {
             return StatusCode::BAD_REQUEST.into_response();
         };
-        if !app.remote.on() || who.is_some_and(|id| !app.remote.valid(id) || screen(id)) {
+        if !app.remote.on() || who.is_some_and(|id| !app.remote.valid(id) || screen(id) || guest(id) && !asks(&Method::POST, head.uri.path())) {
             return out();
         }
         req = Request::from_parts(head, body.into());
@@ -923,6 +1038,7 @@ async fn home(State(app): State<srv::Ctx>, paired: Option<axum::Extension<Paired
     let page: String = match paired {
         // 更新 Rondo 之後，一直開著的螢幕看這個版本號重新載入
         Some(p) if app.remote.can(p.0.0, SCREEN) => include_str!("../../web/screen.html").replace("{version}", env!("CARGO_PKG_VERSION")),
+        Some(p) if app.remote.can(p.0.0, GUEST) => include_str!("../../web/guest.html").into(),
         Some(_) => include_str!("../../web/remote.html").replace("{files}", files()),
         None => include_str!("../../web/pair.html").into(),
     };
@@ -962,6 +1078,8 @@ fn part(path: &str) -> Option<(&'static str, &'static [u8])> {
     Some(match path {
         "/pair.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/pair.js")),
         "/screen.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/screen.js")),
+        "/guest.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/guest.js")),
+        "/guest.css" => ("text/css; charset=utf-8", include_bytes!("../../web/guest.css")),
         "/screen.css" => ("text/css; charset=utf-8", include_bytes!("../../web/screen.css")),
         "/remote.css" => ("text/css; charset=utf-8", include_bytes!("../../web/remote.css")),
         "/phone.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/phone.js")),
@@ -975,7 +1093,7 @@ fn part(path: &str) -> Option<(&'static str, &'static [u8])> {
         "/phone.css" => ("text/css; charset=utf-8", include_bytes!("../../web/phone.css")),
         "/phone.webmanifest" => ("application/manifest+json", include_bytes!("../../web/phone.webmanifest")),
         "/icon.png" => ("image/png", include_bytes!("../../web/icon.png")),
-        "/index.html" | "/phone-settings.js" | "/tidy.js" => return None,
+        "/index.html" | "/phone-settings.js" | "/tidy.js" | "/stickers.js" | "/quiz.js" | "/chain.js" | "/alarm.js" | "/season.js" => return None,
         _ => return srv::part(path),
     })
 }
@@ -987,7 +1105,12 @@ async fn asset(req: Request) -> Response {
 async fn pair(State(app): State<srv::Ctx>, safe: axum::Extension<Safe>, peer: axum::Extension<Peer>, ConnectInfo(way): ConnectInfo<Way>, headers: HeaderMap, body: Bytes) -> srv::Reply {
     let b: Value = serde_json::from_slice(&body).map_err(srv::bad)?;
     let screen = lock(&app.remote.s).screen;
-    if !app.remote.redeem(peer.0.0, b["code"].as_str().unwrap_or_default()) {
+    let guest = app.remote.welcomes(peer.0.0, b["code"].as_str().unwrap_or_default());
+    if guest && app.remote.who(&headers).is_some() {
+        // 自己的手機掃了點歌的 QR code，還是原來能做的事
+        return srv::ok(json!({"ok": true}));
+    }
+    if !guest && !app.remote.redeem(peer.0.0, b["code"].as_str().unwrap_or_default()) {
         let why = if app.remote.worn(peer.0.0) { "打錯太多次。請在電腦上關掉配對畫面再打開，改用新的配對碼" } else { "配對碼不正確或已過期" };
         return Err(srv::error(StatusCode::FORBIDDEN, why));
     }
@@ -1001,14 +1124,18 @@ async fn pair(State(app): State<srv::Ctx>, safe: axum::Extension<Safe>, peer: ax
             gone = s.phones.iter().find(|p| same(&p.hash, &old)).map(|p| p.id);
             s.phones.retain(|p| !same(&p.hash, &old));
         }
-        if s.phones.len() >= PHONES {
+        let same_kind = s.phones.iter().filter(|p| p.may(GUEST) == guest).count();
+        if guest && same_kind >= GUESTS {
+            return Err(srv::error(StatusCode::CONFLICT, "點歌的人太多了"));
+        }
+        if !guest && same_kind >= PHONES {
             return Err(srv::error(StatusCode::CONFLICT, "配對的手機太多了"));
         }
         // 編號不重複使用，撤銷過的不會因此復活
         let id = s.phones.iter().map(|p| p.id).max().unwrap_or(0).max(now() as i64) + 1;
         // iPad 的 Safari 說自己是 Mac，看有沒有觸控才分得出來
         let name = if b["pad"] == true && desk(agent) == Some("Mac Safari") { "iPad".into() } else { phone_name(agent) };
-        s.phones.push(Phone { id, name, hash: hash(&token), added: now(), seen: now(), can: vec![if screen { SCREEN } else { CONTROL }.into()] });
+        s.phones.push(Phone { id, name, hash: hash(&token), added: now(), seen: now(), can: vec![if guest { GUEST } else if screen { SCREEN } else { CONTROL }.into()] });
     }
     if let Some(id) = gone {
         // 這個要求自己的連線不能切斷，回覆還沒送出去
@@ -1016,7 +1143,9 @@ async fn pair(State(app): State<srv::Ctx>, safe: axum::Extension<Safe>, peer: ax
         drop_phone(&app, id);
     }
     save(&app).await.map_err(srv::internal)?;
-    app.broadcast(&json!({"type": "remote"}));
+    if !guest {
+        app.broadcast(&json!({"type": "remote"}));
+    }
     // App 自己保管權杖；網頁一律放在網頁程式讀不到的 Cookie
     if b["app"] == true {
         return srv::ok(json!({"ok": true, "token": token}));
@@ -1221,7 +1350,7 @@ mod tests {
         while let Some(f) = todo.pop() {
             for m in used.captures_iter(&read(&f)) {
                 // 只有電腦上會用到，手機拿不到
-                if !["phone-settings.js", "tidy.js"].contains(&&m[1]) && seen.insert(m[1].to_string()) && m[1].ends_with(".js") {
+                if !["phone-settings.js", "tidy.js", "stickers.js", "quiz.js", "chain.js", "alarm.js", "season.js"].contains(&&m[1]) && seen.insert(m[1].to_string()) && m[1].ends_with(".js") {
                     todo.push(m[1].to_string());
                 }
             }

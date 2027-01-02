@@ -876,23 +876,32 @@ enum Need {
     Down,
     Either,
     Lists,
+    /// 點歌的客人才行，見 `a_guest_can_only_ask`
+    Guest,
 }
 
 /// 手機能用的全部路由。沒列在這裡的，配對而且權限全開也不能用。
 fn phone_routes(r: &Rig, album: i64, list: i64, tag: i64, person: i64, cover: &str) -> Vec<(&'static str, &'static str, String, Value, Need)> {
     let id = r.ids["曲1"];
+    // 給這張專輯一個貼紙代號，才問得到
+    let sticker = "ABCD2345";
+    lib::connect(&r._dir.path().join("資料/library.db")).unwrap().execute("INSERT OR IGNORE INTO lb_edit SELECT 'album',key,'sticker','\"ABCD2345\"',1 FROM albums WHERE id=?", [album]).unwrap();
+    // 給它兩頁掃圖
+    std::fs::create_dir_all(r.music.join("專輯/Scans")).unwrap();
+    (1..=2).for_each(|i| image::RgbImage::new(9, 9).save(r.music.join(format!("專輯/Scans/{i}.png"))).unwrap());
     let get = |route, path: String| ("GET", route, path, Value::Null, Need::Any);
     let mut all = vec![
         get("/api/albums", "/api/albums".into()), get("/api/albums/{id}", format!("/api/albums/{album}")), get("/api/people", "/api/people".into()), get("/api/people/{id}", format!("/api/people/{person}")),
         get("/api/people/{id}/tracks", format!("/api/people/{person}/tracks")), get("/api/tracks", "/api/tracks".into()), get("/api/search", "/api/search?q=%E6%9B%B2".into()), get("/api/say", "/api/say?q=%E6%9B%B2".into()), get("/api/queue", "/api/queue".into()),
         get("/api/home", "/api/home".into()), get("/api/stats", "/api/stats".into()), get("/api/daily", "/api/daily".into()), get("/api/browse/albums", "/api/browse/albums".into()), get("/api/browse/people", "/api/browse/people".into()),
-        get("/api/browse/yomi", "/api/browse/yomi".into()), get("/api/browse/works", "/api/browse/works".into()), get("/api/missing", "/api/missing".into()), get("/api/tints", "/api/tints".into()), get("/api/ids", "/api/ids?kind=all".into()), get("/api/rows", format!("/api/rows?ids={id}")), get("/api/wave/{id}", format!("/api/wave/{id}")), get("/api/versions/{id}", format!("/api/versions/{id}")), get("/api/outputs", "/api/outputs".into()),
+        get("/api/browse/yomi", "/api/browse/yomi".into()), get("/api/browse/works", "/api/browse/works".into()), get("/api/missing", "/api/missing".into()), get("/api/sticker/{code}", format!("/api/sticker/{sticker}")), get("/api/tints", "/api/tints".into()), get("/api/ids", "/api/ids?kind=all".into()), get("/api/rows", format!("/api/rows?ids={id}")), get("/api/wave/{id}", format!("/api/wave/{id}")), get("/api/versions/{id}", format!("/api/versions/{id}")), get("/api/scans/{id}", format!("/api/scans/{album}")), get("/api/scans/{id}/{n}", format!("/api/scans/{album}/0")), get("/api/outputs", "/api/outputs".into()),
         get("/api/pl", "/api/pl".into()), get("/api/pl/{id}", format!("/api/pl/{list}")), get("/api/tags", "/api/tags".into()), get("/api/tags/{id}", format!("/api/tags/{tag}")), get("/api/editions/{id}", format!("/api/editions/{album}")),
         get("/cover/{name}", format!("/cover/{cover}_s.jpg")), get("/api/phone", "/api/phone".into()), get("/api/zone", "/api/zone".into()), get("/api/zones", "/api/zones".into()),
         ("POST", "/api/do/{action}", "/api/do/repeat".into(), json!({"mode": "off"}), Need::Any),
         ("POST", "/api/zone", "/api/zone".into(), json!({"rev": -1}), Need::Either),
         ("POST", "/api/plays", "/api/plays".into(), json!({"plays": []}), Need::Either),
         ("POST", "/api/phone/log", "/api/phone/log".into(), json!({"list": [[1, "playing", ""]]}), Need::Any),
+        ("POST", "/api/guest/add", "/api/guest/add".into(), json!({"id": id}), Need::Guest),
         ("POST", "/api/keys", "/api/keys".into(), json!({"ids": [id]}), Need::Either),
         ("POST", "/api/offline", "/api/offline".into(), json!({"songs": []}), Need::Down),
         ("POST", "/api/radio", "/api/radio".into(), json!({"track": id, "queue": [id]}), Need::Play),
@@ -962,6 +971,7 @@ async fn every_route_checks_the_phone() {
                 Need::Down => can.contains(&"download"),
                 Need::Either => can.contains(&"play") || can.contains(&"download"),
                 Need::Lists => can.contains(&"lists"),
+                Need::Guest => false,
             };
             let mut b = b.clone();
             if b["to"] == 0 {
@@ -981,7 +991,7 @@ async fn every_route_checks_the_phone() {
             if !has || list.iter().any(|x| (x.0, x.1) == (m, route.as_str())) || matches!((m, route.as_str()), ("GET", "/" | "/ws" | "/api/zone/ws" | "/stream/{id}") | ("POST", "/pair")) {
                 continue;
             }
-            let path = route.replace("{kind}", "album").replace("{id}", "1").replace("{job}", "1");
+            let path = route.replace("{kind}", "album").replace("{id}", "1").replace("{n}", "0").replace("{job}", "1");
             let b = if m == "POST" { json!({}) } else { Value::Null };
             for stranger in ["", &revoked] {
                 assert_eq!(r.ask(stranger, m, &path, b.clone()).await.code, 401, "{m} {path}");
@@ -996,6 +1006,97 @@ async fn every_route_checks_the_phone() {
     for path in ["/ws", "/api/zone/ws"] {
         assert_eq!(r.ask(&revoked, "GET", path, Value::Null).await.code, 401);
     }
+    r.stop().await;
+}
+
+/// 點歌的客人：只能搜尋、看佇列、加到最後面；一組碼很多人能用，收回之後馬上全部不能用。
+#[tokio::test]
+async fn a_guest_can_only_ask() {
+    let r = rig!(|dir: &Path| for i in 1..=7u32 {
+        make(&dir.join(format!("專輯/曲{i}.flac")), 6.0, 300 * i, &[("title", &format!("曲{i}")), ("album", "專輯"), ("artist", "歌手"), ("track", &i.to_string())]);
+    });
+    let (album, list, tag, person, cover) = rich(&r).await;
+    let _ = std::fs::create_dir_all(r._dir.path().join("資料/covers"));
+    let (_, control) = r.pair(&["play", "lists"]).await;
+    let all: Vec<i64> = { let mut l: Vec<i64> = r.ids.values().copied().collect(); l.sort_unstable(); l };
+    assert!(all.len() >= 7, "{}", all.len());
+    assert_eq!(r.post("/api/do/play", json!({"ids": [all[0]]})).await.code, 200);
+    assert_eq!(r.post("/api/do/volume", json!({"to": 37})).await.code, 200);
+    let party = r.post("/api/remote/party", json!({"on": true})).await.json();
+    let code = party["code"].clone();
+    assert_eq!(r.post("/api/remote/party", json!({"on": true})).await.json()["code"], code, "再打開一次還是同一組");
+    let enter = async |head: &str| send(r.phone, "POST", "/pair", head, &json!({"code": code}).to_string()).await;
+    let mut who = Vec::new();
+    for _ in 0..2 {
+        let reply = enter("").await;
+        assert_eq!(reply.code, 200, "同一組碼可以很多人用");
+        who.push(format!("Cookie: {}\r\n", reply.header("set-cookie").unwrap().split(';').next().unwrap()));
+    }
+    // 自己的手機掃了也沒關係，還是原來能做的事
+    let own = enter(&control).await;
+    assert!(own.code == 200 && own.header("set-cookie").is_none());
+    assert_eq!(r.ask(&control, "POST", "/api/do/volume", json!({"to": 37})).await.code, 200);
+    let v = r.get("/api/remote").await.json();
+    assert_eq!((v["phones"].as_array().unwrap().len(), &v["party"], &v["guests"]), (1, &json!(true), &json!(2)));
+
+    let may = ["/ws", "/cover/{name}", "/api/search", "/api/queue"];
+    let phone_list = phone_routes(&r, album, list, tag, person, &cover);
+    let (a, b) = (&who[0], &who[1]);
+    assert!(r.ask(a, "GET", "/", Value::Null).await.body.windows(9).any(|w| w == b"/guest.js"));
+    for path in ["/guest.js", "/guest.css", "/look.js", "/lang-ja.js", "/icon.svg", "/api/queue", "/api/search?q=%E6%9B%B2"] {
+        assert_eq!(r.ask(a, "GET", path, Value::Null).await.code, 200, "{path}");
+    }
+    for (m, route, path, b, _) in &phone_list {
+        if !may.contains(route) && *route != "/api/guest/add" {
+            assert_eq!(r.ask(a, m, path, b.clone()).await.code, 401, "{m} {path}");
+        }
+    }
+    for action in ["play", "toggle", "next", "prev", "seek", "goto", "volume", "clear", "add", "move", "remove", "undo", "like", "sleep", "radio", "radio_off", "shuffle", "repeat", "output", "auto"] {
+        assert_eq!(r.ask(a, "POST", &format!("/api/do/{action}"), json!({"to": 1, "id": all[1], "ids": [all[1]], "on": true, "mode": "all"})).await.code, 401, "{action}");
+    }
+    let mut checked = 0;
+    for (route, ..) in every_route() {
+        let path = route.replace("{kind}", "album").replace("{id}", "1").replace("{job}", "1").replace("{action}", "toggle").replace("{code}", "AAAAAAAA").replace("{name}", "x");
+        for m in ["GET", "POST", "PUT", "DELETE"] {
+            if m == "GET" && (route == "/" || may.contains(&route.as_str())) || m == "POST" && route == "/api/guest/add" {
+                continue;
+            }
+            let code = r.ask(a, m, &path, if m == "POST" { json!({}) } else { Value::Null }).await.code;
+            assert!(code == 401 || code == 404 && route == "/stream/{id}", "{m} {path} {code}");
+            checked += 1;
+        }
+    }
+    assert!(checked > 400, "{checked}");
+
+    // 排在最後面；已經在排的不重複；一個人最多五首，別人還可以點
+    let ask = async |who: &str, id: i64| r.ask(who, "POST", "/api/guest/add", json!({"id": id})).await.code;
+    assert_eq!((ask(a, all[1]).await, ask(b, all[1]).await, ask(a, 999_999).await), (200, 409, 404));
+    for id in &all[2..6] {
+        assert_eq!(ask(a, *id).await, 200);
+    }
+    assert_eq!((ask(a, all[6]).await, ask(b, all[6]).await), (409, 200));
+    assert_eq!(r.ask(a, "POST", "/api/guest/add", json!({"id": "x"})).await.code, 400);
+    assert_eq!((r.app.player.queue(), r.app.player.state()["volume"].as_f64()), ((all[..7].to_vec(), 0), Some(37.0)));
+    // 播過了就能再點
+    assert_eq!(r.post("/api/do/goto", json!({"index": 3})).await.code, 200);
+    assert_eq!(ask(a, all[1]).await, 200);
+
+    // 不存進資料庫
+    let kept = lib::kv_get(&lib::connect(&r._dir.path().join("資料/library.db")).unwrap(), "remote").unwrap();
+    assert_eq!(kept["phones"].as_array().unwrap().len(), 1);
+    // 收回：連著的馬上斷，碼也不能再用；自己的手機照舊
+    let mut live = socket_at(&r, a, "/ws").await;
+    assert_eq!(r.post("/api/remote/party", json!({"on": false})).await.json()["guests"], 0);
+    let _ = timeout(Duration::from_secs(5), live.read_to_end(&mut Vec::new())).await.expect("沒有切斷");
+    assert_eq!((ask(a, all[0]).await, ask(b, all[0]).await, enter("").await.code), (401, 401, 403));
+    assert_eq!(r.ask(&control, "GET", "/api/queue", Value::Null).await.code, 200);
+    // 下一次是新的碼；猜錯太多次的裝置不收，舊的客人也不會回來
+    let new = r.post("/api/remote/party", json!({"on": true})).await.json()["code"].clone();
+    assert_ne!(new, code);
+    assert_eq!(ask(a, all[0]).await, 401);
+    // 關掉手機遙控也是收回
+    assert_eq!(r.post("/api/remote", json!({"on": false})).await.code, 200);
+    assert_eq!(r.get("/api/remote").await.json()["party"], false);
     r.stop().await;
 }
 

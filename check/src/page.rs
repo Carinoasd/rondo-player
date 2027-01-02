@@ -255,6 +255,11 @@ impl Ui {
             }
             ("POST", Some("song")) => {
                 let ok = self.upload(&ask, c).await.unwrap_or(false);
+                if !ok {
+                    // 不收也要讀完：還沒讀就關掉，Windows 會連回答一起丟掉，網頁只看到斷線
+                    let (mut rest, mut none) = (c.take(ask.length()), tokio::io::sink());
+                    let _ = tokio::time::timeout(Duration::from_secs(10), tokio::io::copy(&mut rest, &mut none)).await;
+                }
                 reply(c, said(ok), json, b"{}").await
             }
             ("POST", Some("stop")) => {

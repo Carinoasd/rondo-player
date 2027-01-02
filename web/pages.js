@@ -9,9 +9,9 @@ import { rulePage } from './playlist-rule.js'
 import { importPage } from './playlist-import.js'
 import { pickList } from './playlist-pick.js'
 import { updateRow } from './update.js'
-import { welcome, devices, pickBtn, clean, none as noMusic } from './welcome.js'
+import { welcome, gift, devices, pickBtn, clean, none as noMusic } from './welcome.js'
 import { report } from './report.js'
-import { edit, editPart, differs, versions, versionMenu, mains, editsPage, backupPage } from './edit.js'
+import { edit, editPart, jot, differs, versions, versionMenu, mains, editsPage, backupPage } from './edit.js'
 import { statsPage } from './stats.js'
 import { moveFolder } from './moved.js'
 import * as air from './air.js'
@@ -119,6 +119,9 @@ async function albumsPage(all, key, title, first, more, under) {
   for (const a of all) { a.genre?.forEach(g => genres.set(g, (genres.get(g) || 0) + 1)); if (a.year) years.add(Math.floor(a.year / 10) * 10) }
   const pick = (k, t, first, opts) => choice(key + k, t, [['', first], ...opts], () => draw(), session)
   const genre = genres.size > 1 && pick('G', T`曲風`, T`所有曲風`, [...genres].sort((a, b) => b[1] - a[1]).slice(0, 80).map(([g]) => [g, g]))
+  // 只差大小寫、全形半形的算同一家，寫法用最多張的那個
+  const firms = new Map(); for (const a of all) if (a.label) { const k = a.firm = fold(a.label), f = firms.get(k) || firms.set(k, { n: 0, by: new Map() }).get(k); f.n++; f.by.set(a.label, (f.by.get(a.label) || 0) + 1) }
+  const firm = firms.size > 1 && pick('L', T`廠牌`, T`所有廠牌`, [...firms].sort((a, b) => b[1].n - a[1].n).slice(0, 120).map(([k, f]) => [k, [...f.by].sort((a, b) => b[1] - a[1])[0][0]]))
   const quality = pick('F', T`音質`, T`所有音質`, [['3', 'DSD'], ['2', T`高解析`], ['1', T`無損`], ['0', T`有損`]])
   const decade = years.size > 1 && pick('Y', T`年代`, T`所有年代`, [...years].sort((a, b) => b - a).map(y => [String(y), T`${y} 年代`]))
   const sort = choice('albumSort', T`排序`, [['added', T`最近加入`], ['plays', T`常聽`], ['title', T`名稱|標題`], ['yomi', T`讀音`], ['artist', T`演出者`], ['year', T`年份，新到舊`], ['old', T`年份，舊到新`]], () => redraw(), first ? { get: k => memo.now[k] ?? first, set: (k, v) => { memo.now[k] = v } } : lasting)
@@ -129,18 +132,18 @@ async function albumsPage(all, key, title, first, more, under) {
   const tag = await tagPick('albums', key, () => draw())
   const draw = () => {
     const words = q.value.split(/\s+/).map(fold).filter(Boolean)
-    let list = all.filter(a => (!tag || tag.has(a)) && (fresh.ariaPressed !== 'true' || !a.plays) && (!genre?.value || a.genre?.includes(genre.value)) && (!quality.value || String(a.q) === quality.value) && (!decade?.value || Math.floor(a.year / 10) * 10 === +decade.value)
+    let list = all.filter(a => (!tag || tag.has(a)) && (fresh.ariaPressed !== 'true' || !a.plays) && (!genre?.value || a.genre?.includes(genre.value)) && (!firm?.value || a.firm === firm.value) && (!quality.value || String(a.q) === quality.value) && (!decade?.value || Math.floor(a.year / 10) * 10 === +decade.value)
       && words.every(w => (a.fold ??= fold(`${a.title} ${a.artist} ${a.year || ''}`)).includes(w)))
     if (sorts[sort.value]) list = [...list].sort(sorts[sort.value])
     count.textContent = list.length.toLocaleString(T.lang); fillIn(holder, list.length ? albumGrid(list, sort.value) : empty(T`沒有符合的專輯`))
   }
   await redraw()
-  return [h('div', { class: 'head' }, h('h1', {}, title), count, h('div', { class: 'tools' }, q, genre, quality, decade, tag?.e, fresh, sort, more)), under, holder]
+  return [h('div', { class: 'head' }, h('h1', {}, title), count, h('div', { class: 'tools' }, q, genre, firm, quality, decade, tag?.e, fresh, sort, more)), under, holder]
 }
 
 /** 每一片的標題列：名字、幾首、多久，只播這一片，改名字。 */
 function discHead(x) {
-  return h('div', { class: 'dh' }, h('div', { class: 'disc', lang: 'ja' }, x.name), h('small', {}, x.long),
+  return h('div', { class: 'dh' }, x.cover && h('div', { class: 'mini', 'aria-hidden': 'true' }, cover(x)), x.code && h('div', { class: 'code' }, x.code), h('div', { class: 'disc', lang: 'ja' }, x.name), h('small', {}, x.long),
     ibtn('play', T`播放 ${x.name}`, () => act('play', { ids: x.ids })), !REMOTE && x.part && ibtn('pen', T`更正 ${`${DISC} ${x.no}`} 的片名`, () => editPart(x.part)))
 }
 /** 多片裝上方的一排數字，按了跳到那一片；捲動時標出目前的那片。旁邊的「所有光碟」列出完整的名字。 */
@@ -158,7 +161,7 @@ function jumps(discs) {
     e.stopPropagation(); if (shut(all)) return
     const at = [...bar.children].indexOf(now), r = all.getBoundingClientRect()
     const list = h('div', { class: 'dlist', role: 'menu', 'aria-label': T`所有光碟`, style: `max-height:${Math.max(innerHeight - r.bottom, r.top) - 40}px` }, discs.map((x, n) => h('button', { type: 'button', role: 'menuitem', 'aria-current': n === at ? 'true' : null, onclick: () => { closePop(); jump(n) } },
-      h('span', {}, String(x.no)), h('span', { lang: 'ja' }, x.own || x.name), h('small', {}, x.long))))
+      h('span', {}, String(x.no)), h('span', { lang: 'ja' }, x.own || x.name, x.code && h('i', { class: 'code' }, x.code)), h('small', {}, x.long))))
     panel(all, false, list); under(all)
     list.children[at].focus({ preventScroll: true }); list.children[at].scrollIntoView({ block: 'nearest' })
   } }, icon('list'), T`所有光碟`), box = h('div', { class: 'jump' }, bar, all)
@@ -179,17 +182,25 @@ function jumps(discs) {
 }
 
 export const pages = {
-  ...(!REMOTE && { welcome, tidy: async () => (await import('./tidy.js')).tidyPage(), folders: async p => (await import('./tidy.js')).folderPage(p) }),
+  ...(!REMOTE && { welcome, tidy: async () => (await import('./tidy.js')).tidyPage(), folders: async p => (await import('./tidy.js')).folderPage(p), quiz: async () => (await import('./quiz.js')).quizPage(), stickers: async () => (await import('./stickers.js')).stickersPage(), season: async at => (await import('./season.js')).seasonPage(at), chain: async way => (await import('./chain.js')).chainPage(way || '') }),
+  /** 掃了 CD 盒的貼紙：找到就換到那張專輯，網址不留代號，返回時才不會又跳過來。 */
+  async cd(code) {
+    const r = await get('/api/sticker/' + encodeURIComponent(code || '')).catch(() => null)
+    if (!r) return [empty(T`找不到這張貼紙的專輯。它可能還沒掃描進來，或那顆硬碟沒接上。`)]
+    location.replace('#/album/' + r.id); return []
+  },
   async home() {
     const daily = get('/api/daily').catch(() => null), r = await get('/api/home')
     if (!r.added.length) return [noMusic()]
-    const top = r.resume[0] || r.added.find(a => a.cover) || r.added[0], src = { album: top.id, start: top.at || undefined }, books = shelf.on(), rest = r.resume.slice(books ? 0 : 1), added = r.added.filter(a => books || a !== top), today = slot('today')
+    const top = r.resume[0] || r.added.find(a => a.cover) || r.added[0], src = { album: top.id, start: top.at || undefined }, books = shelf.on(), rest = r.resume.slice(books ? 0 : 1), added = r.added.filter(a => books || a !== top), today = slot('today'), present = slot('present')
+    if (!REMOTE) get('/api/gift').then(g => g && fillIn(present, gift(g, () => present.replaceChildren()))).catch(() => {})
     const songs = (title, list) => list.length > 0 && h('section', {}, h('h2', {}, title), h('div', { class: 'strip' }, list.map(t => songCard(t, list.map(x => x.id)))))
     const picks = daily.then(d => d && fillIn(today, songs(T`每日推薦`, d.new), songs(T`很久沒聽`, d.old)))
     await Promise.race([picks, new Promise(r => setTimeout(r, 300))]) // 剛開啟時還在算，先畫其他的
     return lit(top.cover, [books && h('h1', { class: 'sr' }, T`首頁`), h('div', { class: 'home' },
       !books && h('section', { class: 'hero' }, h('a', { href: '#/album/' + top.id, 'aria-label': top.title }, cover(top, 'l')), h('div', {}, h('h1', { lang: 'ja', style: wide(top.title) }, h('a', { href: '#/album/' + top.id }, top.title)), h('p', { lang: 'ja' }, top.artist),
         h('div', { class: 'acts' }, h('button', { class: 'btn main', type: 'button', 'data-focus': '', title: top.next || null, onclick: () => act('play', src) }, icon('play'), T`播放`), h('button', { class: 'btn', type: 'button', onclick: () => act('play', { album: top.id, shuffle: true }) }, icon('shuffle'), T`隨機播放`)))),
+      present,
       rest.length > 0 && strip(T`繼續聽`, '#/recent', rest.map(a => tile(a, a.at && { id: a.at, title: a.next }))),
       today,
       added.length > 0 && h('section', {}, h('h2', {}, h('a', { href: '#/albums/added' }, T`最近加入`)), mosaic(added)),
@@ -216,7 +227,7 @@ export const pages = {
       count.textContent = list.length.toLocaleString(T.lang); fillIn(holder, list.length ? workGrid(list) : empty(all.length ? T`沒有符合的作品` : T`這裡還沒有作品`))
     }
     draw()
-    return [h('div', { class: 'head' }, h('h1', {}, T`專輯`), count, all.length > 0 && h('div', { class: 'tools' }, missingLink(), q, kind, sort)), shelfTabs('works'), holder]
+    return [h('div', { class: 'head' }, h('h1', {}, T`專輯`), count, all.length > 0 && h('div', { class: 'tools' }, missingLink(), !REMOTE && [h('a', { class: 'btn small', href: '#/season' }, T`那一季的歌`), h('a', { class: 'btn small', href: '#/quiz' }, T`前奏猜謎`)], q, kind, sort)), shelfTabs('works'), holder]
   },
 
   missing: () => missingPage(filterBox, choice, session),
@@ -226,12 +237,14 @@ export const pages = {
     const [a, eds] = await Promise.all([get('/api/albums/' + id), get('/api/editions/' + id)]), src = { album: a.id }, many = new Set(a.tracks.map(t => t.disc)).size > 1, named = new Map(eds.discs?.map(d => [d.no, d.name])), parts = new Map(eds.parts?.map(p => [p.no, { ...p, value: named.get(p.no) }])), discs = new Map()
     const ctx = pickList(a.tracks.map(t => t.id)), marks = tagLine('album', a.id)
     let songs = [], taken = []
-    const themes = [], rows = a.tracks.flatMap((t, i) => { const r = trackRow(t, src, false, { ctx, i, theme: () => ({ list: songs.filter(x => x.id === t.id), link: true, taken: taken.filter(x => x.id === t.id) }) }); themes.push(r); if (!many || discs.has(t.disc)) return [r]
-      const list = a.tracks.filter(x => x.disc === t.disc), own = named.get(t.disc), x = { no: t.disc, own, name: discName(t.disc, own), ids: list.map(x => x.id), long: T`${list.length} 首・${long(list.reduce((n, x) => n + (x.dur || 0), 0))}`, part: parts.get(t.disc) }
+    // 歌手和專輯的一樣，書架外觀的列裡就不用再寫
+    const who = l => l.map(c => c.id + ':' + (c.char_id || '')).sort().join(), head = who(a.artists), same = t => { const l = t.credits.filter(c => c.role === 'artist'); return !l.length || who(l) === head }, each = new Map(eds.each?.map(d => [d.no, d]))
+    const themes = [], rows = a.tracks.flatMap((t, i) => { const r = trackRow(t, src, false, { ctx, i, links: !REMOTE, theme: () => ({ list: songs.filter(x => x.id === t.id), link: true, taken: taken.filter(x => x.id === t.id) }) }); themes.push(r); if (same(t)) r.classList.add('same'); if (!many || discs.has(t.disc)) return [r]
+      const list = a.tracks.filter(x => x.disc === t.disc), own = named.get(t.disc), x = { no: t.disc, own, name: discName(t.disc, own), ids: list.map(x => x.id), long: T`${list.length} 首・${long(list.reduce((n, x) => n + (x.dur || 0), 0))}`, part: parts.get(t.disc), code: codes(each.get(t.disc)?.catalog), cover: each.get(t.disc)?.cover }
       x.head = discHead(x); discs.set(t.disc, x); return [x.head, r] })
     const lines = h('div', { class: 'rows' }, rows)
     const staff = Object.entries(ROLE).map(([r, n]) => [n, a.people.filter(p => p.role === r)]).filter(x => x[1].length)
-    const art = slot('art'), works = slot('works'), facts = slot('issue'), apart = slot('apart'), extra = h('dl', { class: 'staff' }), crew = h('h2', {}, T`製作人員`)
+    const art = slot('art'), works = slot('works'), facts = slot('issue'), apart = slot('apart'), leaves = slot('booklet'), extra = h('dl', { class: 'staff' }), crew = h('h2', {}, T`製作人員`)
     // 線上的接在標籤寫的後面，同一個職務寫在一起；演奏的人和標籤寫的演出者在中文剛好同字，不是同一種
     const makers = more => {
       const all = staff.map(([n, l]) => [n, [...l]])
@@ -250,11 +263,13 @@ export const pages = {
       fillIn(facts, list.length > 0 && section(T`發行`, h('dl', { class: 'staff' }, list.map(([k, x]) => [h('dt', {}, k), h('dd', {}, x)]))))
       makers(v.staff)
       // 標籤沒有寫作曲的，用線上補的；清掉之後要變回空的
-      a.tracks.forEach(t => { if (t.credits.some(c => c.role === 'composer')) return; const l = v.made?.[t.id]?.composer, e = lines.querySelector(`[data-track="${t.id}"] .comp`); if (e) fillIn(e, l && found(l)) })
+      a.tracks.forEach(t => { if (t.credits.some(c => c.role === 'composer')) return; const l = v.made?.[t.id]?.composer, e = lines.querySelector(`[data-track="${t.id}"] .comp`); if (e) fillIn(e, l && found(l)) }); themes.forEach(r => r.linked?.())
       fillIn(apart, !REMOTE && v.differ.length > 0 && h('button', { class: 'btn small', type: 'button', onclick: () => differs(T`和網路寫的不同`, v.differ) }, T`和網路寫的不同　${v.differ.length.toLocaleString(T.lang)}`))
       // 補到封面時換上
       if (!had && !v.busy) get('/api/albums/' + a.id).then(n => { if (n.cover) { had = true; stale(); if (art.isConnected) air.ofPage(n.cover); fillIn(art, cover(n, 'l')) } }).catch(() => {})
     })
+    // 有掃圖才出現；硬碟可能在睡，不等它
+    get('/api/scans/' + a.id).then(({ n }) => n > 0 && fillIn(leaves, h('button', { class: 'btn small', type: 'button', onclick: async () => (await import('./scans.js')).leaf(a, n) }, T`翻掃圖　${n} 頁`))).catch(() => {})
     return lit(a.cover, [h('div', { class: 'album' },
       h('div', { class: 'side' }, art, playBtns(src, ibtn('more', T`更多`, e => menu(e, [
         [T`下一首播放`, () => act('add', { ...src, next: true })],
@@ -263,11 +278,11 @@ export const pages = {
         ...listItems(src, 'album', a.id, marks.fill),
         muteMenu('album', a.id, a.title),
         where({ album: a.id }),
-        ...REMOTE ? [] : [[T`更正專輯`, () => edit('album', a.id, a.title)], [T`更正線上資料`, () => match('album', a.id, a.title, `${a.title} ${a.artist}`)], ...versionMenu(eds, a)]]), { class: 'btn dots' }))),
+        ...REMOTE ? [] : [[a.jot ? T`改筆記` : T`寫筆記`, () => jot(a)], [T`加到盒子貼紙`, async () => { (await import('./stickers.js')).add(a.id); location.hash = '#/stickers' }], [T`更正專輯`, () => edit('album', a.id, a.title)], [T`更正線上資料`, () => match('album', a.id, a.title, `${a.title} ${a.artist}`)], ...versionMenu(eds, a)]]), { class: 'btn dots' }))),
       h('div', {},
         h('h1', { lang: 'ja', style: wide(a.title) }, a.title),
-        h('div', { class: 'sub' }, h('span', { class: 'who', lang: 'ja' }, a.artists.length ? people(a.artists) : a.artist), [a.year, a.label, codes(a.catalog), T`${a.n} 首`, long(a.dur)].filter(Boolean).map(x => h('span', { lang: 'ja' }, String(x)))), h('div', { class: 'versions' }, versions(eds, a.id)), marks, works,
-        h('div', {}, many && jumps([...discs.values()]), lines), crew, extra, apart, facts))])
+        h('div', { class: 'sub' }, h('span', { class: 'who', lang: 'ja' }, a.artists.length ? people(a.artists) : a.artist), [a.year, a.label, codes(a.catalog), T`${a.n} 首`, long(a.dur)].filter(Boolean).map(x => h('span', { lang: 'ja' }, String(x)))), h('div', { class: 'versions' }, versions(eds, a.id)), marks, a.jot && h('div', { class: 'jot' }, h('small', {}, T`筆記`), h('p', {}, a.jot)), works,
+        h('div', {}, many && jumps([...discs.values()]), lines), crew, extra, leaves, apart, facts))])
   },
 
   async people() {
@@ -347,18 +362,18 @@ export const pages = {
 
   async work(key) {
     key = decodeURIComponent(key)
-    const holder = slot(), intro = slot('bio'), cast = slot(), title = h('h1', { lang: 'ja' }), facts = slot('sub'), src = { work: key }, songs = get('/api/ids?work=' + encodeURIComponent(key))
+    const holder = slot(), intro = slot('bio'), cast = slot(), title = h('h1', { lang: 'ja' }), facts = slot('sub'), src = { work: key }, songs = get('/api/ids?work=' + encodeURIComponent(key)), gaps = missingIn(key)
     let n = -1, w0, themes = new Map()
     const w = await live('/api/ext/work/' + encodeURIComponent(key), v => {
       themes = new Map(v.songs?.map(x => [x.id, x]))
-      title.textContent = v.title; facts.textContent = [label(WORK, v.kind || ''), v.year].filter(Boolean).join('　'); prose(intro, v.intro)
+      gaps.kind(v.kind); title.textContent = v.title; facts.textContent = [label(WORK, v.kind || ''), v.year].filter(Boolean).join('　'); prose(intro, v.intro)
       if (n !== v.albums.length) { n = v.albums.length; w0 = v.albums.find(a => a.cover); fillIn(holder, n > 0 && albumGrid(mains(v.albums), 'old')) }
       fillIn(cast, v.series.length > 0 && section(T`系列`, h('div', { class: 'works' }, v.series.map(w => h('span', {}, workLink(w), h('small', {}, [label(SERIES, w.rel), w.year].filter(Boolean).join('　')))))),
         v.cast.length > 0 && section(T`角色與聲優`, h('dl', { class: 'staff cast' }, v.cast.map(c => [h('dt', {}, maybe(c.char)), h('dd', {}, names(c.cv))]))))
     })
     if (n < 0) { await new Promise(r => setTimeout(r, 800)); if (n < 0 && !w.tags.length) return [empty(T`找不到`)] }
     const ids = await songs
-    return lit(w0?.cover, [h('div', { class: 'work' }, title, facts, intro, ids.length > 0 && playBtns(src, ibtn('more', T`更多`, e => menu(e, workMenu(src).slice(2).filter(x => x && x[0] !== T`開始電台`)), { class: 'btn dots' })), holder, missingIn(key), cast, ids.length > 0 && section(T`曲目`, trackList(ids, src, { theme: id => ({ list: themes.has(id) ? [themes.get(id)] : [] }) })))])
+    return lit(w0?.cover, [h('div', { class: 'work' }, title, facts, intro, ids.length > 0 && playBtns(src, ibtn('more', T`更多`, e => menu(e, workMenu(src).slice(2).filter(x => x && x[0] !== T`開始電台`)), { class: 'btn dots' })), holder, gaps, cast, ids.length > 0 && section(T`曲目`, trackList(ids, src, { theme: id => ({ list: themes.has(id) ? [themes.get(id)] : [] }) })))])
   },
 
   tracks: () => list(T`曲目`, 'all', noMusic), liked: () => list(T`最愛`, 'liked', () => empty(T`還沒有最愛的曲目`)), recent: () => list(T`最近播放`, 'recent', () => empty(T`還沒有播放紀錄`), h('div', { class: 'tools' }, h('a', { class: 'btn small', href: '#/stats' }, T`聽歌統計`))),
@@ -377,7 +392,7 @@ export const pages = {
   async settings(at) {
     if (REMOTE) return [h('div', { class: 'head' }, h('h1', {}, T`設定`)), h('div', { class: 'form' }, [...shelf.lookPick(), density(), ['語言', language()]].map(([name, box]) => [h('b', {}, T(name)), box]))]
     return settings(at, async () => {
-      const phones = await import('./phone-settings.js'), [s, x, r, l, k, p, w, b, q, o] = await Promise.all([get('/api/settings'), get('/api/ext'), get('/api/remote'), get('/api/loudness'), get('/api/desk'), get('/api/power'), get('/api/welcome'), get('/api/library'), get('/api/eq'), get('/api/outputs')]), on = { s, x, r, l, k, p, w, b, q, o, phones, reload: () => dispatchEvent(new Event('rondo:reload')) }
+      const [phones, alarm, gone] = await Promise.all([import('./phone-settings.js'), import('./alarm.js').then(m => m.row()), get('/api/likes/lost')]), [s, x, r, l, k, p, w, b, q, o] = await Promise.all([get('/api/settings'), get('/api/ext'), get('/api/remote'), get('/api/loudness'), get('/api/desk'), get('/api/power'), get('/api/welcome'), get('/api/library'), get('/api/eq'), get('/api/outputs')]), on = { s, x, r, l, k, p, w, b, q, o, phones, alarm, gone, reload: () => dispatchEvent(new Event('rondo:reload')) }
       const rows = SETTINGS.flatMap(x => typeof x === 'function' ? x() : [[x[0], x[1](on)]]).filter(row => row[1])
       return Object.assign(rows, { far: o.devices.find(d => d.far && d.name === o.device)?.description })
     })
@@ -480,10 +495,15 @@ const SETTINGS = [
   ['耳機模擬喇叭', ({ q, reload }) => speakers(q, reload)],
   ['佇列播完後自動接電台', () => h('label', {}, h('input', { type: 'checkbox', checked: !!state.auto, 'aria-label': T`佇列播完後自動接電台`, onchange: tick(on => act('auto', { on })) }))],
   ['電台不播的', () => h('div', {}, h('a', { class: 'btn small', href: '#/muted', 'aria-label': T`查看電台不播的` }, T`查看`))],
+  ['找不到檔案的最愛', ({ gone }) => gone.length > 0 && h('div', { class: 'one' }, h('span', {}, T`${gone.length.toLocaleString(T.lang)} 首`), h('button', { class: 'btn small', type: 'button', 'aria-label': T`查看找不到檔案的最愛`, onclick: () => dialog(T`找不到檔案的最愛`, h('p', { class: 'line' }, T`檔案放回原來的位置，重新掃描後就會回來。`), h('div', { class: 'picks' }, gone.slice(0, 1000).map(x => h('div', { class: 'gone' }, h('b', { lang: 'ja' }, x.title), h('small', { lang: 'ja' }, [x.artist, x.path].filter(Boolean).join('　')))))) }, T`查看`))],
+  ['早上自動放歌', ({ alarm }) => alarm],
   ['讓手機連線', ({ r, reload }) => h('div', {}, h('label', {}, h('input', { type: 'checkbox', checked: r.on, 'aria-label': T`讓手機連線`, onchange: async e => { await post('/api/remote', { on: e.target.checked }); reload() } })), r.error && h('div', { class: 'line bad' }, T`無法開啟：${T.said(r.error)}`))],
   ['已配對的手機', ({ r, phones, reload }) => (r.on || r.phones.length > 0) && h('div', {}, r.phones.length > 0 && h('ul', { class: 'phones' }, r.phones.map(p => h('li', {}, h('span', {}, p.name, h('small', {}, T`上次連線 ${new Date(p.seen * 1000).toLocaleDateString(T.lang)}`)),
     ibtn('x', T`解除配對 ${p.name}`, () => sure(T`解除配對`, p.name, T`解除配對`, async () => { await post('/api/remote/revoke', { id: p.id }); reload() })), r.on && h('div', { class: 'one' }, phones.allow(p, reload))))),
     r.port > 0 && h('div', { class: 'one' }, h('button', { class: 'btn small', type: 'button', onclick: () => pairing(reload) }, T`配對手機`), h('button', { class: 'btn small', type: 'button', onclick: () => pairing(reload, true) }, T`配對螢幕`)), r.on && phones.port(r, reload))],
+  ['點歌', ({ r, reload }) => r.port > 0 && h('div', {}, h('div', { class: 'one' }, h('button', { class: 'btn small', type: 'button', onclick: () => pairing(reload, 'party') }, r.party ? T`顯示點歌的 QR code` : T`開始點歌`),
+    r.party && h('button', { class: 'btn small', type: 'button', onclick: async () => { if (await post('/api/remote/party', { on: false })) { toast(T`已全部收回`); reload() } } }, T`全部收回`)),
+    h('div', { class: 'line' }, r.party ? T`開放中，${r.guests} 人加入` : T`朋友掃 QR code 就能加歌，不能刪歌、換歌、調音量`))],
   ['在外面聽（Tailscale）', ({ r, phones, reload }) => r.on && phones.host(r, reload, () => pairing(reload))],
   ['不讓電腦自動睡眠', ({ p, phones }) => phones.power(p, 'awake', T`不讓電腦自動睡眠`)],
   ['開機後在背景啟動', ({ p, phones }) => p.startup != null && phones.power(p, 'startup', T`開機後在背景啟動`)],
@@ -526,12 +546,12 @@ function leveling(first) {
   return h('div', {}, mode, box)
 }
 
-/** 配對畫面：每個位址一個 QR code，配對成功或關掉就作廢。`screen` 是只顯示正在播的，從一開始就不能操作。 */
+/** 配對畫面：每個位址一個 QR code，配對成功或關掉就作廢。`screen` 是只顯示正在播的，從一開始就不能操作；'party' 是點歌的，很多人都能掃，關掉畫面也還能用，按「全部收回」才作廢。 */
 async function pairing(done, screen = false) {
-  const box = h('div', { class: 'invite' }), d = dialog(screen ? T`配對螢幕` : T`配對手機`, box)
+  const party = screen === 'party', box = h('div', { class: 'invite' }), d = dialog(party ? T`點歌` : screen ? T`配對螢幕` : T`配對手機`, box)
   let which = 0, timer
   const load = async () => {
-    const r = await fetch('/api/remote/invite', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ screen }) }), v = await r.json()
+    const r = await fetch(party ? '/api/remote/party' : '/api/remote/invite', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(party ? { on: true } : { screen }) }), v = await r.json()
     if (!r.ok) return void toast(T.said(v.error))
     if (!d.isConnected) return
     if (!v.links.length) return box.replaceChildren(empty(T`沒有可用的網路`))
@@ -540,10 +560,13 @@ async function pairing(done, screen = false) {
       s.setAttribute('viewBox', `-3 -3 ${l.qr.size + 6} ${l.qr.size + 6}`); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'QR code'); s.setAttribute('shape-rendering', 'crispEdges'); p.setAttribute('d', l.qr.d); s.append(p)
       box.replaceChildren(...[v.links.length > 1 && tabs(v.links.map((x, i) => [i, `${T.said(x.kind)} ${new URL(x.url).hostname}`]), which, i => { which = i; draw() }), s, h('div', { class: 'url' }, l.url), h('div', { class: 'code' }, v.code.replace(/(.{4})/, '$1 '))].filter(Boolean))
     }
-    draw(); timer = setTimeout(() => load().catch(e => toast(failure(e))), (v.seconds - 3) * 1000)
+    draw(); if (!party) timer = setTimeout(() => load().catch(e => toast(failure(e))), (v.seconds - 3) * 1000)
   }
-  whenPaired(() => { d.close(); done() })
-  d.addEventListener('close', () => { clearTimeout(timer); whenPaired(() => {}); post('/api/remote/cancel') })
+  if (party) d.addEventListener('close', done)
+  else {
+    whenPaired(() => { d.close(); done() })
+    d.addEventListener('close', () => { clearTimeout(timer); whenPaired(() => {}); post('/api/remote/cancel') })
+  }
   await load().catch(e => toast(failure(e)))
 }
 

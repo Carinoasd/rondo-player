@@ -187,6 +187,9 @@ fn text(v: &Value, empty: bool) -> Result<Value> {
     Ok(json!(s))
 }
 
+/// 專輯的筆記最多幾個字。
+const NOTE: usize = 2000;
+
 fn number(v: &Value, top: i64) -> Result<Value> {
     v.as_i64().filter(|n| (0..=top).contains(n)).map(|n| json!(n)).ok_or_else(|| format!("要是 0 到 {top} 的數字"))
 }
@@ -216,6 +219,14 @@ fn check(db: &Connection, kind: &str, field: &str, v: &Value) -> Result<Value> {
         ("track" | "album", "year") => number(v, 9999)?,
         ("track", "track" | "disc") => number(v, 9999)?,
         ("track", "artist" | "composer" | "lyricist" | "arranger") | ("album", "artist") => cast(v)?,
+        // 自己寫的，可以分行；清空就是拿掉，不存空的
+        ("album", "note") => {
+            let s = v.as_str().map(|s| crate::text::strip(&s.replace("\r\n", "\n")).to_string()).filter(|s| !s.is_empty()).ok_or("要輸入文字")?;
+            if s.chars().count() > NOTE || s.chars().any(|c| c.is_control() && c != '\n') {
+                return Err("文字太長，或含有不能用的字元".into());
+            }
+            json!(s)
+        }
         // 某一片的名字
         ("album", f) if discs::part(f).is_some() => text(v, false)?,
         ("album", "cover") => {
@@ -268,6 +279,9 @@ pub(crate) fn albums_of(db: &Connection, edits: &Edits, key: &str, out: &mut Has
     Ok(())
 }
 
+/// 一次最多幾項：整批算完才存，中間別的寫入都要等。
+const MOST: usize = 20_000;
+
 /// 修改一批項目；值是 null 就還原那一項。全部成功才存。回傳需要重建索引的專輯。
 ///
 /// 人物的 `merge` 是對方的編號；`apart` 是 `{name, albums|tracks}`：這些專輯（歌）裡的這個人其實是另一個同名的人。
@@ -277,8 +291,11 @@ pub fn set(db: &mut Connection, kind: &str, ids: &[i64], fields: &Map<String, Va
 
 /// 同 `set`，另外回傳這是哪一次，用來復原（見 `undo.rs`）；沒有真的改到，或有不能復原的欄位時沒有。
 pub fn change(db: &mut Connection, kind: &str, ids: &[i64], fields: &Map<String, Value>) -> Result<(HashSet<i64>, Option<i64>)> {
-    if ids.is_empty() || ids.len() > 20_000 || fields.is_empty() {
+    if ids.is_empty() || fields.is_empty() {
         return Err("沒有要改的內容".into());
+    }
+    if ids.len() > MOST {
+        return Err(format!("一次最多更正 {MOST} 項，請分批"));
     }
     let tx = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate).map_err(err)?;
     let edits = Edits::load(&tx).map_err(err)?;
@@ -453,6 +470,18 @@ pub fn ensure_covers(db: &Connection, cache: &Path) -> Result<()> {
 
 // ---------- 查看 ----------
 
+/// 這張專輯（多片套裝是每一片）的筆記。
+pub fn note(db: &Connection, ids: &[i64]) -> Result<Option<String>> {
+    db.prepare_cached("SELECT e.value->>'$' FROM json_each(?) j JOIN albums a ON a.id=j.value JOIN lb_edit e ON e.kind='album' AND e.key=a.key AND e.field='note' WHERE json_valid(e.value) ORDER BY j.key LIMIT 1")
+        .and_then(|mut q| q.query_row([json!(ids).to_string()], |r| r.get(0)).optional()).map(Option::flatten).map_err(err)
+}
+
+/// 全部的筆記：專輯的編號與內容。
+pub fn notes(db: &Connection) -> Result<Vec<(i64, String)>> {
+    db.prepare_cached("SELECT a.id,e.value->>'$' FROM lb_edit e JOIN albums a ON a.key=e.key AND a.n>0 WHERE e.kind='album' AND e.field='note' AND json_valid(e.value) AND json_type(e.value)='text' ORDER BY e.at DESC,a.id")
+        .and_then(|mut q| q.query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?.collect()).map_err(err)
+}
+
 fn row(f: &str, original: Value, edits: Option<&Fields>) -> Value {
     let new = edits.and_then(|e| e.get(f));
     json!({"field": f, "value": new.unwrap_or(&original), "original": original, "edited": new.is_some()})
@@ -483,7 +512,7 @@ pub fn view(db: &Connection, kind: &str, id: i64, roots: &[String]) -> Result<Op
             let e = edits.album(&key);
             let genre = raw.iter().map(|x| tag(&x.tags, "genre")).find(|g| !g.is_null()).unwrap_or_default();
             json!({"kind": kind, "id": id, "fields": [row("title", json!(h.title), e), row("artist", people(&h.who), e), row("year", json!(h.year), e),
-                row("genre", genre, e), row("label", json!(h.label), e), row("catalog", json!(h.catalog), e), row("cover", Value::Null, e)]})
+                row("genre", genre, e), row("label", json!(h.label), e), row("catalog", json!(h.catalog), e), row("cover", Value::Null, e), row("note", Value::Null, e)]})
         }
         _ => {
             let e = edits.person.get(&key);
@@ -508,7 +537,7 @@ pub fn view(db: &Connection, kind: &str, id: i64, roots: &[String]) -> Result<Op
 pub fn all(db: &Connection, limit: i64, offset: i64) -> Result<Vec<Value>> {
     let mut out = lib::rows(db, "SELECT e.kind,e.field,e.value,e.at,COALESCE(t.id,a.id,p.id) id,COALESCE(t.title,a.title,p.name) name FROM lb_edit e
         LEFT JOIN tracks t ON e.kind='track' AND t.path=e.key LEFT JOIN albums a ON e.kind='album' AND a.key=e.key AND a.n>0 LEFT JOIN people p ON e.kind='person' AND p.key=e.key
-        WHERE COALESCE(t.id,a.id,p.id) IS NOT NULL AND e.field<>'into' AND NOT EXISTS(SELECT 1 FROM lb_disc d JOIN albums m ON m.id=d.main JOIN lb_edit o ON o.kind='album' AND o.key=m.key AND o.field=e.field AND o.value=e.value
+        WHERE COALESCE(t.id,a.id,p.id) IS NOT NULL AND e.field NOT IN ('into','sticker') AND NOT EXISTS(SELECT 1 FROM lb_disc d JOIN albums m ON m.id=d.main JOIN lb_edit o ON o.kind='album' AND o.key=m.key AND o.field=e.field AND o.value=e.value
             WHERE e.kind='album' AND e.field NOT LIKE 'part:%' AND d.album_id=a.id AND d.main<>a.id) ORDER BY e.at DESC,e.kind,e.key,e.field LIMIT ? OFFSET ?", vec![limit.into(), offset.into()])?;
     for r in &mut out {
         r["value"] = r["value"].as_str().and_then(|v| serde_json::from_str(v).ok()).unwrap_or_default();

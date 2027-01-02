@@ -438,7 +438,7 @@ fn ids(b64: &str) -> Result<Vec<u32>> {
     if b.len() % 4 != 0 {
         return Err(Error::Bad("IdArray"));
     }
-    Ok(b.chunks_exact(4).map(|c| u32::from_be_bytes([c[0], c[1], c[2], c[3]])).collect())
+    Ok(b.as_chunks().0.iter().map(|c| u32::from_be_bytes(*c)).collect())
 }
 
 #[cfg(test)]

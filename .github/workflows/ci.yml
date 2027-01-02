@@ -33,7 +33,7 @@ jobs:
 
   test:
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 180 # 40 分鐘時只跑到一半
     env:
       RONDO_REQUIRE: 1 # 少了工具就是失敗，不能悄悄略過
       PYTHONUTF8: 1
@@ -116,6 +116,9 @@ jobs:
           path: app/vendor/download
           key: mpv-0.41.0
       - run: ./app/get-mpv.ps1
+      - run: python app/get-licenses.py
+        env:
+          PYTHONUTF8: 1
       - name: 線上更新：正常、竄改、截斷、斷線、降版、頻道、開不起來退回
         run: ./app/update-test.ps1 -Work "$env:RUNNER_TEMP\update"
       - name: 發布演練

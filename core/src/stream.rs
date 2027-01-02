@@ -583,7 +583,7 @@ impl Read for Thin {
         loop {
             let n = self.r.read(&mut self.b[self.left..most])?;
             let (have, whole) = (self.left + n, (self.left + n) / 4);
-            for (x, y) in self.b[..have].chunks_exact(4).zip(to.chunks_exact_mut(3)) {
+            for (x, y) in self.b[..have].as_chunks::<4>().0.iter().zip(to.as_chunks_mut::<3>().0) {
                 y.copy_from_slice(&x[1..]);
             }
             self.b.copy_within(whole * 4..have, 0);

@@ -4,7 +4,7 @@ import { clearPicks } from './playlist-pick.js'
 import { addTo } from './playlist.js'
 import { pick as system, clean, restoreBtn } from './welcome.js'
 
-const NAME = T.words({ title: '名稱|標題', name: '名稱', artist: '演出', composer: '作曲', lyricist: '作詞', arranger: '編曲', album: '專輯|一張', year: '年份', genre: '類型|曲風', disc: DISC, track: '曲序', label: '廠牌', catalog: '品番', cover: '封面', part: '片名', split: '拆成', merge: '合併到' })
+const NAME = T.words({ title: '名稱|標題', name: '名稱', artist: '演出', composer: '作曲', lyricist: '作詞', arranger: '編曲', album: '專輯|一張', year: '年份', genre: '類型|曲風', disc: DISC, track: '曲序', label: '廠牌', catalog: '品番', cover: '封面', note: '筆記', part: '片名', split: '拆成', merge: '合併到' })
 const CAST = new Set(['artist', 'composer', 'lyricist', 'arranger']), NUM = new Set(['year', 'disc', 'track'])
 const FIELDS = { track: ['title', 'artist', 'composer', 'lyricist', 'arranger', 'album', 'year', 'genre', 'disc', 'track'], album: ['title', 'artist', 'year', 'genre', 'label', 'catalog', 'cover'] }
 /** 片名的欄位是 `part:` 加上第幾片。 */
@@ -30,6 +30,7 @@ const read = (f, s) => CAST.has(f) ? lines(s).map(x => { const m = /^(.+?)\s*[(�
 function control(f, text) {
   if (f === 'cover') return h('input', { type: 'file', accept: 'image/*', 'aria-label': NAME[f] })
   if (NUM.has(f)) return h('input', { type: 'number', min: '0', max: '9999', 'aria-label': NAME[f], value: text })
+  if (f === 'note') return h('textarea', { rows: '4', 'aria-label': NAME[f], maxlength: '2000', spellcheck: 'false' }, text)
   if (CAST.has(f) || f === 'split') return h('textarea', { rows: String(Math.min(6, Math.max(1, text.split('\n').length))), 'aria-label': NAME[f], lang: 'ja', spellcheck: 'false' }, text)
   return h('input', { type: 'text', 'aria-label': nameOf(f), lang: 'ja', spellcheck: 'false', value: text })
 }
@@ -45,7 +46,7 @@ function form(kind, ids, fields, one, done) {
       const set = {}
       for (const [x, i] of inputs) {
         if (x.field === 'cover') { if (i.files[0]) { const r = await send('/api/edit/cover', { data: await base64(i.files[0]) }); if (!r) return; set.cover = r.cover } }
-        else if (i.value !== had.get(i) && (one || i.value.trim())) set[x.field] = (x.field === 'split' || isPart(x.field)) && !i.value.trim() ? null : read(x.field, i.value)
+        else if (i.value !== had.get(i) && (one || i.value.trim())) set[x.field] = (x.field === 'split' || x.field === 'note' || isPart(x.field)) && !i.value.trim() ? null : read(x.field, i.value)
       }
       if (!Object.keys(set).length || await save(kind, ids, set)) done()
     } catch (x) { toast(failure(x)) } finally { go.disabled = false }
@@ -92,6 +93,12 @@ export function editPart(p) {
   d.querySelector('input').focus()
 }
 
+/** 專輯的筆記，只存在 Rondo；清空就拿掉。 */
+export function jot(a) {
+  const d = dialog(a.title, form('album', [a.id], [{ field: 'note', value: a.jot ?? null }], true, () => d.close()))
+  d.querySelector('textarea').focus()
+}
+
 // ---------- 人物 ----------
 function ties(id, title, v, draw, d) {
   const undo = (name, note, ids, set) => h('li', {}, h('span', { lang: 'ja' }, name), note && h('small', {}, note), ibtn('undo', T`還原 ${name}|更正`, async () => { if (await save('person', ids, set)) draw() }))
@@ -103,13 +110,16 @@ function ties(id, title, v, draw, d) {
 }
 
 /** 搜尋後選一個。 */
-function pick(title, words, find, choose) {
+export function pick(title, words, find, choose) {
   const box = h('div', { class: 'picks', role: 'list' }), input = h('input', { type: 'search', 'aria-label': T`搜尋`, value: words, spellcheck: 'false' })
+  let last = 0
   const run = async () => {
+    const now = ++last
     try {
       const list = await find(input.value.trim())
+      if (now !== last) return // 先找的晚回來，不蓋掉後找的
       box.replaceChildren(...list.length ? list.map(([o, name, note]) => h('div', { role: 'listitem', class: 'pick' }, h('button', { type: 'button', onclick: async () => { if (await choose(o)) d.close() } }, h('span', { lang: 'ja' }, name), h('small', { lang: 'ja' }, note)))) : [h('p', { class: 'empty' }, T`沒有結果`)])
-    } catch (e) { toast(failure(e)) }
+    } catch (e) { if (now === last) toast(failure(e)) }
   }
   const d = dialog(title, h('form', { onsubmit: e => { e.preventDefault(); run() } }, input, h('button', { class: 'btn main' }, T`搜尋`)), box)
   d.classList.add('match'); input.select(); run()

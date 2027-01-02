@@ -82,7 +82,7 @@ impl Disc {
         let mut b = Vec::new();
         let mut look = |at: u64, n: usize| -> toc::Result<Vec<(i64, u64)>> {
             image.read(at, n, &mut b)?;
-            Ok(b.chunks_exact(SECTOR).enumerate().filter_map(|(i, s)| Some((i, sector(s)?.1))).flat_map(|(i, l)| l.into_iter().filter_map(move |p| Some((p.start?.0, at + i as u64)))).collect())
+            Ok(b.as_chunks::<SECTOR>().0.iter().enumerate().filter_map(|(i, s)| Some((i, sector(s)?.1))).flat_map(|(i, l)| l.into_iter().filter_map(move |p| Some((p.start?.0, at + i as u64)))).collect())
         };
         let mut seen: Vec<Option<(i64, u64)>> = Vec::new();
         for t in &toc.tracks {
@@ -297,7 +297,7 @@ impl Reader {
         if b.is_empty() {
             self.next = self.last + 1;
         }
-        for s in b.chunks_exact(SECTOR) {
+        for s in b.as_chunks::<SECTOR>().0 {
             self.next += 1;
             let Some((dst, pieces)) = sector(s) else {
                 self.open = None;
@@ -349,7 +349,7 @@ impl Reader {
     fn peek(&mut self, at: u64) -> io::Result<Option<(i64, u64)>> {
         let mut b = std::mem::take(&mut self.buf);
         self.image.read(at, 8, &mut b)?;
-        let hit = b.chunks_exact(SECTOR).enumerate().find_map(|(i, s)| Some((sector(s)?.1.iter().find_map(|p| p.start)?.0, at + i as u64)));
+        let hit = b.as_chunks::<SECTOR>().0.iter().enumerate().find_map(|(i, s)| Some((sector(s)?.1.iter().find_map(|p| p.start)?.0, at + i as u64)));
         self.buf = b;
         Ok(hit.filter(|x| x.1 <= self.last))
     }

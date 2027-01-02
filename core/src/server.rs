@@ -101,6 +101,8 @@ pub struct App {
     pub feed: crate::feed::Feed,
     pub zones: Zones,
     pub power: Power,
+    pub(crate) alarm: crate::alarm::Alarm,
+    pub(crate) scans_turn: Semaphore,
     me: Weak<App>,
     pub(crate) db: Arc<Db>,
     pub(crate) db_path: PathBuf,
@@ -183,6 +185,11 @@ impl Host for Link {
             // 音樂庫正在更新，查不到起訖時不能播成整個檔案
             if cut.is_none() && crate::cue::is_part(&path) { Err("找不到這首歌".into()) } else { Ok(cut) }
         })
+    }
+
+    fn root(&self, path: &str) -> Option<std::path::PathBuf> {
+        let path = std::path::Path::new(path);
+        self.0.upgrade()?.folders().ok()?.into_iter().map(std::path::PathBuf::from).filter(|r| path.starts_with(r)).max_by_key(|r| r.as_os_str().len())
     }
 
     fn length(&self, id: i64) -> Option<f64> {
@@ -647,6 +654,7 @@ impl App {
         let feed = crate::feed::Feed::new(&c.data, c.mpv.clone());
         let zones = Zones::open(&db).await?;
         let power = Power::new(db.read(|db| Ok(lib::kv_get(db, "ph_awake")))? == Some(json!(true)));
+        let alarm = db.read(|db| Ok(crate::alarm::Alarm::load(db)))?;
         let (keep, inbox) = Upkeep::new();
         let app = Arc::new_cyclic(|me: &Weak<App>| Self {
             player: Player::new(c.mpv, Arc::new(Link(me.clone())), saved.as_ref(), c.null_audio),
@@ -700,6 +708,8 @@ impl App {
             eq: Mutex::new(eq),
             imports: Default::default(),
             full_screen: OnceLock::new(),
+            alarm,
+            scans_turn: Semaphore::new(1),
             shell: OnceLock::new(),
             up: Default::default(),
             report: Default::default(),
@@ -792,6 +802,7 @@ impl App {
         let ticker = tokio::spawn(self.clone().tick());
         remote::start(self).await;
         let updates = tokio::spawn(self.clone().up_run());
+        let alarm = tokio::spawn(crate::alarm::watch(Arc::downgrade(self)));
         // 上次掃到一半就關掉的接著掃；連續幾次都沒掃完就等使用者按
         if self.db.read(|db| Ok(up_tries(db)))? % 3 != 0 {
             self.run_scan(false);
@@ -804,6 +815,7 @@ impl App {
         };
         ticker.abort();
         updates.abort();
+        alarm.abort();
         remote::close(self);
         // 還給它檔案的時候先叫它停；檔案先斷的話，它會一首一首跳過去
         self.player.far_quit().await;
@@ -1301,7 +1313,7 @@ impl App {
     }
 
     /// 今天的推薦與很久沒聽的歌：一天算一次。
-    fn today(&self, db: &Connection) -> Result<Value> {
+    pub(crate) fn today(&self, db: &Connection) -> Result<Value> {
         let day = daily::midnight(db)?;
         let mut kept = lock(&self.daily);
         if kept.as_ref().is_none_or(|k| k.0 != day) {
@@ -1547,7 +1559,7 @@ impl App {
                 self.stop_comparing().await;
             }
             // 開著手機遙控時不自動結束，否則手機就叫不醒
-            if playing || self.remote.on() || self.tray.holds() || self.sockets() > 0 || self.ext.busy.any() {
+            if playing || self.remote.on() || self.alarm.on() || self.tray.holds() || self.sockets() > 0 || self.ext.busy.any() {
                 alone = Instant::now();
             } else if self.idle_exit.is_some_and(|t| alone.elapsed() > t) {
                 self.quit();
@@ -1672,6 +1684,26 @@ impl App {
         self.ext.busy.start()
     }
 
+    /// 換成這些歌開始放，原本的佇列可以復原。
+    pub(crate) async fn put_on(&self, ids: Vec<i64>, at: i64, shuffle: bool, name: String, hold: impl Fn() -> bool) -> Result<()> {
+        let old = self.before(false);
+        self.dial(None);
+        let r = self.player.play_for(ids, at, shuffle, hold).await;
+        self.redial();
+        self.done(old, Some(name));
+        r
+    }
+
+    /// 電台也排了、使用者自己又加的，之後按少播不能拿掉。
+    fn chosen(&self, ids: &[i64]) {
+        let mut r = lock(&self.radio);
+        let had = r.why.len();
+        ids.iter().for_each(|i| drop(r.why.remove(i)));
+        if r.why.len() < had {
+            self.keep_radio(&r);
+        }
+    }
+
     pub(crate) fn work(self: &Arc<Self>) -> Work {
         Work(self.clone(), Some(self.ext.busy.start()))
     }
@@ -1724,7 +1756,7 @@ impl App {
         Ok(new)
     }
 
-    fn works(&self, db: &Connection) -> Result<Arc<Vec<works::Work>>> {
+    pub(crate) fn works(&self, db: &Connection) -> Result<Arc<Vec<works::Work>>> {
         let mut w = lock(&self.works);
         if let Some(w) = &*w {
             return Ok(w.clone());
@@ -1760,6 +1792,7 @@ impl App {
             .route("/api/desk", get(desk_view).post(desk_edit))
             .route("/api/remote", get(remote::status).post(remote::switch))
             .route("/api/remote/invite", post(remote::invite))
+            .route("/api/remote/party", post(remote::party))
             .route("/api/remote/cancel", post(remote::cancel))
             .route("/api/remote/revoke", post(remote::revoke))
             .route("/api/remote/allow", post(remote::allow))
@@ -1804,6 +1837,7 @@ pub(crate) fn shared() -> Router<Ctx> {
         .route("/api/browse/people", get(browse_people))
         .route("/api/browse/works", get(browse_works))
         .route("/api/missing", get(missing))
+        .route("/api/sticker/{code}", get(crate::sticker::open))
         .route("/api/browse/yomi", get(browse_yomi))
         .route("/api/tints", get(tints))
         .route("/api/ids", get(track_ids))
@@ -1812,6 +1846,8 @@ pub(crate) fn shared() -> Router<Ctx> {
         .route("/api/do/{action}", post(act))
         .route("/api/ext/{kind}/{id}", get(ext_view))
         .route("/api/wave/{id}", get(crate::wave::view))
+        .route("/api/scans/{id}", get(crate::scans::count))
+        .route("/api/scans/{id}/{n}", get(crate::scans::page))
         .route("/api/versions/{id}", get(crate::versions::answer))
         .route("/cover/{name}", get(cover))
 }
@@ -2048,7 +2084,9 @@ async fn home(State(app): State<Ctx>) -> Reply {
 async fn stats(State(app): State<Ctx>, Query(q): Args) -> Reply {
     let at = |k: &str, none: f64| q.get(k).map_or(Ok(none), |v| v.parse().ok().filter(|x: &f64| x.is_finite()).ok_or_else(|| bad(k)));
     let (from, to) = (at("from", f64::MIN)?, at("to", f64::MAX)?);
-    app.same(format!("stats {from} {to}"), move |_, db| crate::stats::stats(db, from, to)).await
+    // 要比的前一段
+    let before = if q.contains_key("since") { Some((at("since", 0.0)?, at("until", from)?)) } else { None };
+    app.same(format!("stats {from} {to} {before:?}"), move |me, db| crate::stats::full(db, from, to, before, &me.works(db)?)).await
 }
 
 async fn today(State(app): State<Ctx>) -> Reply {
@@ -2081,13 +2119,14 @@ async fn missing(State(app): State<Ctx>, Query(q): Args) -> Reply {
         }
         let all = all.unwrap_or_default();
         let works = all.as_array().into_iter().flatten().filter(|w| q.get("work").is_none_or(|k| w["key"] == k.as_str())).collect::<Vec<_>>();
-        Ok(json!({"on": true, "done": done, "works": works}))
+        Ok(json!({"on": true, "done": done, "short": x.gaps_short(), "works": works}))
     }).await.map_err(internal)?)
 }
 
 /// 算到和現在的音樂庫一樣為止。掃描途中先等著。
 fn count_gaps(me: &std::sync::Weak<App>) {
     let stop = || me.upgrade().is_none_or(|a| a.quitting());
+    let at: Mutex<Option<String>> = Mutex::default();
     let once = || -> Result<bool> {
         let Some(app) = me.upgrade().filter(|a| !a.quitting()) else { return Ok(true) };
         if app.scanning() {
@@ -2097,16 +2136,25 @@ fn count_gaps(me: &std::sync::Weak<App>) {
         if app.ext.gaps(&mark).1 {
             return Ok(true);
         }
+        *lock(&at) = Some(mark.clone());
         let works = app.db.read(|db| app.works(db))?;
-        app.ext.count_gaps(mark, &works, &stop)?;
+        // 要算好幾秒，不能一直抓著整個程式：結束、還原備份時要等它
+        let x = app.ext.clone();
+        drop(app);
+        x.count_gaps(mark, &works, &stop)?;
         Ok(false)
     };
     loop {
-        match crate::steady::attempt("比對還缺的歌", once) {
-            Some(Ok(false)) if !stop() => std::thread::sleep(Duration::from_millis(100)),
-            Some(Err(e)) => { crate::log(&format!("比對還缺的歌失敗：{e}")); break }
-            _ => break,
+        let r = crate::steady::attempt("比對還缺的歌", once);
+        match r {
+            Some(Ok(false)) if !stop() => { std::thread::sleep(Duration::from_millis(100)); continue }
+            Some(Ok(_)) => {}
+            bad => {
+                if let Some(Err(e)) = bad { crate::log(&format!("比對還缺的歌失敗：{e}")) }
+                if let (Some(app), Some(mark)) = (me.upgrade(), lock(&at).take()) { app.ext.give_up_gaps(mark) }
+            }
         }
+        break;
     }
     if let Some(app) = me.upgrade() {
         app.ext.counting.store(false, Ordering::SeqCst);
@@ -2201,6 +2249,19 @@ async fn queue_view(State(app): State<Ctx>) -> Reply {
     ok(json!({"start": lo, "tracks": tracks}))
 }
 
+/// 加到佇列，和電腦上按的一樣可以復原。
+pub(crate) async fn queued(app: &Ctx, ids: Vec<i64>, next: bool) -> Reply {
+    if app.player.queue().0.len() + ids.len() > zone::MOST {
+        return Err(error(StatusCode::CONFLICT, "佇列太長了"));
+    }
+    let old = app.before(true);
+    app.chosen(&ids);
+    let r = app.player.add(ids, next).await;
+    app.done(old, None);
+    r.map_err(|e| error(StatusCode::CONFLICT, e))?;
+    ok(json!({"ok": true}))
+}
+
 /// 只接受自己產生的檔名，不可能讀到縮圖資料夾以外的檔案。
 async fn cover(State(app): State<Ctx>, Seg(name): Seg<String>) -> Reply {
     let valid = name.strip_suffix("_s.jpg").or(name.strip_suffix("_l.jpg"))
@@ -2237,6 +2298,12 @@ pub(crate) fn part(path: &str) -> Option<(&'static str, &'static [u8])> {
         "/playlist-rule.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/playlist-rule.js")),
         "/playlist-import.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/playlist-import.js")),
         "/moved.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/moved.js")),
+        "/quiz.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/quiz.js")),
+        "/alarm.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/alarm.js")),
+        "/scans.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/scans.js")),
+        "/season.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/season.js")),
+        "/chain.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/chain.js")),
+        "/stickers.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/stickers.js")),
         "/tidy.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/tidy.js")),
         "/welcome.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/welcome.js")),
         "/edit.js" => ("text/javascript; charset=utf-8", include_bytes!("../../web/edit.js")),
@@ -2472,13 +2539,9 @@ async fn act(State(app): State<Ctx>, phone: Option<Extension<Paired>>, Extension
             if ids.is_empty() {
                 return ok(json!({"ok": true})); // 空清單不打斷正在播的電台
             }
-            let (old, name) = (app.before(false), app.name_of(&b).await);
-            app.dial(None);
+            let name = app.name_of(&b).await;
             // 手機等不到回覆，已經改由手機自己播：這邊放好，但不出聲
-            let r = p.play_for(ids, at as i64, truthy(&b["shuffle"]), || b["or_here"] == true && asker.gone()).await;
-            app.redial();
-            app.done(old, Some(name));
-            r
+            app.put_on(ids, at as i64, truthy(&b["shuffle"]), name, || b["or_here"] == true && asker.gone()).await
         }
         "add" => {
             let ids = ids_of(&app, &b).await?;
@@ -2487,18 +2550,11 @@ async fn act(State(app): State<Ctx>, phone: Option<Extension<Paired>>, Extension
             if phone.is_some() && have > 0 && have + ids.len() > zone::MOST {
                 return Err(error(StatusCode::CONFLICT, "佇列太長了"));
             }
+            let at = b.get("at").map(|_| int(&b, "at")).transpose()?;
             let (old, n) = (app.before(true), ids.len());
-            {
-                // 電台也排了、使用者自己又加的，之後按少播不能拿掉
-                let mut r = lock(&app.radio);
-                let had = r.why.len();
-                ids.iter().for_each(|i| drop(r.why.remove(i)));
-                if r.why.len() < had {
-                    app.keep_radio(&r);
-                }
-            }
-            let r = match b.get("at") {
-                Some(_) => p.add_at(ids, int(&b, "at")?).await,
+            app.chosen(&ids);
+            let r = match at {
+                Some(at) => p.add_at(ids, at).await,
                 None => p.add(ids, truthy(&b["next"])).await,
             };
             app.done(old, None);

@@ -602,9 +602,10 @@ fn background_finishes_survives_rebuild_and_restart() {
     assert!(seen.iter().all(|u| u.contains("lrclib")), "{seen:?}");
 }
 
+/// `-shm` 不必複製，打開時會照 `-wal` 重做；Windows 上有人正在寫的時候讀它會被擋下來。
 fn copy(from: &Path, to: &Path) {
     std::fs::create_dir_all(to).unwrap();
-    for f in std::fs::read_dir(from).unwrap().flatten() {
+    for f in std::fs::read_dir(from).unwrap().flatten().filter(|f| !f.file_name().to_string_lossy().ends_with("-shm")) {
         if f.path().is_dir() { copy(&f.path(), &to.join(f.file_name())) } else { std::fs::copy(f.path(), to.join(f.file_name())).unwrap(); }
     }
 }
@@ -1904,4 +1905,46 @@ fn a_voice_actor_page_asks_for_four_shows_each_time_it_opens() {
     assert_eq!(asked(), 4);
     open();
     assert_eq!(asked(), 6);
+}
+
+#[test]
+fn lyrics_use_the_spellings_already_known() {
+    use rondo_core::ext::local;
+    let r = Rig::new(false);
+    let id = r.id("SELECT id FROM tracks WHERE title='恋愛サーキュレーション'");
+    let song = |r: &Rig| r.db.read(|db| local::song(db, id)).unwrap().unwrap();
+    let plain = song(&r);
+    assert!(plain.also.is_empty());
+    // 沒找到歌詞之後，才知道這個人是誰
+    r.ext.store.put("lyrics", &plain.key, &rondo_core::ext::store::Item::none(json!([]), json!([]))).unwrap();
+    r.ext.store.put("lyrics", "別的歌|別人|100", &rondo_core::ext::store::Item::none(json!([]), json!([]))).unwrap();
+    r.ext.store.put("lyrics", "獨唱|花澤香菜|200", &rondo_core::ext::store::Item::none(json!([]), json!([]))).unwrap();
+    r.look("花澤香菜");
+    let now = song(&r);
+    assert!(now.also.contains(&"kanahanazawa".to_string()) && now.key == plain.key, "{:?}", now.also);
+    // 名字帶角色的歌，鍵是整串演出者，等平常的時間到了再查；別人的歌不動
+    assert!(r.ext.store.get("lyrics", "別的歌|別人|100").unwrap().due > 10.0);
+    assert_eq!(r.ext.store.get("lyrics", "獨唱|花澤香菜|200").unwrap().due, 1.0);
+}
+
+#[test]
+fn lyrics_prefer_the_original_script() {
+    use rondo_core::ext::{fetch, local::Song, net::Net};
+    let net = Net::new(Arc::new(Two), 0.0);
+    let song = Song { key: String::new(), title: "くじけない".into(), artist: "林原めぐみ".into(), album: String::new(), dur: 200.0, path: String::new(), named: true, names: vec!["林原めぐみ".into()], also: vec!["megumihayashibara".into()] };
+    let fetch::Found::Yes(d, _) = fetch::lyrics(&net, &song, None).ok().unwrap() else { panic!() };
+    assert_eq!(d["id"], 2);
+    // 別人唱的，知道再多寫法也不算
+    let other = Song { artist: "別人".into(), names: vec!["別人".into()], also: vec!["someoneelse".into()], ..song };
+    assert!(matches!(fetch::lyrics(&net, &other, None).ok().unwrap(), fetch::Found::No(_)));
+}
+
+/// 同一首歌的羅馬字版與日文版；歌詞是自己編的。
+struct Two;
+impl Web for Two {
+    fn send(&self, r: &Request) -> Result<Reply, String> {
+        let one = |id: i64, who: &str, d: f64, text: &str| json!({"id": id, "trackName": "くじけない", "artistName": who, "duration": d, "plainLyrics": text, "syncedLyrics": ""});
+        let body = if r.url.contains("/api/search") { json!([one(1, "Megumi Hayashibara", 200.0, "ichi gyoume"), one(2, "林原めぐみ", 202.0, "いち行目")]).to_string() } else { "{}".into() };
+        Ok(Reply { status: 200, location: None, retry_after: None, crowded: false, body: body.into_bytes() })
+    }
 }

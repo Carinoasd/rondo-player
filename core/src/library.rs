@@ -11,7 +11,7 @@ use rusqlite::types::{Value as Sql, ValueRef};
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension};
 use serde_json::{json, Map, Value};
 use std::collections::hash_map::Entry;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf, MAIN_SEPARATOR};
 use std::sync::LazyLock;
@@ -375,7 +375,7 @@ pub(crate) fn heal(db: &Connection) -> Result<()> {
 }
 
 /// 人名拆法的版本。改了拆法就加一，開啟時會重建一次索引。
-const NAMES: i64 = 4;
+const NAMES: i64 = 5;
 
 /// 每個人（含角色）有哪些歌。
 fn whose(db: &Connection) -> rusqlite::Result<HashMap<String, Vec<i64>>> {
@@ -394,14 +394,16 @@ pub fn outdated(db: &Connection) -> bool {
 
 /// 以前記成「愛ユキ」的現在是「歌愛ユキ」（見 `names::once`），以及「絢瀬絵里(CV.南條愛乃)]」這種連著別的字的，現在是「南條愛乃」：
 /// 使用者放在那個名字上的都跟過去（見 `renamed`）。tag 裡另外真的有那個人時不動。在重建索引之前做；中途關掉，下次再做一遍也一樣。
-fn follow(db: &mut Connection) -> Result<()> {
+/// `old` 是 0.8.0 以前的：那時候切壞的名字也要換。
+fn follow(db: &mut Connection, old: bool) -> Result<()> {
     let (now, odd) = crate::index::named(db).map_err(err)?;
     let tx = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate).map_err(err)?;
     let keys = |sql: &str| -> Result<HashSet<String>> { tx.prepare(sql).and_then(|mut q| q.query_map([], |r| r.get(0))?.collect()).map_err(err) };
     let (known, people) = (renamed::known(&tx)?, keys("SELECT key FROM people")?);
-    let same = now.values().flat_map(|name| crate::names::once(name).into_iter().map(move |old| Renamed { old, name: name.clone(), sure: true, all: Vec::new() }));
-    let odd = odd.into_iter().map(|(old, (name, all))| Renamed { old, name, sure: false, all });
-    let list: Vec<Renamed> = same.chain(odd).filter(|x| (known.contains(&x.old) || people.contains(&x.old)) && !now.contains_key(&x.old)).collect();
+    let joined = crate::names::JOINED.iter().filter(|x| now.contains_key(&crate::names::key(x.1))).map(|x| Renamed { old: crate::names::key(x.0), name: x.1.into(), sure: true, all: Vec::new() });
+    let same = now.values().filter(|_| old).flat_map(|name| crate::names::once(name).into_iter().map(move |old| Renamed { old, name: name.clone(), sure: true, all: Vec::new() }));
+    let odd = odd.into_iter().filter(|_| old).map(|(old, (name, all))| Renamed { old, name, sure: false, all });
+    let list: Vec<Renamed> = same.chain(odd).chain(joined).filter(|x| (known.contains(&x.old) || people.contains(&x.old)) && !now.contains_key(&x.old)).collect();
     for x in renamed::follow(&tx, &known, &list, &|_| Ok(false))? {
         let new = crate::names::key(&x.name);
         let run = || -> rusqlite::Result<()> {
@@ -436,10 +438,8 @@ pub fn refresh(db: &mut Connection, roots: &[String]) -> Result<bool> {
     }
     heal(db)?;
     let before = whose(db).map_err(err)?;
-    // 只有從那時候更新上來才要
-    if kv_get(db, "names").and_then(|v| v.as_i64()).is_none_or(|n| n < 4) {
-        follow(db)?;
-    }
+    let old = kv_get(db, "names").and_then(|v| v.as_i64()).is_none_or(|n| n < 4);
+    follow(db, old)?;
     rebuild(db, roots)?;
     let after = whose(db).map_err(err)?;
     let changed: HashSet<&String> = before.keys().chain(after.keys()).filter(|k| before.get(*k) != after.get(*k)).collect();
@@ -702,12 +702,38 @@ fn listed(ids: &[i64]) -> Sql {
 pub fn album(db: &Connection, aid: i64) -> Result<Option<Value>> {
     let ids = discs::whole(db, aid)?;
     let Some(mut a) = head(db, &ids)? else { return Ok(None) };
+    // 沒寫過就不帶這一欄，回答和以前一模一樣
+    if let Some(jot) = crate::edit::note(db, &ids)? {
+        a["jot"] = json!(jot);
+    }
     a["artists"] = json!(rows(db, "SELECT p.id,p.name,ch.id char_id,ch.name char FROM album_artists x JOIN people p ON
         p.id=x.person_id LEFT JOIN people ch ON ch.id=x.char_id WHERE x.album_id=IIF(EXISTS(SELECT 1 FROM lb_disc WHERE album_id=?1),(SELECT artist FROM lb_disc WHERE album_id=?1),?1) ORDER BY x.pos", args(&ids[..1]))?);
     a["tracks"] = json!(with_credits(db, rows(db, &format!("SELECT {TRACK} {FROM}{DISCS} WHERE t.album_id IN (SELECT value FROM json_each(?)) ORDER BY {WITHIN}"), vec![listed(&ids)])?)?);
     a["people"] = json!(rows(db, "SELECT p.id,p.name,c.role,COUNT(DISTINCT c.track_id) n FROM credits c JOIN tracks t ON
         t.id=c.track_id JOIN people p ON p.id=c.person_id WHERE t.album_id IN (SELECT value FROM json_each(?)) GROUP BY p.id,c.role ORDER BY n DESC,p.name", vec![listed(&ids)])?);
     Ok(Some(a))
+}
+
+/// 每一片自己的品番與封面。只有一片的沒有；那一片的歌寫得不一樣，或每一片都寫同一個的（整套的品番，標題那裡已經有了），品番就不寫。
+pub fn each_disc(db: &Connection, aid: i64) -> Result<Option<Value>> {
+    let ids = discs::whole(db, aid)?;
+    let mut all: BTreeMap<i64, (BTreeSet<String>, Option<String>)> = BTreeMap::new();
+    // 使用者更正過的寫在專輯上；同一張裡面分片的，看檔案的標籤
+    let sql = concat!("SELECT COALESCE(s.no,t.disc) no,", cover!(), ",CASE WHEN ?2>1 OR EXISTS(SELECT 1 FROM lb_edit e WHERE e.kind='album' AND e.key=a.key AND e.field='catalog') THEN a.catalog
+        WHEN json_valid(f.tags) THEN CASE json_type(f.tags,'$.catalog') WHEN 'array' THEN f.tags->>'$.catalog[0]' ELSE f.tags->>'$.catalog' END END catalog
+        FROM tracks t JOIN albums a ON a.id=t.album_id LEFT JOIN lb_disc s ON s.album_id=t.album_id LEFT JOIN files f ON f.id=t.id WHERE t.album_id IN (SELECT value FROM json_each(?1)) ORDER BY t.no");
+    for r in rows(db, sql, vec![listed(&ids), Sql::Integer(ids.len() as i64)])? {
+        let Some(no) = r["no"].as_i64() else { continue };
+        let x = all.entry(no).or_default();
+        x.0.insert(r["catalog"].as_str().map(str::trim).unwrap_or_default().into());
+        x.1 = x.1.take().or_else(|| r["cover"].as_str().map(Into::into));
+    }
+    if all.len() < 2 {
+        return Ok(None);
+    }
+    let one = |x: &BTreeSet<String>| x.iter().next().filter(|c| x.len() == 1 && !c.is_empty()).cloned();
+    let same = all.values().all(|x| x.0 == all.values().next().expect("有兩片以上").0);
+    Ok(Some(all.iter().map(|(no, x)| json!({"no": no, "catalog": one(&x.0).filter(|_| !same), "cover": x.1})).collect()))
 }
 
 pub fn person(db: &Connection, pid: i64) -> Result<Option<Value>> {

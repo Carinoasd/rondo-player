@@ -124,6 +124,12 @@ fn review_b() {
     marked("review_b");
 }
 
+/// 整張翻唱別人的專輯。
+#[test]
+fn covers() {
+    marked("covers");
+}
+
 /// 看過規則之後專挑漏洞的。
 #[test]
 fn attack() {

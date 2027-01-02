@@ -145,10 +145,64 @@ fn plain(l: Vec<Image>) -> Vec<Image> {
 
 type Pick = fn(Vec<Image>) -> Vec<Image>;
 
+/// 掃圖資料夾的名稱。
+static ART: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^[\[(]?(?:scans?|art ?works?|arts?|covers?|bk|booklets?|images?|pictures?|jackets?|スキャン|ジャケット|画像|封面|圖片|图片)(?:$|[^a-z])").expect("內建的規則"));
+
+/// 翻得動的一頁最大多少；整本的 PSD、TIFF 不收
+const PAGE: u64 = 80 << 20;
+/// 一張專輯最多幾頁
+const PAGES: usize = 500;
+
+/// 這幾個資料夾與裡面掃圖資料夾的每一頁：封面在前，其他照檔名的順序，數字照大小。只有封面一張時是空的。
+/// `false` 的資料夾只看裡面的掃圖資料夾，它自己的圖不算。
+pub(crate) fn pages(dirs: &[(PathBuf, bool)]) -> Vec<PathBuf> {
+    let mut out: Vec<Image> = Vec::new();
+    let mut take = |dir: &Path| {
+        let mut l: Vec<Image> = images(dir).unwrap_or_default().into_iter().filter(|x| x.known && x.len > 0 && x.len <= PAGE).collect();
+        l.sort_by_cached_key(|x| (x.rank != 0, nth(&x.name)));
+        out.extend(l);
+    };
+    let inside = |dir: &Path, all: bool| {
+        let mut l: Vec<PathBuf> = fs::read_dir(dir).into_iter().flatten().flatten().filter(|e| (all || ART.is_match(&e.file_name().to_string_lossy())) && e.path().is_dir()).map(|e| e.path()).collect();
+        l.sort_by_cached_key(|d| nth(&d.file_name().unwrap_or_default().to_string_lossy()));
+        l
+    };
+    for (dir, own) in dirs {
+        if *own {
+            take(dir);
+        }
+        for art in inside(dir, false) {
+            take(&art);
+            // 「Scans/Disc 1」
+            inside(&art, true).iter().for_each(|d| take(d));
+        }
+    }
+    // cover.jpg 與 folder.jpg 常是同一張
+    let mut seen = HashSet::new();
+    out.retain(|x| x.rank != 0 || seen.insert(x.len));
+    out.truncate(PAGES);
+    if out.iter().filter(|x| x.rank != 0).count() == 0 { Vec::new() } else { out.into_iter().map(|x| x.path).collect() }
+}
+
+/// 「2」排在「10」前面。
+fn nth(name: &str) -> Vec<(u64, String)> {
+    let (mut out, mut rest) = (Vec::new(), name.to_lowercase());
+    while !rest.is_empty() {
+        let word: String = rest.chars().take_while(|c| !c.is_ascii_digit()).collect();
+        let digits: String = rest[word.len()..].chars().take_while(char::is_ascii_digit).collect();
+        rest.drain(..word.len() + digits.len());
+        // 沒有數字的字排在有數字的後面沒有意義，先比字再比數字
+        out.push((0, word));
+        if !digits.is_empty() {
+            out.push((digits.parse().unwrap_or(u64::MAX), String::new()));
+        }
+    }
+    out
+}
+
 impl Places {
     /// 專輯資料夾以外還可以看的地方：多片裝各片的資料夾；更不確定的。
     fn near(&self) -> (Vec<PathBuf>, Vec<(PathBuf, Pick)>) {
-        static ART: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^[\[(]?(?:scans?|art ?works?|arts?|covers?|bk|booklets?|images?|pictures?|jackets?|スキャン|ジャケット|画像|封面|圖片|图片)(?:$|[^a-z])").expect("內建的規則"));
         static FORMAT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^[\[(]?(?:flac|wave?|alac|m4a|aac|mp3|dsd|dsf|dff|hi-?res|\d\d ?-?(?:bit|\d\d))").expect("內建的規則"));
         let mut met: HashSet<&Path> = self.folders.iter().map(PathBuf::as_path).collect();
         let discs: Vec<&Path> = self.all.iter().filter_map(|t| t.parent()).filter(|d| met.insert(d)).collect();

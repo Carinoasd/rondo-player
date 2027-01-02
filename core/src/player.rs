@@ -308,6 +308,10 @@ pub trait Host: Send + Sync + 'static {
     fn filter(&self, _device: &str, _id: Option<i64>, _level: Option<&mut Level>) -> Option<String> {
         None
     }
+    /// 這個檔案在哪一個音樂資料夾裡；不知道的話，讀不到時就照平常的方式跳過
+    fn root(&self, _path: &str) -> Option<PathBuf> {
+        None
+    }
     /// 播到一半斷了：裝置不見、停住不動或 mpv 當掉
     fn broke(&self) {}
     /// 這首歌屬於哪一張專輯
@@ -326,6 +330,14 @@ pub trait Host: Send + Sync + 'static {
 
 /// 輸出裝置出問題或 mpv 當掉後，隔幾秒再試一次；都不行就停在原地等使用者。
 const RETRY: [u64; 5] = [1, 2, 4, 8, 15];
+/// 整個音樂資料夾連不上：停在原位，連回來再接著播。
+pub(crate) const AWAY: &str = "音樂資料夾連不上，連回來會接著播";
+/// 等資料夾回來：隔幾秒看一次、最多看幾次。太久才回來的不自己出聲。
+const LOOK: (Duration, u32) = (Duration::from_secs(if cfg!(test) { 1 } else { 3 }), 200);
+/// 看一個資料夾最多等多久；網路上的斷線時可能要二十幾秒才知道。
+const REACH: Duration = Duration::from_secs(30);
+/// 離結尾還有這麼多秒就說播完了，可能是讀到一半斷線：播放核心分不出來。
+const SHORT: f64 = 10.0;
 /// 應該在播，位置卻這麼多秒沒有前進，就重開輸出。電腦睡醒後有些驅動程式會這樣。
 const STALL: u32 = 6;
 /// 等檔案開始播，超過這麼多秒就告訴使用者。不自己跳過：硬碟醒得慢時，會一路跳完整個佇列。
@@ -460,6 +472,8 @@ struct State {
     devices: Value,
     hold: Option<Hold>,
     holds: i64,
+    /// 正在看是不是整個資料夾斷線
+    checking: bool,
     tries: u32,  // 連續自動再試了幾次
     base: (f64, bool), // 這首歌從哪裡開始播、開始前算過播放次數沒有
     closing: bool,
@@ -545,8 +559,25 @@ struct After {
     held: Option<i64>,
     /// 替身打不開：第幾次換歌、哪一首、從哪裡
     again: Option<Spot>,
+    /// 讀不到，或還沒播到結尾就說播完了：可能是整個資料夾斷線
+    cut: Option<Cutoff>,
     /// 放不出來，可能只是前面有標籤：同上，以及這次從第幾個位元組開始、mpv 怎麼說
     odd: Option<(Spot, u64, &'static str)>,
+}
+
+/// 斷在哪一首的哪裡。
+#[derive(Clone, Copy)]
+struct Cutoff {
+    spot: Spot,
+    dur: f64,
+    /// 當成播完了、還沒記下的那一次播放：確定不是斷線才記
+    owed: Option<i64>,
+}
+
+/// 資料夾現在是不是連不上。打得開卻是空的，多半是磁碟還沒掛好。
+async fn away(root: PathBuf) -> bool {
+    let look = tokio::task::spawn_blocking(move || std::fs::read_dir(crate::library::long(&root.to_string_lossy())).is_ok_and(|mut d| d.next().is_some_and(|x| x.is_ok())));
+    !matches!(timeout(REACH, look).await, Ok(Ok(true)))
 }
 
 /// mpv 的錯誤換成看得懂的話；沒列到的照原樣。
@@ -786,6 +817,11 @@ impl State {
                 if self.flow.take().is_some() {
                     self.next = None;
                 }
+                let short = self.dur > SHORT * 2.0 && self.pos + SHORT < self.dur && self.on.is_some();
+                self.count(!short, after);
+                if short {
+                    self.suspect(true, after);
+                }
                 self.count(true, after);
                 self.check_end();
                 // 下一首沒有預先載入成功，現在再載入
@@ -803,8 +839,15 @@ impl State {
                 after.again = self.current().map(|id| (self.turn, self.index, id, (self.pos, self.done())));
             }
             Some("end-file") if m["reason"] == "error" => {
-                (self.run, self.flow, self.idle) = (false, None, self.idle || self.rest);
+                (self.run, self.idle) = (false, self.idle || self.rest);
                 let why = m["file_error"].as_str().unwrap_or("無法播放");
+                // 同一個檔案的下一段沒有另外交給 mpv，不清掉的話會以為已經安排好了
+                if self.flow.take().is_some() {
+                    self.next = None;
+                }
+                if self.on.and_then(|e| self.made.get(&e)).is_none_or(|m| m.locked.is_none()) {
+                    self.suspect(false, after);
+                }
                 let front = self.on.and_then(|e| self.made.get(&e)).map_or(0, |m| m.front);
                 // 每首只看一次；已經跳過標籤的再看一次，標籤可能改過了
                 let lost = LOST.into_iter().find(|x| *x == why && self.current().is_some_and(|id| self.tried.insert(id) || front > 0));
@@ -827,6 +870,20 @@ impl State {
         if m["event"] == "end-file" && id == self.on {
             self.on.map(|e| self.leaps.remove(&e));
         }
+    }
+
+    /// 現在這首可能是資料夾斷線才停的：記下斷在哪裡，等一下去看。連續好幾首只看第一首；說好播完就停的不拉回來。
+    fn suspect(&mut self, ended: bool, after: &mut After) {
+        if self.checking || self.far.is_some() || matches!(self.sleep, Some(Sleep::Track | Sleep::Album)) {
+            return;
+        }
+        let Some(id) = self.current() else { return };
+        self.checking = true;
+        let from = (self.pos, self.done());
+        // 說是播完了但還沒確定，先不記
+        let owed = (ended && !self.counted).then_some(id);
+        self.counted |= ended;
+        after.cut = Some(Cutoff { spot: (self.turn, self.index, id, from), dur: self.dur, owed });
     }
 
     /// 同一首換個方式再載入一次，不算重新開始：之前連續放不出來的次數要接著算。這時它可能又失敗了，所以是加上去。
@@ -962,6 +1019,7 @@ pub struct Player {
     load: tokio::sync::Mutex<()>, // 更動 mpv 的播放清單
     boot: Arc<tokio::sync::Mutex<()>>, // 正在啟動 mpv
     early: Mutex<Option<oneshot::Receiver<String>>>, // 剛開程式就啟動失敗的原因
+    taste: Mutex<Option<Mpv>>, // 猜謎用的，只放一小段
     pub far: far::Desk,
 }
 
@@ -1039,6 +1097,7 @@ impl Player {
             resume: None,
             hold: None,
             holds: 0,
+            checking: false,
             tries: 0,
             base: (0.0, false),
             closing: false,
@@ -1062,6 +1121,7 @@ impl Player {
             me: me.clone(),
             s: Mutex::new(state),
             proc: Mutex::new(None),
+            taste: Mutex::new(None),
             ops: Default::default(),
             pressing: tokio::sync::watch::channel(0).0,
             load: Default::default(),
@@ -1115,6 +1175,13 @@ impl Player {
         }
         if let (Some(x), Some(me)) = (a.again, self.me.upgrade()) {
             tokio::spawn(async move { me.read_it_through(x).await });
+        }
+        if let Some(x) = a.cut {
+            let root = self.host.lookup(x.spot.2).ok().and_then(|p| self.host.root(&p.0));
+            match (root, self.me.upgrade()) {
+                (Some(root), Some(me)) => drop(tokio::spawn(async move { me.cut_off(x, root).await })),
+                _ => { self.st().checking = false; x.owed.into_iter().for_each(|id| self.host.played(id)) }
+            }
         }
         if let (Some(x), Some(me)) = (a.odd, self.me.upgrade()) {
             tokio::spawn(async move { me.past_the_tags(x).await });
@@ -1345,6 +1412,66 @@ impl Player {
                 }
             }
             self.host.changed(true);
+        }
+    }
+
+    /// 讀不到的時候，看是不是整個資料夾斷線。平常的跳過照樣進行；真的斷線才拉回原來那首停著，回來了從那裡接著播。
+    async fn cut_off(&self, x: Cutoff, root: PathBuf) {
+        let gone = away(root.clone()).await;
+        self.st().checking = false;
+        let (turn, i, id, from) = x.spot;
+        let paid = || x.owed.into_iter().for_each(|id| self.host.played(id));
+        if !gone {
+            return paid();
+        }
+        let n = {
+            let _op = self.op().await;
+            let Some(i) = self.near(i, id) else { return paid() };
+            // 接下來有別的資料夾的歌就不必等這一個：平常的跳過會走到那裡
+            let ahead: Vec<i64> = { let s = self.st(); s.queue.iter().skip(i as usize + 1).take(5).copied().collect() };
+            if ahead.into_iter().any(|id| self.host.lookup(id).ok().and_then(|p| self.host.root(&p.0)).is_some_and(|r| r != root)) {
+                return paid();
+            }
+            let mut after = After::default();
+            {
+                let mut s = self.st();
+                let on = s.live && s.run && s.pos > s.base.0 + SHORT;
+                if s.turn != turn || s.closing || s.far.is_some() || s.hold.is_some() || on {
+                    drop(s);
+                    return paid();
+                }
+                (s.index, s.pos, s.dur, s.base, s.counted, s.on) = (i, from.0, x.dur, from, from.1, None);
+                (s.fails, s.skipped, s.tries, s.finished, s.ended, s.resume, s.live) = (0, 0, 0, false, None, None, true);
+                (s.early, s.ended_early, s.why) = (None, None, None);
+                s.stay(AWAY, &mut after);
+            }
+            let n = after.held.take();
+            if self.st().link.is_some() {
+                let _ = self.cmd(json!(["stop"])).await;
+            }
+            crate::log(&format!("播放停在 {:.1} 秒：{AWAY}", from.0));
+            self.after(after);
+            n
+        };
+        let mine = || self.st().hold.is_some_and(|h| Some(h.n) == n && h.auto);
+        if mine() {
+            self.host.broke();
+        }
+        for _ in 0..LOOK.1 {
+            sleep(LOOK.0).await;
+            if !mine() {
+                return;
+            }
+            if !away(root.clone()).await {
+                let _op = self.op().await;
+                if let Some(n) = n {
+                    self.again(n).await;
+                }
+                return;
+            }
+        }
+        if mine() {
+            self.settle();
         }
     }
 
@@ -2363,6 +2490,7 @@ impl Player {
             return Ok(());
         }
         if !on {
+            self.unsample();
             self.take_back().await?;
         }
         // 沒有回應時也記下來：重開播放核心後不可以自己又播起來
@@ -2832,7 +2960,42 @@ impl Player {
         (round2(s.pos), s.dur)
     }
 
+    /// 另外放一小段，從頭開始放 `long` 秒：先暫停正在播的，用同一個裝置、音量與濾鏡，不進清單、不算播放次數。
+    pub async fn sample(&self, id: i64, long: f64) -> Result<()> {
+        self.unsample();
+        self.set_playing(false).await?;
+        // 獨占著的裝置要先放開，不然另一個打不開
+        let rest = { let mut s = self.st(); let on = s.exclusive && s.paused && !s.freed && !s.idle; if on { s.still = Instant::now().checked_sub(REST) } on };
+        if rest {
+            self.let_go().await;
+        }
+        let (path, _) = self.host.lookup(id)?;
+        if let Some(why) = self.host.barred(&path) {
+            return Err(why.into());
+        }
+        let from = self.host.cut(id)?.map_or(0.0, |c| c.0);
+        let (device, volume) = { let s = self.st(); (named(&s.device, false), s.level_for_mpv()) };
+        let mut level = self.host.level(Around { prev: None, id, next: None }, None);
+        let filter = self.host.filter(&device, Some(id), level.as_mut()).unwrap_or_default();
+        let mut args: Vec<String> = ["--no-video", "--no-config", "--no-terminal", "--force-window=no", "--audio-display=no", "--input-default-bindings=no", "--input-media-keys=no", "--load-scripts=no",
+            "--ytdl=no", "--cover-art-auto=no", "--sub-auto=no", "--audio-client-name=Rondo", "--volume-max=100", "--audio-exclusive=no"].iter().chain(&SAFE_OPEN).map(|s| s.to_string()).collect();
+        args.extend([format!("--volume={volume}"), format!("--audio-device={device}"), format!("--start={from:.3}"), format!("--length={long:.3}"), format!("--af={filter}")]);
+        if self.null_audio {
+            args.push("--ao=null".into());
+        }
+        args.extend(["--".into(), path]);
+        let mpv = Mpv::spawn(&self.exe, &no_media(&args)).map_err(|e| format!("無法啟動 mpv：{e}"))?;
+        *self.taste.lock().unwrap_or_else(|e| e.into_inner()) = Some(mpv);
+        Ok(())
+    }
+
+    /// 那一小段不放了。
+    pub fn unsample(&self) {
+        self.taste.lock().unwrap_or_else(|e| e.into_inner()).take();
+    }
+
     pub async fn stop(&self) {
+        self.unsample();
         self.st().closing = true;
         let _op = self.op().await;
         self.far_quit().await;

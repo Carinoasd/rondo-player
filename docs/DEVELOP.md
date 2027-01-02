@@ -17,10 +17,10 @@
 ## 結構
 - `core/`：Rust 核心
   - 音樂庫：`tags/` 讀標籤　`names.rs` 人名拆解　`library.rs` 資料庫　`index.rs` 索引　`sync.rs` 掃描與局部更新　`watch.rs` 監看　`discs.rs` 多片套裝　`editions.rs` 專輯版本　`versions.rs` 歌的其他版本　`cue.rs` 整軌　`sacd/` SACD
-  - 找歌與推薦：`search.rs` 搜尋　`say.rs` 一句話找歌　`romaji.rs` 讀音　`radio.rs` 電台　`daily.rs` 每日推薦　`works.rs` 作品
+  - 找歌與推薦：`search.rs` 搜尋　`say.rs` 一句話找歌　`romaji.rs` 讀音　`radio.rs` 電台　`daily.rs` 每日推薦　`works.rs` 作品　`season.rs` 那一季的歌　`chain.rs` 接龍　`quiz.rs` 前奏猜謎
   - 外部資料 `ext/`：`net.rs` 連線與頻率　`fetch.rs`、`bulk.rs` 抓取　`judge.rs` 比對　`bangumi.rs`、`offline.rs`、`cast.rs`、`songs.rs`、`credit.rs`、`missing.rs`
-  - 播放：`player.rs` 控制 mpv　`eq.rs`、`loudness.rs`、`signal.rs`　`feed.rs`、`far.rs` 播到網路播放機
-  - 使用者的資料：`edit.rs` 更正　`tidy.rs` 整理　`playlist.rs` 清單　`import.rs` 匯入　`backup.rs`、`backup/` 備份與修復
+  - 播放：`player.rs` 控制 mpv　`eq.rs`、`loudness.rs`、`signal.rs`　`feed.rs`、`far.rs` 播到網路播放機　`alarm.rs` 早上放歌
+  - 使用者的資料：`edit.rs` 更正　`tidy.rs` 整理　`playlist.rs` 清單　`import.rs` 匯入　`sticker.rs` 貼紙　`scans.rs` 掃圖　`backup.rs`、`backup/` 備份與修復
   - `server.rs` 網頁與 API　`bin/rondo-tool.rs` 指令列工具
 - `lumin/`：找網路播放機、說 OpenHome。`check/`：在 Mac 上檢查真的 LUMIN 播放機的小工具
 - `app/`：Tauri 視窗、安裝檔設定、mpv 下載與授權文字
